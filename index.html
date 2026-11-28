@@ -81,7 +81,6 @@
     const tg = window.Telegram?.WebApp;
     if (tg) { tg.expand(); const u = tg.initDataUnsafe?.user; if (u) { uname.innerText = u.first_name; ava.innerText = u.first_name.charAt(0).toUpperCase(); } }
     
-    const AdController = window.Adsgram?.init({ blockId: "62512" });
     let bal = 0, cnt = 0, cost = 100, gold = 10;
 
     function msg(t, err) { toast.innerText = t; toast.style.background = err ? '#e74c3c' : '#2ecc71'; toast.style.color = err ? '#fff' : '#000'; toast.classList.add('show'); setTimeout(() => toast.classList.remove('show'), 2500); }
@@ -89,9 +88,12 @@
 
     function runAd() {
       if (cnt >= 40) return;
-      if (!AdController) return msg('Реклама загружается, открой внутри Telegram!', 1);
+      if (!window.Adsgram) return msg('Ошибка загрузки скрипта Adsgram (проверь 8-ю строку)', 1);
+      
+      const AdController = window.Adsgram.init({ blockId: "62512", debug: true });
       wBtn.disabled = true;
       wBtn.innerText = 'Загрузка рекламы...';
+      
       AdController.show().then(() => {
         bal += 5;
         cnt++;
@@ -102,7 +104,7 @@
       }).catch((res) => {
         wBtn.disabled = false;
         wBtn.innerText = '▶ Смотреть рекламу (+5 KC)';
-        msg(res?.description || 'Реклама не досмотрена или на модерации', 1);
+        msg(res?.description || 'Реклама не досмотрена', 1);
       });
     }
 
