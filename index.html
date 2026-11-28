@@ -1,41 +1,66 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>GoldFarm SO2</title>
-  <script src="https://telegram.org"></script>
-  <style>
-    :root { --bg: #0f1117; --card: #181b24; --border: #262b38; --gold: #f5a623; --accent: #ff6b00; --muted: #8b93a7; }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: sans-serif; user-select: none; -webkit-tap-highlight-color: transparent; }
-    body { background: var(--bg); color: #fff; min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 14px 14px 82px; }
-    .box { width: 100%; max-width: 420px; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 14px; margin-bottom: 12px; }
-    .flex { display: flex; justify-content: space-between; align-items: center; }
-    .ava { width: 38px; height: 38px; border-radius: 50%; background: linear-gradient(135deg, var(--gold), var(--accent)); display: flex; align-items: center; justify-content: center; font-weight: 800; color: #000; }
-    .btn-link { background: rgba(255,255,255,0.08); color: #fff; font-size: 12px; font-weight: 700; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--border); cursor: pointer; }
-    .bal-box { text-align: center; padding: 16px; background: linear-gradient(145deg, #1d212d, #141720); }
-    .bal-val { font-size: 34px; font-weight: 900; color: var(--gold); margin: 4px 0; }
-    .rate { font-size: 11px; color: var(--muted); background: rgba(0,0,0,0.3); display: inline-block; padding: 4px 10px; border-radius: 8px; }
-    .tap-area { display: flex; flex-direction: column; align-items: center; padding: 12px 0; }
-    .coin-btn { width: 130px; height: 130px; border-radius: 50%; background: radial-gradient(circle at 30% 30%, #ffd56b, var(--gold) 60%, #b87300); border: 6px solid #3a2e18; box-shadow: 0 0 28px rgba(245,166,35,0.3); display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: 900; color: #2b1900; cursor: pointer; transition: transform 0.08s; }
-    .coin-btn:active { transform: scale(0.93); }
-    .bar-bg { width: 100%; height: 8px; background: #0b0d12; border-radius: 10px; overflow: hidden; margin: 10px 0 12px; border: 1px solid var(--border); }
-    .bar-fill { height: 100%; width: 100%; background: linear-gradient(90deg, #2ecc71, #27ae60); transition: 0.2s; }
-    .btn-main { width: 100%; padding: 13px; border: none; border-radius: 14px; background: linear-gradient(90deg, var(--gold), var(--accent)); color: #000; font-size: 14px; font-weight: 800; cursor: pointer; }
-    .btn-main:disabled { background: #2a2f3d; color: var(--muted); cursor: not-allowed; }
-    .upg-item { background: #12151c; border: 1px solid var(--border); border-radius: 14px; padding: 12px; margin-top: 10px; display: flex; justify-content: space-between; align-items: center; }
-    .btn-buy { background: linear-gradient(90deg, var(--gold), var(--accent)); color: #000; border: none; border-radius: 10px; padding: 8px 12px; font-weight: 800; font-size: 12px; cursor: pointer; }
-    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0; }
-    .pack { background: #12151c; border: 1px solid var(--border); border-radius: 14px; padding: 12px; text-align: center; cursor: pointer; }
-    .pack.active { border-color: var(--gold); background: rgba(245,166,35,0.1); }
-    input { width: 100%; padding: 11px; border-radius: 12px; border: 1px solid var(--border); background: #12151c; color: #fff; font-size: 14px; margin-top: 6px; outline: none; }
-    .nav { position: fixed; bottom: 0; left: 0; right: 0; background: #141720; border-top: 1px solid var(--border); display: flex; justify-content: space-around; padding: 9px 0; z-index: 50; }
-    .nav button { background: none; border: none; color: var(--muted); font-size: 11px; font-weight: 700; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px; }
-    .nav button.active { color: var(--gold); }
-    .hidden { display: none !important; }
-    .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.92); display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 99; text-align: center; padding: 20px; }
-    .toast { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); background: #2ecc71; color: #000; font-weight: 700; font-size: 13px; padding: 10px 18px; border-radius: 12px; opacity: 0; transition: 0.3s; pointer-events: none; z-index: 100; }
-    .toast.show { opacity: 1; }
-  </style>
-</head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>GoldFarm SO2</title><script src="https://telegram.org"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif;user-select:none;-webkit-tap-highlight-color:transparent}
+body{background:#0f1117;color:#fff;padding:12px 12px 76px;display:flex;flex-direction:column;align-items:center}
+.box{width:100%;max-width:420px}.card{background:#181b24;border:1px solid #262b38;border-radius:16px;padding:13px;margin-bottom:10px}
+.flex{display:flex;justify-content:space-between;align-items:center}
+.ava{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#f5a623,#ff6b00);display:flex;align-items:center;justify-content:center;font-weight:800;color:#000}
+.btn-s{background:#232734;color:#fff;font-size:12px;font-weight:700;padding:7px 11px;border-radius:9px;border:1px solid #32384a}
+.coin{width:125px;height:125px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#ffd56b,#f5a623 60%,#b87300);border:5px solid #3a2e18;margin:12px auto;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;color:#2b1900}
+.coin:active{transform:scale(.93)}.bar{width:100%;height:7px;background:#0b0d12;border-radius:8px;overflow:hidden;margin:8px 0 12px}
+.fill{height:100%;background:#2ecc71;transition:.2s}
+.btn{width:100%;padding:12px;border:none;border-radius:12px;background:linear-gradient(90deg,#f5a623,#ff6b00);color:#000;font-size:14px;font-weight:800}
+.btn:disabled{background:#2a2f3d;color:#777}.row{background:#12151c;border:1px solid #262b38;border-radius:12px;padding:10px;margin-top:8px;display:flex;justify-content:space-between;align-items:center}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.pack{background:#12151c;border:1px solid #262b38;border-radius:12px;padding:10px;text-align:center}
+.pack.on{border-color:#f5a623;background:rgba(245,166,35,.12)}input{width:100%;padding:10px;border-radius:10px;border:1px solid #262b38;background:#12151c;color:#fff;margin-top:6px}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#141720;border-top:1px solid #262b38;display:flex;justify-content:space-around;padding:8px 0}
+.nav button{background:none;border:none;color:#8b93a7;font-size:11px;font-weight:700}.nav button.on{color:#f5a623}.hide{display:none!important}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:9}
+.toast{position:fixed;top:14px;left:50%;transform:translateX(-50%);background:#2ecc71;color:#000;font-weight:700;font-size:12px;padding:9px 15px;border-radius:10px;opacity:0;transition:.3s;z-index:10}.toast.show{opacity:1}
+</style></head><body><div id="toast" class="toast"></div><div class="box">
+<div class="card flex"><div style="display:flex;align-items:center;gap:9px"><div class="ava" id="ava">G</div><div><b id="uname">Игрок</b><div style="font-size:11px;color:#8b93a7">GoldFarm SO2 • v1.2</div></div></div><button onclick="goCh()" class="btn-s">📢 Канал</button></div>
+<div class="card" style="text-align:center"><div style="font-size:11px;color:#8b93a7">БАЛАНС</div><div style="font-size:32px;font-weight:900;color:#f5a623;margin:4px 0">🪙 <span id="bal">0</span> KC</div><div style="font-size:11px;color:#8b93a7">100 KC = 10 Gold</div></div>
+<div id="t1" class="card"><div class="flex"><b style="font-size:13px">⚡ Энергия</b><b style="color:#2ecc71;font-size:13px"><span id="eng">100</span>/<span id="mEng">100</span></b></div><div class="bar"><div class="fill" id="eBar"></div></div>
+<div class="coin" onclick="tap()"><span style="font-size:28px">🪙</span><span>+<span id="tVal">1</span> KC</span></div>
+<button class="btn" id="wBtn" onclick="ad()">🎬 Бонус: Полная ⚡ и +5 KC (<span id="cnt">0</span>/40)</button></div>
+<div id="t2" class="card hide"><b>⚡ Улучшения</b>
+<div class="row"><div><b>👆 Мультитап (Ур.<span id="lT">1</span>)</b><div style="font-size:11px;color:#8b93a7">+1 KC за клик</div></div><button class="btn-s" style="background:#f5a623;color:#000" onclick="upT()">🪙 <span id="cT">50</span></button></div>
+<div class="row"><div><b>🔋 Энергия (Ур.<span id="lE">1</span>)</b><div style="font-size:11px;color:#8b93a7">+25 к макс. запасу</div></div><button class="btn-s" style="background:#f5a623;color:#000" onclick="upE()">🪙 <span id="cE">50</span></button></div></div>
+<div id="t3" class="card hide"><b>👥 Друзья</b><p style="font-size:12px;color:#8b93a7;margin-top:5px">+25 KC за каждого приглашённого друга!</p>
+<div id="rUrl" style="background:#12151c;padding:10px;border-radius:10px;margin:10px 0;font-size:12px;color:#f5a623;word-break:break-all"></div><button class="btn" onclick="cp()">📋 Скопировать ссылку</button></div>
+<div id="t4" class="card hide"><b>🛒 Вывод по паттерну</b><div class="grid">
+<div class="pack on" onclick="pk(this,100,10)"><b style="color:#f5a623">10 Gold</b><div style="font-size:11px;color:#8b93a7">100 KC</div></div>
+<div class="pack" onclick="pk(this,250,25)"><b style="color:#f5a623">25 Gold</b><div style="font-size:11px;color:#8b93a7">250 KC</div></div>
+<div class="pack" onclick="pk(this,500,50)"><b style="color:#f5a623">50 Gold</b><div style="font-size:11px;color:#8b93a7">500 KC</div></div>
+<div class="pack" onclick="pk(this,1000,100)"><b style="color:#f5a623">100 Gold</b><div style="font-size:11px;color:#8b93a7">1000 KC</div></div></div>
+<input type="number" id="pat" placeholder="Номер паттерна (000-999)"><button class="btn" style="margin-top:10px" onclick="out()">Отправить заявку</button></div>
+<div id="t5" class="card hide"><b>⚙️ Настройки • v1.2.0</b>
+<div class="row"><b>📳 Вибрация при клике</b><button class="btn-s" id="vBtn" onclick="tgV()">ВКЛ</button></div>
+<div style="font-size:11px;color:#8b93a7;margin-top:10px;line-height:1.4">Обновление v1.2.0: добавлены прокачка мультитапа и энергии, облачное сохранение прогресса, настройки вибрации и авто-ник Telegram.</div></div></div>
+<div class="nav"><button class="on" id="n1" onclick="tb(1)">🪙 Фарм</button><button id="n2" onclick="tb(2)">⚡ Апгрейд</button><button id="n3" onclick="tb(3)">👥 Друзья</button><button id="n4" onclick="tb(4)">🛒 Вывод</button><button id="n5" onclick="tb(5)">⚙️ Опции</button></div>
+<div class="modal hide" id="mod"><div style="color:#8b93a7;font-size:12px">РЕКЛАМНЫЙ БОНУС</div><div id="tmr" style="font-size:40px;font-weight:900;color:#f5a623;margin:10px 0">5</div><div style="font-size:12px">Дождись таймера для +5 KC</div></div>
+<script>
+const tg=window.Telegram?.WebApp;let uid='1337';
+function usr(){let u=tg?.initDataUnsafe?.user;if(!u){try{const p=new URLSearchParams(location.hash.slice(1)||location.search.slice(1)),d=p.get('tgWebAppData');u=JSON.parse(d?new URLSearchParams(d).get('user'):p.get('user'))}catch(e){}}if(u){uname.innerText=u.username?'@'+u.username:(u.first_name||'Игрок');ava.innerText=(u.first_name||u.username||'G')[0].toUpperCase();uid=u.id}rUrl.innerText='https://t.me}
+if(tg){tg.ready();tg.expand()}usr();setTimeout(usr,300);
+let st=JSON.parse(localStorage.getItem('gf12'))||{b:0,e:100,c:0,lt:1,le:1,v:1},cost=100,gld=10;
+function sv(){localStorage.setItem('gf12',JSON.stringify(st));tg?.CloudStorage?.setItem('gf12',JSON.stringify(st))}
+function goCh(){const l='https://t.me}
+function msg(t,e){toast.innerText=t;toast.style.background=e?'#e74c3c':'#2ecc71';toast.style.color=e?'#fff':'#000';toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),2000)}
+function upd(){const me=100+(st.le-1)*25;bal.innerText=st.b;eng.innerText=st.e;mEng.innerText=me;tVal.innerText=st.lt;cnt.innerText=st.c;lT.innerText=st.lt;lE.innerText=st.le;cT.innerText=st.lt*50;cE.innerText=st.le*50;vBtn.innerText=st.v?'ВКЛ':'ВЫКЛ';eBar.style.width=Math.min(100,st.e/me*100)+'%';if(st.c>=40){wBtn.disabled=1;wBtn.innerText='Лимит (40/40)'}sv()}
+if(tg?.CloudStorage&&!st.b)tg.CloudStorage.getItem('gf12',(e,v)=>{if(!e&&v)try{const d=JSON.parse(v);if(d.b>st.b){st=d;upd()}}catch(x){}});upd();
+function tap(){if(st.e<=0)return msg('Нет энергии!',1);st.b+=st.lt;st.e--;if(st.v&&tg?.HapticFeedback)tg.HapticFeedback.impactOccurred('light');upd()}
+function upT(){const c=st.lt*50;if(st.b<c)return msg('Мало KC!',1);st.b-=c;st.lt++;upd();msg('Мультитап +1!')}
+function upE(){const c=st.le*50;if(st.b<c)return msg('Мало KC!',1);st.b-=c;st.le++;st.e=100+(st.le-1)*25;upd();msg('Энергия +25!')}
+function tgV(){st.v=st.v?0:1;upd();msg(st.v?'Вибрация ВКЛ':'Вибрация ВЫКЛ')}
+setInterval(()=>{const me=100+(st.le-1)*25;if(st.e<me){st.e++;upd()}},2000);
+function ad(){if(st.c>=40)return;mod.classList.remove('hide');let t=5;tmr.innerText=t;const i=setInterval(()=>{t--;tmr.innerText=t;if(t<=0){clearInterval(i);mod.classList.add('hide');st.b+=5;st.e=100+(st.le-1)*25;st.c++;upd();msg('+5 KC и полная ⚡!')}},1000)}
+function cp(){navigator.clipboard?.writeText(rUrl.innerText);msg('Ссылка скопирована!')}
+function tb(n){for(let x=1;x<=5;x++){document.getElementById('t'+x).classList.toggle('hide',x!==n);document.getElementById('n'+x).classList.toggle('on',x===n)}}
+function pk(el,c,g){document.querySelectorAll('.pack').forEach(x=>x.classList.remove('on'));el.classList.add('on');cost=c;gld=g}
+function out(){const p=pat.value.trim();if(st.b<cost)return msg('Мало KC!',1);if(!p||p.length>3)return msg('Введи паттерн (000-999)',1);st.b-=cost;upd();pat.value='';msg(`Заявка на ${gld} Gold (#${p}) создана!`)}
+</script></body></html>
