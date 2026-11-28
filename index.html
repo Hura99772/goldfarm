@@ -42,8 +42,8 @@
   <div class="box">
     <div class="card flex">
       <div style="display:flex;align-items:center;gap:10px;">
-        <div class="ava" id="ava">K</div>
-        <div><div style="font-weight:700;" id="uname">Kai</div><div style="font-size:12px;color:var(--muted);">GoldFarm SO2</div></div>
+        <div class="ava" id="ava">G</div>
+        <div><div style="font-weight:700;" id="uname">Игрок</div><div style="font-size:12px;color:var(--muted);">GoldFarm SO2</div></div>
       </div>
       <button onclick="goCh()" class="btn-link">📢 Канал</button>
     </div>
@@ -100,13 +100,55 @@
   <script>
     const tg = window.Telegram?.WebApp;
     let uid = '1337';
-    if (tg) { tg.expand(); const u = tg.initDataUnsafe?.user; if (u) { uname.innerText = u.first_name; ava.innerText = u.first_name.charAt(0).toUpperCase(); uid = u.id; } }
+    if (tg) {
+      tg.ready();
+      tg.expand();
+      const u = tg.initDataUnsafe?.user;
+      if (u) {
+        const display = u.username ? '@' + u.username : u.first_name;
+        uname.innerText = display;
+        ava.innerText = u.first_name.charAt(0).toUpperCase();
+        uid = u.id;
+      }
+    }
     refUrl.innerText = 'https://' + 't.me/so2_goldfarm_bot?start=' + uid;
-    let bal = 0, eng = 100, cnt = 0, cost = 100, gold = 10;
+
+    let bal = Number(localStorage.getItem('gf_bal_' + uid)) || 0;
+    let eng = localStorage.getItem('gf_eng_' + uid) !== null ? Number(localStorage.getItem('gf_eng_' + uid)) : 100;
+    let cnt = Number(localStorage.getItem('gf_cnt_' + uid)) || 0;
+    let cost = 100, gold = 10;
+
+    function saveData() {
+      localStorage.setItem('gf_bal_' + uid, bal);
+      localStorage.setItem('gf_eng_' + uid, eng);
+      localStorage.setItem('gf_cnt_' + uid, cnt);
+      if (tg?.CloudStorage) tg.CloudStorage.setItem('gf_state', JSON.stringify({ bal, eng, cnt }));
+    }
 
     function goCh() { const l = 'https://' + 't.me/' + 'goldfarm_so2_live'; if (tg?.openTelegramLink) tg.openTelegramLink(l); else window.open(l, '_blank'); }
     function msg(t, err) { toast.innerText = t; toast.style.background = err ? '#e74c3c' : '#2ecc71'; toast.style.color = err ? '#fff' : '#000'; toast.classList.add('show'); setTimeout(() => toast.classList.remove('show'), 2200); }
-    function upd() { document.getElementById('bal').innerText = bal; document.getElementById('eng').innerText = eng; document.getElementById('cnt').innerText = cnt; engBar.style.width = eng + '%'; if (cnt >= 40) { wBtn.disabled = true; wBtn.innerText = 'Лимит бонусов (40/40)'; } }
+    
+    function upd() {
+      document.getElementById('bal').innerText = bal;
+      document.getElementById('eng').innerText = eng;
+      document.getElementById('cnt').innerText = cnt;
+      engBar.style.width = eng + '%';
+      if (cnt >= 40) { wBtn.disabled = true; wBtn.innerText = 'Лимит бонусов (40/40)'; }
+      saveData();
+    }
+
+    if (tg?.CloudStorage && bal === 0) {
+      tg.CloudStorage.getItem('gf_state', (err, val) => {
+        if (!err && val) {
+          try {
+            const d = JSON.parse(val);
+            if (d.bal > bal) { bal = d.bal; eng = d.eng ?? 100; cnt = d.cnt ?? 0; upd(); }
+          } catch (e) {}
+        }
+      });
+    }
+    upd();
+
     function tapCoin() { if (eng <= 0) return msg('Энергия кончилась! Подожди или возьми бонус', 1); bal++; eng--; upd(); }
     setInterval(() => { if (eng < 100) { eng++; upd(); } }, 2000);
     function runAd() { if (cnt >= 40) return; modal.classList.remove('hidden'); let t = 5; tmr.innerText = t; const i = setInterval(() => { t--; tmr.innerText = t; if (t <= 0) { clearInterval(i); modal.classList.add('hidden'); bal += 5; eng = 100; cnt++; upd(); msg('+5 KC и полная энергия ⚡!'); } }, 1000); }
