@@ -5,32 +5,35 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>GoldFarm SO2</title>
   <script src="https://telegram.org"></script>
-  <script src="https://adsgram.ai"></script>
   <style>
     :root { --bg: #0f1117; --card: #181b24; --border: #262b38; --gold: #f5a623; --accent: #ff6b00; --muted: #8b93a7; }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: sans-serif; user-select: none; }
-    body { background: var(--bg); color: #fff; min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 16px 16px 80px; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: sans-serif; user-select: none; -webkit-tap-highlight-color: transparent; }
+    body { background: var(--bg); color: #fff; min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 14px 14px 80px; }
     .box { width: 100%; max-width: 420px; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 16px; margin-bottom: 14px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 14px; margin-bottom: 12px; }
     .flex { display: flex; justify-content: space-between; align-items: center; }
     .ava { width: 38px; height: 38px; border-radius: 50%; background: linear-gradient(135deg, var(--gold), var(--accent)); display: flex; align-items: center; justify-content: center; font-weight: 800; color: #000; }
-    .btn-link { background: rgba(255,255,255,0.06); color: #fff; font-size: 12px; font-weight: 600; padding: 7px 12px; border-radius: 10px; border: 1px solid var(--border); cursor: pointer; }
-    .bal-box { text-align: center; padding: 22px; background: linear-gradient(145deg, #1d212d, #141720); }
-    .bal-val { font-size: 36px; font-weight: 900; color: var(--gold); margin: 6px 0; }
-    .rate { font-size: 12px; color: var(--muted); background: rgba(0,0,0,0.3); display: inline-block; padding: 4px 10px; border-radius: 8px; }
-    .bar-bg { width: 100%; height: 10px; background: #0b0d12; border-radius: 10px; overflow: hidden; margin: 12px 0 16px; border: 1px solid var(--border); }
-    .bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--gold), var(--accent)); transition: 0.3s; }
-    .btn-main { width: 100%; padding: 15px; border: none; border-radius: 14px; background: linear-gradient(90deg, var(--gold), var(--accent)); color: #000; font-size: 15px; font-weight: 800; cursor: pointer; }
+    .btn-link { background: rgba(255,255,255,0.08); color: #fff; font-size: 12px; font-weight: 700; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--border); cursor: pointer; }
+    .bal-box { text-align: center; padding: 18px; background: linear-gradient(145deg, #1d212d, #141720); }
+    .bal-val { font-size: 34px; font-weight: 900; color: var(--gold); margin: 4px 0; }
+    .rate { font-size: 11px; color: var(--muted); background: rgba(0,0,0,0.3); display: inline-block; padding: 4px 10px; border-radius: 8px; }
+    .tap-area { display: flex; flex-direction: column; align-items: center; padding: 14px 0; }
+    .coin-btn { width: 135px; height: 135px; border-radius: 50%; background: radial-gradient(circle at 30% 30%, #ffd56b, var(--gold) 60%, #b87300); border: 6px solid #3a2e18; box-shadow: 0 0 28px rgba(245,166,35,0.3); display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: 900; color: #2b1900; cursor: pointer; transition: transform 0.08s; }
+    .coin-btn:active { transform: scale(0.93); }
+    .bar-bg { width: 100%; height: 8px; background: #0b0d12; border-radius: 10px; overflow: hidden; margin: 10px 0 14px; border: 1px solid var(--border); }
+    .bar-fill { height: 100%; width: 100%; background: linear-gradient(90deg, #2ecc71, #27ae60); transition: 0.2s; }
+    .btn-main { width: 100%; padding: 14px; border: none; border-radius: 14px; background: linear-gradient(90deg, var(--gold), var(--accent)); color: #000; font-size: 14px; font-weight: 800; cursor: pointer; }
     .btn-main:disabled { background: #2a2f3d; color: var(--muted); cursor: not-allowed; }
-    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0; }
     .pack { background: #12151c; border: 1px solid var(--border); border-radius: 14px; padding: 12px; text-align: center; cursor: pointer; }
     .pack.active { border-color: var(--gold); background: rgba(245,166,35,0.1); }
-    input { width: 100%; padding: 12px; border-radius: 12px; border: 1px solid var(--border); background: #12151c; color: #fff; font-size: 15px; margin-top: 6px; outline: none; }
-    .nav { position: fixed; bottom: 0; left: 0; right: 0; background: #141720; border-top: 1px solid var(--border); display: flex; justify-content: space-around; padding: 10px 0; }
-    .nav button { background: none; border: none; color: var(--muted); font-size: 13px; font-weight: 700; cursor: pointer; }
+    input { width: 100%; padding: 12px; border-radius: 12px; border: 1px solid var(--border); background: #12151c; color: #fff; font-size: 14px; margin-top: 6px; outline: none; }
+    .nav { position: fixed; bottom: 0; left: 0; right: 0; background: #141720; border-top: 1px solid var(--border); display: flex; justify-content: space-around; padding: 10px 0; z-index: 50; }
+    .nav button { background: none; border: none; color: var(--muted); font-size: 12px; font-weight: 700; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px; }
     .nav button.active { color: var(--gold); }
     .hidden { display: none !important; }
-    .toast { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); background: #2ecc71; color: #000; font-weight: 700; font-size: 13px; padding: 10px 18px; border-radius: 12px; opacity: 0; transition: 0.3s; pointer-events: none; z-index: 100; text-align: center; max-width: 90%; }
+    .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.92); display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 99; text-align: center; padding: 20px; }
+    .toast { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); background: #2ecc71; color: #000; font-weight: 700; font-size: 13px; padding: 10px 18px; border-radius: 12px; opacity: 0; transition: 0.3s; pointer-events: none; z-index: 100; }
     .toast.show { opacity: 1; }
   </style>
 </head>
@@ -42,23 +45,33 @@
         <div class="ava" id="ava">K</div>
         <div><div style="font-weight:700;" id="uname">Kai</div><div style="font-size:12px;color:var(--muted);">GoldFarm SO2</div></div>
       </div>
-      <button onclick="openChannel()" class="btn-link">📢 Канал</button>
+      <button onclick="goCh()" class="btn-link">📢 Канал</button>
     </div>
 
     <div class="card bal-box">
-      <div style="font-size:12px;color:var(--muted);text-transform:uppercase;">Твой баланс</div>
+      <div style="font-size:11px;color:var(--muted);text-transform:uppercase;">Твой баланс</div>
       <div class="bal-val">🪙 <span id="bal">0</span> KC</div>
       <div class="rate">Курс: 100 KC = 10 Gold</div>
     </div>
 
     <div id="tab1" class="card">
-      <div class="flex"><b>📺 Просмотр рекламы</b><b style="color:var(--gold);"><span id="cnt">0</span> / 40</b></div>
-      <div class="bar-bg"><div class="bar-fill" id="bar"></div></div>
-      <button class="btn-main" id="wBtn" onclick="runAd()">▶ Смотреть рекламу (+5 KC)</button>
-      <p style="font-size:12px;color:var(--muted);text-align:center;margin-top:10px;">Максимум 40 просмотров в сутки</p>
+      <div class="flex"><b style="font-size:14px;">⚡ Энергия кликера</b><b style="color:#2ecc71;font-size:13px;"><span id="eng">100</span> / 100</b></div>
+      <div class="bar-bg"><div class="bar-fill" id="engBar"></div></div>
+      <div class="tap-area">
+        <div class="coin-btn" onclick="tapCoin()"><span style="font-size:32px;">🪙</span><span style="font-size:16px;margin-top:4px;">+1 KC</span></div>
+        <p style="font-size:11px;color:var(--muted);margin-top:10px;">Тапай по монете, чтобы добывать Kai Coin</p>
+      </div>
+      <button class="btn-main" id="wBtn" onclick="runAd()">🎬 Бонус: +100 ⚡ и +5 KC (<span id="cnt">0</span>/40)</button>
     </div>
 
     <div id="tab2" class="card hidden">
+      <b>👥 Приглашай друзей</b>
+      <p style="font-size:12px;color:var(--muted);margin-top:6px;">Получай <b>+25 Kai Coin</b> за каждого друга по твоей ссылке!</p>
+      <div style="background:#12151c;border:1px solid var(--border);border-radius:12px;padding:12px;margin:14px 0;font-size:12px;color:var(--gold);word-break:break-all;" id="refUrl"></div>
+      <button class="btn-main" onclick="copyRef()">📋 Скопировать ссылку</button>
+    </div>
+
+    <div id="tab3" class="card hidden">
       <b>🛒 Вывод голды по паттерну</b>
       <div class="grid">
         <div class="pack active" onclick="setPack(this,100,10)"><b style="color:var(--gold);font-size:17px;">10 Gold</b><div style="font-size:12px;color:var(--muted);">100 KC</div></div>
@@ -73,62 +86,32 @@
   </div>
 
   <div class="nav">
-    <button class="active" id="n1" onclick="tab(1)">🪙 Фарм KC</button>
-    <button id="n2" onclick="tab(2)">🛒 Вывод голды</button>
+    <button class="active" id="n1" onclick="tab(1)"><span>🪙</span><span>Фарм</span></button>
+    <button id="n2" onclick="tab(2)"><span>👥</span><span>Друзья</span></button>
+    <button id="n3" onclick="tab(3)"><span>🛒</span><span>Вывод</span></button>
+  </div>
+
+  <div class="modal hidden" id="modal">
+    <div style="color:var(--muted);font-size:13px;">РЕКЛАМНЫЙ БЛОК (БОНУС)</div>
+    <div style="font-size:44px;font-weight:900;color:var(--gold);margin:14px 0;" id="tmr">5</div>
+    <div style="font-size:13px;">Дождись конца таймера для получения +5 KC и 100 ⚡</div>
   </div>
 
   <script>
     const tg = window.Telegram?.WebApp;
-    if (tg) { tg.expand(); const u = tg.initDataUnsafe?.user; if (u) { uname.innerText = u.first_name; ava.innerText = u.first_name.charAt(0).toUpperCase(); } }
-    
-    let bal = 0, cnt = 0, cost = 100, gold = 10;
+    let uid = '1337';
+    if (tg) { tg.expand(); const u = tg.initDataUnsafe?.user; if (u) { uname.innerText = u.first_name; ava.innerText = u.first_name.charAt(0).toUpperCase(); uid = u.id; } }
+    refUrl.innerText = 'https://' + 't.me/so2_goldfarm_bot?start=' + uid;
+    let bal = 0, eng = 100, cnt = 0, cost = 100, gold = 10;
 
-    function openChannel() {
-      const url = 'https://t.me';
-      if (tg?.openTelegramLink) { tg.openTelegramLink(url); } else { window.open(url, '_blank'); }
-    }
-
-    function msg(t, err) { toast.innerText = t; toast.style.background = err ? '#e74c3c' : '#2ecc71'; toast.style.color = err ? '#fff' : '#000'; toast.classList.add('show'); setTimeout(() => toast.classList.remove('show'), 2500); }
-    function upd() { document.getElementById('bal').innerText = bal; document.getElementById('cnt').innerText = cnt; bar.style.width = (cnt / 40 * 100) + '%'; if (cnt >= 40) { wBtn.disabled = true; wBtn.innerText = 'Лимит на сегодня исчерпан'; } }
-
-    function runAd() {
-      if (cnt >= 40) return;
-      wBtn.disabled = true;
-      wBtn.innerText = 'Загрузка рекламы...';
-
-      const startShow = () => {
-        if (!window.Adsgram) {
-          wBtn.disabled = false;
-          wBtn.innerText = '▶ Смотреть рекламу (+5 KC)';
-          return msg('Не удалось загрузить Adsgram (проверь интернет или VPN)', 1);
-        }
-        const AdController = window.Adsgram.init({ blockId: "62512", debug: true });
-        AdController.show().then(() => {
-          bal += 5;
-          cnt++;
-          wBtn.disabled = false;
-          wBtn.innerText = '▶ Смотреть рекламу (+5 KC)';
-          upd();
-          msg('+5 Kai Coin начислено!');
-        }).catch((res) => {
-          wBtn.disabled = false;
-          wBtn.innerText = '▶ Смотреть рекламу (+5 KC)';
-          msg(res?.description || 'Реклама не досмотрена', 1);
-        });
-      };
-
-      if (window.Adsgram) {
-        startShow();
-      } else {
-        const s = document.createElement('script');
-        s.src = 'https://adsgram.ai';
-        s.onload = startShow;
-        s.onerror = startShow;
-        document.head.appendChild(s);
-      }
-    }
-
-    function tab(n) { tab1.classList.toggle('hidden', n !== 1); tab2.classList.toggle('hidden', n !== 2); n1.classList.toggle('active', n === 1); n2.classList.toggle('active', n === 2); }
+    function goCh() { const l = 'https://' + 't.me/' + 'goldfarm_so2_live'; if (tg?.openTelegramLink) tg.openTelegramLink(l); else window.open(l, '_blank'); }
+    function msg(t, err) { toast.innerText = t; toast.style.background = err ? '#e74c3c' : '#2ecc71'; toast.style.color = err ? '#fff' : '#000'; toast.classList.add('show'); setTimeout(() => toast.classList.remove('show'), 2200); }
+    function upd() { document.getElementById('bal').innerText = bal; document.getElementById('eng').innerText = eng; document.getElementById('cnt').innerText = cnt; engBar.style.width = eng + '%'; if (cnt >= 40) { wBtn.disabled = true; wBtn.innerText = 'Лимит бонусов (40/40)'; } }
+    function tapCoin() { if (eng <= 0) return msg('Энергия кончилась! Подожди или возьми бонус', 1); bal++; eng--; upd(); }
+    setInterval(() => { if (eng < 100) { eng++; upd(); } }, 2000);
+    function runAd() { if (cnt >= 40) return; modal.classList.remove('hidden'); let t = 5; tmr.innerText = t; const i = setInterval(() => { t--; tmr.innerText = t; if (t <= 0) { clearInterval(i); modal.classList.add('hidden'); bal += 5; eng = 100; cnt++; upd(); msg('+5 KC и полная энергия ⚡!'); } }, 1000); }
+    function copyRef() { navigator.clipboard?.writeText(refUrl.innerText); msg('Ссылка скопирована!'); }
+    function tab(n) { tab1.classList.toggle('hidden', n !== 1); tab2.classList.toggle('hidden', n !== 2); tab3.classList.toggle('hidden', n !== 3); n1.classList.toggle('active', n === 1); n2.classList.toggle('active', n === 2); n3.classList.toggle('active', n === 3); }
     function setPack(el, c, g) { document.querySelectorAll('.pack').forEach(x => x.classList.remove('active')); el.classList.add('active'); cost = c; gold = g; }
     function sendOut() { const p = pat.value.trim(); if (bal < cost) return msg('Недостаточно Kai Coin!', 1); if (!p || p.length > 3) return msg('Введи номер паттерна (000-999)', 1); bal -= cost; upd(); pat.value = ''; msg(`Заявка на ${gold} Gold (паттерн #${p}) создана!`); }
   </script>
