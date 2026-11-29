@@ -44,7 +44,13 @@
   .game-menu-btn:active { background: #1a1f2b; transform: scale(0.98); }
   .gm-icon { font-size: 24px; margin-right: 10px; }
   
-  /* ИГРА РЕАКЦИЯ */
+  /* ТРЕНАЖЕР АИМА */
+  #aimGame { display: none; flex-direction: column; height: 350px; background: #10131b; border-radius: 18px; margin-bottom: 12px; position: relative; overflow: hidden; border: 2px solid var(--border); }
+  .aim-header { display: flex; justify-content: space-between; padding: 10px; font-weight: bold; background: #181b24; z-index: 10; }
+  .aim-target { position: absolute; width: 50px; height: 50px; background: radial-gradient(circle, red 20%, white 21%, white 40%, red 41%, red 60%, white 61%); border-radius: 50%; cursor: crosshair; display: none; box-shadow: 0 0 10px rgba(0,0,0,0.5); transition: transform 0.05s; }
+  .aim-target:active { transform: scale(0.8); }
+
+  /* РЕАКЦИЯ */
   #reactionGame { display: none; flex-direction: column; align-items: center; justify-content: center; height: 300px; background: #2a3040; border-radius: 18px; margin-bottom: 12px; cursor: pointer; text-align: center; transition: background 0.1s; }
   #reactionGame.wait { background: #ff5a68; }
   #reactionGame.ready { background: #38d39f; }
@@ -97,7 +103,6 @@
   .inv-item .i-name { font-size: 10px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; width: 100%; }
   .inv-item .i-rarity { font-size: 9px; color: var(--muted); }
 
-  /* ОПЦИИ */
   .option-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
   .option-title { font-weight: 700; font-size: 14px; }
   .option-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
@@ -157,7 +162,7 @@
   </header>
 
   <main>
-    <!-- ВКЛАДКА ИГРЫ (ВМЕСТО КЛИКЕРА) -->
+    <!-- ВКЛАДКА ИГРЫ -->
     <section class="tab-panel active" id="tab-games">
       <div class="card">
         <div class="balance-label">Твой баланс</div>
@@ -167,17 +172,34 @@
 
       <div class="card" id="gameMenu">
         <div class="card-title">🎮 Выбери игру</div>
+        
+        <button class="game-menu-btn" onclick="startAimGame()">
+          <div><span class="gm-icon">🎯</span> Тренажер Аима</div>
+          <span>До 1000 KC</span>
+        </button>
+        
         <button class="game-menu-btn" onclick="startReactionGame()">
           <div><span class="gm-icon">⚡</span> Тест на реакцию</div>
           <span>До 500 KC</span>
         </button>
+        
         <button class="game-menu-btn" onclick="switchTab('quiz')">
-          <div><span class="gm-icon">🧠</span> Викторина Standoff 2</div>
+          <div><span class="gm-icon">🧠</span> Викторина SO2</div>
           <span>+500 KC</span>
         </button>
       </div>
 
-      <!-- МИНИ-ИГРА: РЕАКЦИЯ -->
+      <!-- ТРЕНАЖЕР АИМА (НОВОЕ) -->
+      <div id="aimGame">
+        <div class="aim-header">
+          <span id="aimScore">Попадания: 0</span>
+          <span id="aimTimer" style="color:var(--gold);">Время: 15с</span>
+        </div>
+        <div class="aim-target" id="aimTarget" onclick="hitAimTarget(event)"></div>
+        <button class="buy-btn" style="margin: 10px; background:#2a3040; color:#fff;" onclick="cancelAimGame()">Назад</button>
+      </div>
+
+      <!-- РЕАКЦИЯ -->
       <div id="reactionGame" onclick="handleReactionClick()">
         <div class="rg-text" id="rgText">Нажми, чтобы начать</div>
       </div>
@@ -195,7 +217,7 @@
       <button class="buy-btn" style="width: 100%; background: #2a3040; color: #fff; margin-top: 10px;" onclick="switchTab('games')">Назад к играм</button>
     </section>
 
-    <!-- ВКЛАДКА АПГРЕЙДЫ (ТЕПЕРЬ ТОЛЬКО БОТ И БОНУС) -->
+    <!-- ВКЛАДКА АПГРЕЙДЫ -->
     <section class="tab-panel" id="tab-upgrade">
       <div class="card">
         <div class="upgrade-item">
@@ -354,13 +376,102 @@
     document.getElementById(`tab-${tabId}`).classList.add('active');
     
     if(tabId === 'quiz') renderQuiz();
+    if(tabId === 'games') {
+        // Сбрасываем игры при переходе
+        cancelAimGame();
+        finishReactionGame(0);
+    }
   }
 
   document.querySelectorAll('.nav-btn').forEach(btn => {
     btn.addEventListener('click', () => switchTab(btn.dataset.tab));
   });
 
-  // === МИНИ-ИГРА: ТЕСТ НА РЕАКЦИЮ ===
+  // === НОВАЯ ИГРА: ТРЕНАЖЕР АИМА ===
+  let aimScore = 0;
+  let aimTimeLeft = 15;
+  let aimInterval = null;
+  let aimActive = false;
+
+  window.startAimGame = function() {
+    document.getElementById('gameMenu').style.display = 'none';
+    document.getElementById('aimGame').style.display = 'flex';
+    
+    aimScore = 0;
+    aimTimeLeft = 15;
+    aimActive = true;
+    document.getElementById('aimScore').innerText = 'Попадания: 0';
+    document.getElementById('aimTimer').innerText = 'Время: 15с';
+    
+    const target = document.getElementById('aimTarget');
+    target.style.display = 'block';
+    moveTarget();
+
+    aimInterval = setInterval(() => {
+      aimTimeLeft--;
+      document.getElementById('aimTimer').innerText = `Время: ${aimTimeLeft}с`;
+      if (aimTimeLeft <= 0) {
+        endAimGame();
+      }
+    }, 1000);
+  };
+
+  window.moveTarget = function() {
+    const gameArea = document.getElementById('aimGame');
+    const target = document.getElementById('aimTarget');
+    
+    // Учитываем высоту хедера
+    const maxX = gameArea.clientWidth - 60;
+    const maxY = gameArea.clientHeight - 80;
+    
+    const randX = Math.random() * maxX;
+    const randY = Math.random() * maxY + 40; // Сдвиг вниз от хедера
+
+    target.style.left = randX + 'px';
+    target.style.top = randY + 'px';
+  };
+
+  window.hitAimTarget = function(e) {
+    if (!aimActive) return;
+    e.stopPropagation(); // Чтобы не срабатывало на другие клики
+    
+    aimScore++;
+    document.getElementById('aimScore').innerText = `Попадания: ${aimScore}`;
+    
+    if (state.vibration && tg.HapticFeedback) tg.HapticFeedback.impactOccurred('light');
+    moveTarget();
+  };
+
+  function endAimGame() {
+    aimActive = false;
+    clearInterval(aimInterval);
+    document.getElementById('aimTarget').style.display = 'none';
+    
+    let reward = aimScore * 20; // 20 KC за попадание
+    if (reward > 0) {
+        state.balance += reward;
+        state.gamesPlayed++;
+        updateUI(); save();
+        if (state.vibration && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
+        showToast(`Игра окончена! Выбито ${aimScore} мишеней. +${reward} KC`);
+    } else {
+        showToast('Ты не попал ни по одной мишени!');
+    }
+
+    setTimeout(() => {
+        cancelAimGame();
+    }, 2000);
+  }
+
+  window.cancelAimGame = function() {
+    aimActive = false;
+    clearInterval(aimInterval);
+    document.getElementById('aimGame').style.display = 'none';
+    document.getElementById('aimTarget').style.display = 'none';
+    document.getElementById('gameMenu').style.display = 'block';
+  };
+
+  // === РЕАКЦИЯ ===
   let reactionState = 'idle';
   let reactionTimeout = null;
 
@@ -375,7 +486,7 @@
     rgText.innerText = 'Жди зеленого цвета...';
     reactionState = 'waiting';
 
-    const delay = Math.floor(Math.random() * 3000) + 2000; // от 2 до 5 сек
+    const delay = Math.floor(Math.random() * 3000) + 2000;
     
     reactionTimeout = setTimeout(() => {
       if (reactionState === 'waiting') {
@@ -427,7 +538,7 @@
     }
   };
 
-  function finishReactionGame(reward) {
+  window.finishReactionGame = function(reward) {
     document.getElementById('gameMenu').style.display = 'block';
     document.getElementById('reactionGame').style.display = 'none';
     document.getElementById('reactionGame').className = '';
