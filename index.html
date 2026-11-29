@@ -74,6 +74,11 @@
   .buy-btn { padding: 10px 12px; border: none; border-radius: 12px; font-weight: 800; color: #1a1104; background: linear-gradient(135deg, #f5a623, #ff6b00); cursor: pointer; }
   .buy-btn:disabled { opacity: 0.4; cursor: not-allowed; background: #2a3040; color: var(--muted); }
 
+  /* ПРОМОКОДЫ */
+  .promo-box { display: flex; gap: 8px; margin-top: 10px; }
+  .promo-input { flex: 1; padding: 12px; border-radius: 12px; border: 1px solid var(--border); background: #10131b; color: var(--text); font-family: inherit; font-size: 14px; outline: none; text-transform: uppercase; }
+  .promo-btn { padding: 0 20px; border: none; border-radius: 12px; font-weight: 800; color: #1a1104; background: linear-gradient(135deg, #f5a623, #ff6b00); cursor: pointer; }
+
   .daily-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; margin: 12px 0; }
   .daily-cell { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 8px 1px; border-radius: 10px; background: #10131b; border: 1px solid var(--border); font-size: 9px; text-align: center; }
   .daily-cell.active { border-color: var(--gold); background: rgba(245,166,35,0.12); }
@@ -98,6 +103,7 @@
   .reel-item .r-emoji { font-size: 30px; margin-bottom: 5px; }
   .reel-item .r-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; width: 100%; font-weight: bold; }
 
+  /* ИНВЕНТАРЬ */
   .inventory-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; width: 100%; }
   .inv-item { background: #10131b; border-radius: 10px; padding: 8px; text-align: center; border-bottom: 3px solid #333; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; height: 70px; }
   .inv-item .i-name { font-size: 10px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; width: 100%; }
@@ -125,6 +131,7 @@
   .admin-btn.full { width: 100%; }
   .admin-btn.danger { background: var(--red); color: #ffffff; }
 
+  /* НИЖНЕЕ МЕНЮ (5 КНОПОК) */
   .bottom-nav { position: absolute; bottom: 0; width: 100%; max-width: 560px; display: flex; justify-content: space-around; padding: 10px 0; background: #12141c; border-top: 1px solid var(--border); }
   .nav-btn { display: flex; flex-direction: column; align-items: center; background: none; border: none; color: var(--muted); font-size: 10px; gap: 4px; cursor: pointer; }
   .nav-btn.active { color: var(--gold); }
@@ -187,9 +194,14 @@
           <div><span class="gm-icon">🧠</span> Викторина SO2</div>
           <span>+500 KC</span>
         </button>
+
+        <button class="game-menu-btn" onclick="showToast('2D Раннер в разработке... Скоро!')">
+          <div><span class="gm-icon">🏃‍♂️</span> 2D Раннер</div>
+          <span style="color:var(--muted);">Скоро...</span>
+        </button>
       </div>
 
-      <!-- ТРЕНАЖЕР АИМА (НОВОЕ) -->
+      <!-- ТРЕНАЖЕР АИМА -->
       <div id="aimGame">
         <div class="aim-header">
           <span id="aimScore">Попадания: 0</span>
@@ -217,8 +229,34 @@
       <button class="buy-btn" style="width: 100%; background: #2a3040; color: #fff; margin-top: 10px;" onclick="switchTab('games')">Назад к играм</button>
     </section>
 
-    <!-- ВКЛАДКА АПГРЕЙДЫ -->
+    <!-- ВКЛАДКА КЕЙСЫ -->
+    <section class="tab-panel" id="tab-cases">
+      <div class="card case-container">
+        <div class="card-title">📦 Кейс Standoff 2</div>
+        <div class="case-icon">🗃️</div>
+        <button class="case-open-btn" id="openCaseBtn">Открыть за 1000 KC</button>
+      </div>
+    </section>
+
+    <!-- НОВАЯ ВКЛАДКА ИНВЕНТАРЬ -->
+    <section class="tab-panel" id="tab-inventory">
+      <div class="card">
+        <div class="card-title">🎒 Твой инвентарь</div>
+        <div class="inventory-grid" id="inventoryGrid"></div>
+      </div>
+    </section>
+
+    <!-- ВКЛАДКА БОНУСЫ (АПГРЕЙДЫ + ПРОМОКОДЫ) -->
     <section class="tab-panel" id="tab-upgrade">
+      
+      <div class="card">
+        <div class="card-title">🎟️ Активация промокода</div>
+        <div class="promo-box">
+          <input type="text" class="promo-input" id="promoInput" placeholder="Введи код...">
+          <button class="promo-btn" id="promoBtn">ОК</button>
+        </div>
+      </div>
+
       <div class="card">
         <div class="upgrade-item">
           <div class="upgrade-icon">🤖</div>
@@ -229,23 +267,11 @@
           <button class="buy-btn" id="aBtn">50 000 KC</button>
         </div>
       </div>
+
       <div class="card">
         <div class="card-title">🎁 Ежедневный бонус</div>
         <div class="daily-grid" id="dailyGrid"></div>
         <button class="daily-btn" id="dailyBtn">Забрать бонус</button>
-      </div>
-    </section>
-
-    <!-- ВКЛАДКА КЕЙСЫ -->
-    <section class="tab-panel" id="tab-cases">
-      <div class="card case-container">
-        <div class="card-title">📦 Кейс Standoff 2</div>
-        <div class="case-icon">🗃️</div>
-        <button class="case-open-btn" id="openCaseBtn">Открыть за 1000 KC</button>
-      </div>
-      <div class="card">
-        <div class="card-title">🎒 Твой инвентарь</div>
-        <div class="inventory-grid" id="inventoryGrid"></div>
       </div>
     </section>
 
@@ -273,10 +299,12 @@
     </section>
   </main>
 
+  <!-- НИЖНЕЕ МЕНЮ (ТЕПЕРЬ 5 ВКЛАДОК) -->
   <nav class="bottom-nav">
     <button class="nav-btn active" data-tab="games"><span class="nav-icon">🎮</span>Игры</button>
     <button class="nav-btn" data-tab="cases"><span class="nav-icon">📦</span>Кейсы</button>
-    <button class="nav-btn" data-tab="upgrade"><span class="nav-icon">⬆️</span>Бонусы</button>
+    <button class="nav-btn" data-tab="inventory"><span class="nav-icon">🎒</span>Инвентарь</button>
+    <button class="nav-btn" data-tab="upgrade"><span class="nav-icon">🎁</span>Бонусы</button>
     <button class="nav-btn" data-tab="options"><span class="nav-icon">⚙️</span>Опции</button>
   </nav>
 
@@ -338,9 +366,10 @@
   let state = JSON.parse(localStorage.getItem('gf_state')) || {
     balance: 0, autotapLvl: 0, gamesPlayed: 0, ads: 0,
     dailyLastDate: '', dailyStreak: 0, vibration: true,
-    inventory: [], quizIndex: 0
+    inventory: [], quizIndex: 0, usedPromos: []
   };
   if(!state.inventory) state.inventory = [];
+  if(!state.usedPromos) state.usedPromos = [];
   if(state.autotapLvl === undefined) state.autotapLvl = 0;
   if(state.quizIndex === undefined) state.quizIndex = 0;
   if(state.gamesPlayed === undefined) state.gamesPlayed = 0;
@@ -377,7 +406,6 @@
     
     if(tabId === 'quiz') renderQuiz();
     if(tabId === 'games') {
-        // Сбрасываем игры при переходе
         cancelAimGame();
         finishReactionGame(0);
     }
@@ -385,6 +413,41 @@
 
   document.querySelectorAll('.nav-btn').forEach(btn => {
     btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+  });
+
+  // === СИСТЕМА ПРОМОКОДОВ ===
+  const PROMO_CODES = {
+    '100': 100,
+    '500': 500,
+    '50000': 50000
+  };
+
+  document.getElementById('promoBtn').addEventListener('click', () => {
+    const input = document.getElementById('promoInput');
+    const code = input.value.trim().toUpperCase();
+    
+    if(!code) return;
+
+    if(state.usedPromos.includes(code)) {
+        showToast('Этот промокод уже использован!');
+        input.value = '';
+        if(tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('error');
+        return;
+    }
+
+    if(PROMO_CODES[code]) {
+        const reward = PROMO_CODES[code];
+        state.balance += reward;
+        state.usedPromos.push(code);
+        updateUI(); save();
+        
+        showToast(`Промокод активирован! +${formatNum(reward)} KC`);
+        input.value = '';
+        if(state.vibration && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
+    } else {
+        showToast('Неверный промокод!');
+        if(tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('error');
+    }
   });
 
   // === НОВАЯ ИГРА: ТРЕНАЖЕР АИМА ===
@@ -420,12 +483,11 @@
     const gameArea = document.getElementById('aimGame');
     const target = document.getElementById('aimTarget');
     
-    // Учитываем высоту хедера
     const maxX = gameArea.clientWidth - 60;
     const maxY = gameArea.clientHeight - 80;
     
     const randX = Math.random() * maxX;
-    const randY = Math.random() * maxY + 40; // Сдвиг вниз от хедера
+    const randY = Math.random() * maxY + 40;
 
     target.style.left = randX + 'px';
     target.style.top = randY + 'px';
@@ -433,7 +495,7 @@
 
   window.hitAimTarget = function(e) {
     if (!aimActive) return;
-    e.stopPropagation(); // Чтобы не срабатывало на другие клики
+    e.stopPropagation();
     
     aimScore++;
     document.getElementById('aimScore').innerText = `Попадания: ${aimScore}`;
@@ -447,7 +509,7 @@
     clearInterval(aimInterval);
     document.getElementById('aimTarget').style.display = 'none';
     
-    let reward = aimScore * 20; // 20 KC за попадание
+    let reward = aimScore * 20;
     if (reward > 0) {
         state.balance += reward;
         state.gamesPlayed++;
@@ -458,9 +520,7 @@
         showToast('Ты не попал ни по одной мишени!');
     }
 
-    setTimeout(() => {
-        cancelAimGame();
-    }, 2000);
+    setTimeout(() => { cancelAimGame(); }, 2000);
   }
 
   window.cancelAimGame = function() {
@@ -618,9 +678,6 @@
     }, 1500);
   }
 
-  // === РЕКЛАМА ===
-  const adController = window.Adsgram ? window.Adsgram.init({ blockId: "62705" }) : null;
-  
   // === АПГРЕЙДЫ ===
   document.getElementById('aBtn').addEventListener('click', () => {
     let price = getAutoTapPrice();
@@ -727,7 +784,7 @@
       return;
     }
     grid.innerHTML = '';
-    state.inventory.slice(0, 6).forEach(item => {
+    state.inventory.slice(0, 12).forEach(item => { // Показываем до 12 скинов
       const div = document.createElement('div');
       div.className = 'inv-item';
       div.style.borderBottomColor = item.color;
