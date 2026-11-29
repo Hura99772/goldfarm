@@ -9,497 +9,108 @@
 <script src="https://sad.adsgram.ai/js/sad.min.js"></script>
 <style>
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-
   :root {
-    --bg: #0f1117; --card: #181b24; --card-soft: #1f2430;
-    --gold: #f5a623; --orange: #ff6b00;
-    --text: #e9ecf5; --muted: #8b90a3; --border: #262b38;
-    --green: #38d39f; --red: #ff5a68;
+    --bg: #0f1117; --card: #181b24; --gold: #f5a623; --orange: #ff6b00;
+    --text: #e9ecf5; --muted: #8b90a3; --border: #262b38; --green: #38d39f;
   }
+  html, body { margin: 0; padding: 0; height: 100%; overflow-x: hidden; background: var(--bg); }
+  body { color: var(--text); font-family: -apple-system, BlinkMacSystemFont, sans-serif; font-size: 14px; user-select: none; -webkit-user-select: none; }
+  
+  #app { display: flex; flex-direction: column; height: 100vh; max-width: 560px; margin: 0 auto; background: var(--bg); overflow: hidden; }
+  
+  /* ХЕДЕР */
+  .topbar { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; background: #12141c; border-bottom: 1px solid var(--border); }
+  .profile { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+  .avatar { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 800; color: #1a1206; background: linear-gradient(135deg, #ffd36b, #f5a623, #ff6b00); }
+  .profile-name { font-size: 14px; font-weight: 700; }
+  .profile-sub { font-size: 11px; color: var(--muted); }
+  .channel-btn { padding: 8px 12px; border-radius: 12px; border: 1px solid rgba(245,166,35,0.45); background: rgba(245,166,35,0.1); color: var(--gold); font-size: 12px; font-weight: 700; text-decoration: none; }
 
-  html, body {
-    margin: 0; padding: 0; height: 100%; overflow-x: hidden;
-    background: var(--bg);
-  }
-
-  body {
-    color: var(--text);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-    font-size: 14px; line-height: 1.45; -webkit-font-smoothing: antialiased;
-    user-select: none; -webkit-user-select: none; overscroll-behavior-y: none;
-  }
-
-  #app {
-    display: flex; flex-direction: column; height: 100vh; height: 100dvh;
-    max-width: 560px; margin: 0 auto; overflow: hidden; background: var(--bg);
-  }
-
-  .topbar {
-    flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between;
-    gap: 10px; padding: 12px 14px; background: #12141c; border-bottom: 1px solid var(--border);
-  }
-
-  .profile {
-    display: flex; align-items: center; gap: 10px; min-width: 0;
-    cursor: pointer; padding: 4px 8px; margin: -4px -8px;
-    border-radius: 12px; transition: background 0.15s ease;
-  }
-  .profile:active { background: rgba(245,166,35,0.1); }
-
-  .avatar {
-    flex: 0 0 auto; width: 40px; height: 40px; border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 17px; font-weight: 800; text-transform: uppercase; color: #1a1206;
-    background: linear-gradient(135deg, #ffd36b 0%, #f5a623 55%, #ff6b00 100%);
-    box-shadow: 0 4px 14px rgba(245, 166, 35, 0.35);
-  }
-
-  .profile-info { min-width: 0; }
-  .profile-name { font-size: 14px; font-weight: 700; max-width: 46vw;
-    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .profile-sub { font-size: 11px; color: var(--muted); max-width: 46vw;
-    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-
-  .channel-btn {
-    flex: 0 0 auto; padding: 8px 12px; border-radius: 12px;
-    border: 1px solid rgba(245,166,35,0.45); background: rgba(245,166,35,0.1);
-    color: var(--gold); font-size: 12px; font-weight: 700;
-    font-family: inherit; cursor: pointer;
-  }
-  .channel-btn:active { transform: scale(0.97); }
-
-  main {
-    flex: 1 1 auto; min-height: 0; overflow-y: auto; overflow-x: hidden;
-    padding: 14px 14px 24px; -webkit-overflow-scrolling: touch;
-  }
-
+  /* ОСНОВНОЙ КОНТЕНТ */
+  main { flex: 1; overflow-y: auto; padding: 14px; padding-bottom: 80px; }
   .tab-panel { display: none; }
-  .tab-panel.active { display: block; animation: fadeIn 0.18s ease; }
-  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+  .tab-panel.active { display: block; animation: fadeIn 0.2s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
 
-  .card {
-    background: var(--card); border: 1px solid var(--border);
-    border-radius: 18px; padding: 16px; margin-bottom: 12px;
-  }
-  .card-title { font-size: 15px; font-weight: 800; margin-bottom: 10px; }
-  .text { margin: 0 0 10px; font-size: 13px; color: #b9bfd0; }
-  .text:last-child { margin-bottom: 0; }
-  .gold-text { color: var(--gold); }
+  /* КАРТОЧКИ И БАЛАНС */
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 16px; margin-bottom: 12px; }
+  .balance-label { font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; }
+  .balance-value { font-size: 34px; font-weight: 800; color: var(--gold); margin: 4px 0; }
+  .rate { font-size: 12px; color: var(--muted); margin-bottom: 10px; }
+  .stats-row { display: flex; gap: 10px; }
+  .stat-chip { flex: 1; padding: 8px 10px; border-radius: 10px; background: #10131b; border: 1px solid var(--border); font-size: 11px; color: var(--muted); }
+  .stat-chip b { display: block; font-size: 13px; color: var(--text); margin-top: 2px; }
 
-  .balance-label { font-size: 12px; font-weight: 600; letter-spacing: 0.6px;
-    text-transform: uppercase; color: var(--muted); }
-  .balance-value {
-    display: flex; align-items: baseline; gap: 8px; margin: 4px 0 6px;
-    font-size: 34px; font-weight: 800; color: var(--gold);
-    text-shadow: 0 4px 18px rgba(245,166,35,0.25); word-break: break-all;
-  }
-  .balance-value .unit { font-size: 15px; font-weight: 700; color: #c9a15a; }
-  .rate { font-size: 12px; color: var(--muted); }
+  /* ЭНЕРГИЯ */
+  .energy-head { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; margin-bottom: 8px; }
+  .energy-head span:last-child { color: var(--gold); }
+  .energy-bar { height: 14px; border-radius: 10px; background: #0b0d12; overflow: hidden; }
+  .energy-fill { height: 100%; width: 100%; background: linear-gradient(90deg, #f5a623, #ff6b00); transition: width 0.2s; }
 
-  .stats-row {
-    display: flex; gap: 10px; margin-top: 10px; flex-wrap: wrap;
-  }
-  .stat-chip {
-    flex: 1 1 calc(50% - 5px); min-width: 0;
-    padding: 8px 10px; border-radius: 10px;
-    background: #10131b; border: 1px solid var(--border);
-    font-size: 11px; color: var(--muted);
-  }
-  .stat-chip b { display: block; margin-top: 2px; font-size: 13px; color: var(--text); font-weight: 800; }
+  /* КНОПКА ТАПА */
+  .coin-wrap { display: flex; justify-content: center; padding: 20px 0; }
+  .coin { width: 200px; height: 200px; border-radius: 50%; border: none; background: radial-gradient(circle at 32% 26%, #ffe08a, #f5a623, #b35c00); box-shadow: 0 16px 44px rgba(245,166,35,0.32); color: #2a1a03; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; transition: transform 0.1s; }
+  .coin:active { transform: scale(0.92); }
+  .coin-emoji { font-size: 48px; }
+  .coin-label { font-size: 14px; font-weight: 900; letter-spacing: 2px; }
 
-  .daily-grid {
-    display: grid; grid-template-columns: repeat(7, 1fr);
-    gap: 5px; margin: 12px 0;
-  }
-  .daily-cell {
-    display: flex; flex-direction: column; align-items: center; gap: 2px;
-    padding: 8px 1px; border-radius: 10px; background: #10131b;
-    border: 1px solid var(--border); font-size: 8px; text-align: center;
-    transition: all 0.2s ease;
-  }
-  .daily-cell.active {
-    border-color: var(--gold); background: rgba(245,166,35,0.12);
-    box-shadow: 0 0 0 1px var(--gold), 0 6px 16px rgba(245,166,35,0.2);
-  }
-  .daily-cell.claimed {
-    opacity: 0.35;
-    background: rgba(56,211,159,0.08);
-    border-color: rgba(56,211,159,0.3);
-  }
-  .daily-cell .d-day { font-size: 9px; color: var(--muted); font-weight: 600; }
-  .daily-cell .d-reward { font-size: 11px; font-weight: 800; color: var(--gold); word-break: break-all; }
-  .daily-cell.claimed .d-reward { color: var(--green); }
+  /* КНОПКА РЕКЛАМЫ */
+  .bonus-btn { width: 100%; padding: 14px; border: none; border-radius: 16px; font-size: 14px; font-weight: 800; color: #1a1104; background: linear-gradient(135deg, #f5a623, #ff6b00); cursor: pointer; }
+  .bonus-btn:disabled { opacity: 0.5; }
 
-  .daily-btn {
-    width: 100%; padding: 13px 16px; border: none; border-radius: 14px;
-    font-family: inherit; font-size: 14px; font-weight: 800; cursor: pointer;
-    color: #1a1104; background: linear-gradient(135deg, #f5a623 0%, #ff6b00 100%);
-    box-shadow: 0 10px 26px rgba(255,107,0,0.28);
-    transition: transform 0.08s ease, opacity 0.2s ease;
-  }
-  .daily-btn:active { transform: scale(0.98); }
-  .daily-btn:disabled { opacity: 0.45; box-shadow: none; cursor: not-allowed;
-    color: var(--muted); background: #2a3040; }
-
-  .energy-head { display: flex; align-items: center; justify-content: space-between;
-    font-size: 13px; font-weight: 700; margin-bottom: 8px; }
-  .energy-head span:last-child { color: var(--gold); font-variant-numeric: tabular-nums; }
-
-  .energy-bar { height: 14px; border-radius: 10px; background: #0b0d12;
-    border: 1px solid #232838; overflow: hidden; }
-  .energy-fill { height: 100%; width: 100%; border-radius: 10px;
-    background: linear-gradient(90deg, #f5a623 0%, #ff6b00 100%);
-    transition: width 0.25s ease; }
-
-  .coin-wrap {
-    position: relative; display: flex; align-items: center;
-    justify-content: center; padding: 14px 0 8px;
-  }
-
-  .coin {
-    position: relative; width: clamp(168px, 54vw, 214px); height: clamp(168px, 54vw, 214px);
-    border: none; border-radius: 50%; padding: 0;
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    gap: 2px; cursor: pointer; touch-action: manipulation;
-    color: #2a1a03; font-family: inherit;
-    background: radial-gradient(circle at 32% 26%, #ffe08a 0%, #f5a623 42%, #e07b00 78%, #b35c00 100%);
-    box-shadow: 0 16px 44px rgba(245,166,35,0.32),
-                inset 0 -10px 22px rgba(120,60,0,0.45),
-                inset 0 8px 18px rgba(255,240,200,0.5);
-    transition: transform 0.08s ease;
-  }
-  .coin:active { transform: scale(0.93); }
-  .coin::after {
-    content: ""; position: absolute; inset: -12px; border-radius: 50%;
-    border: 2px solid rgba(245,166,35,0.28);
-    animation: coinPulse 2.4s ease-in-out infinite; pointer-events: none;
-  }
-  @keyframes coinPulse {
-    0%, 100% { transform: scale(1); opacity: 0.55; }
-    50% { transform: scale(1.07); opacity: 0.12; }
-  }
-  .coin-emoji { font-size: clamp(38px, 12vw, 48px); line-height: 1;
-    filter: drop-shadow(0 3px 6px rgba(80,40,0,0.35)); }
-  .coin-label { font-size: 13px; font-weight: 900; letter-spacing: 3px; opacity: 0.8; }
-  .coin-gain { font-size: 12px; font-weight: 700; opacity: 0.75; }
-
-  .tap-fx-layer { position: absolute; inset: 0; pointer-events: none; overflow: visible; }
-  .tap-fx {
-    position: absolute; font-size: 18px; font-weight: 800; color: var(--gold);
-    text-shadow: 0 2px 10px rgba(0,0,0,0.65); white-space: nowrap; pointer-events: none;
-    animation: floatUp 0.85s ease-out forwards;
-  }
-  @keyframes floatUp {
-    0% { opacity: 1; transform: translate(-50%, 0) scale(1); }
-    100% { opacity: 0; transform: translate(-50%, -74px) scale(1.25); }
-  }
-
-  .bonus-btn {
-    width: 100%; margin-top: 16px; padding: 14px 16px; border: none;
-    border-radius: 16px; display: flex; flex-direction: column; align-items: center;
-    gap: 3px; cursor: pointer; font-family: inherit; color: #1a1104;
-    background: linear-gradient(135deg, #f5a623 0%, #ff6b00 100%);
-    box-shadow: 0 10px 26px rgba(255,107,0,0.28);
-    transition: transform 0.08s ease, opacity 0.2s ease;
-  }
-  .bonus-btn:active { transform: scale(0.98); }
-  .bonus-btn:disabled { opacity: 0.45; box-shadow: none; cursor: not-allowed; }
-  .bonus-main { font-size: 14px; font-weight: 800; }
-  .bonus-sub { font-size: 11px; font-weight: 700; opacity: 0.75; }
-
+  /* АПГРЕЙДЫ */
   .upgrade-item { display: flex; align-items: center; gap: 12px; }
-  .upgrade-icon {
-    flex: 0 0 auto; width: 46px; height: 46px; border-radius: 14px;
-    display: flex; align-items: center; justify-content: center; font-size: 22px;
-    background: rgba(245,166,35,0.12);
-  }
-  .upgrade-info { flex: 1 1 auto; min-width: 0; }
-  .upgrade-title { font-size: 14px; font-weight: 700; }
-  .lvl { margin-left: 4px; font-size: 12px; font-weight: 600; color: var(--muted); }
-  .upgrade-sub { margin-top: 2px; font-size: 12px; color: var(--muted); }
+  .upgrade-icon { width: 46px; height: 46px; border-radius: 14px; background: rgba(245,166,35,0.12); display: flex; align-items: center; justify-content: center; font-size: 22px; }
+  .upgrade-info { flex: 1; }
+  .upgrade-title { font-weight: 700; font-size: 14px; }
+  .upgrade-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .buy-btn { padding: 10px 12px; border: none; border-radius: 12px; font-weight: 800; color: #1a1104; background: linear-gradient(135deg, #f5a623, #ff6b00); cursor: pointer; }
+  .buy-btn:disabled { opacity: 0.4; cursor: not-allowed; background: #2a3040; color: var(--muted); }
 
-  .level-progress {
-    margin-top: 8px; height: 6px; border-radius: 4px;
-    background: #0b0d12; overflow: hidden;
-  }
-  .level-progress-fill {
-    height: 100%; width: 0%; border-radius: 4px;
-    background: linear-gradient(90deg, #f5a623, #ff6b00);
-    transition: width 0.25s ease;
-  }
+  /* НИЖНЕЕ МЕНЮ */
+  .bottom-nav { position: absolute; bottom: 0; width: 100%; max-width: 560px; display: flex; justify-content: space-around; padding: 10px 0; background: #12141c; border-top: 1px solid var(--border); }
+  .nav-btn { display: flex; flex-direction: column; align-items: center; background: none; border: none; color: var(--muted); font-size: 10px; gap: 4px; cursor: pointer; }
+  .nav-btn.active { color: var(--gold); }
+  .nav-icon { font-size: 20px; }
 
-  .buy-btn {
-    flex: 0 0 auto; padding: 10px 12px; border: none; border-radius: 12px;
-    font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer;
-    color: #1a1104; background: linear-gradient(135deg, #f5a623, #ff6b00);
-    transition: transform 0.08s ease, opacity 0.2s ease;
-  }
-  .buy-btn:active { transform: scale(0.97); }
-  .buy-btn:disabled { opacity: 0.4; cursor: not-allowed; color: var(--muted); background: #2a3040; }
-
-  .ref-box { display: flex; gap: 8px; margin-top: 12px; }
-  .ref-input {
-    flex: 1 1 auto; min-width: 0; padding: 12px; border-radius: 12px;
-    border: 1px solid var(--border); background: #10131b; color: var(--muted);
-    font-size: 12px; font-family: inherit; outline: none;
-  }
-  .copy-btn {
-    flex: 0 0 auto; padding: 0 16px; border: none; border-radius: 12px;
-    font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer;
-    color: #1a1104; background: linear-gradient(135deg, #f5a623, #ff6b00);
-  }
-  .copy-btn:active { transform: scale(0.97); }
-
-  .option-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-  .option-title { font-size: 14px; font-weight: 700; }
-  .option-sub { margin-top: 2px; font-size: 12px; color: var(--muted); }
-
-  .switch { position: relative; flex: 0 0 auto; display: inline-block; width: 52px; height: 30px; }
-  .switch input { opacity: 0; width: 0; height: 0; }
-  .slider {
-    position: absolute; inset: 0; border-radius: 30px;
-    background: #2a3040; cursor: pointer; transition: background 0.2s ease;
-  }
-  .slider::before {
-    content: ""; position: absolute; top: 3px; left: 3px; width: 24px; height: 24px;
-    border-radius: 50%; background: #ffffff; transition: transform 0.2s ease;
-  }
-  .switch input:checked + .slider { background: linear-gradient(135deg, #f5a623, #ff6b00); }
-  .switch input:checked + .slider::before { transform: translateX(22px); }
-
-  .version-row {
-    display: flex; align-items: center; justify-content: space-between;
-    margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border);
-    font-size: 13px; color: var(--muted);
-  }
-  .version-tag {
-    padding: 3px 10px; border-radius: 8px; font-size: 12px; font-weight: 800;
-    color: var(--gold); background: rgba(245,166,35,0.12);
-    border: 1px solid rgba(245,166,35,0.35);
-  }
-
-  .changelog {
-    margin: 8px 0 0; padding-left: 20px;
-    color: #b9bfd0; font-size: 12px; line-height: 1.6;
-  }
-
-  .link-row {
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 10px 0; border-bottom: 1px solid var(--border);
-    font-size: 13px; color: var(--text);
-    text-decoration: none;
-    cursor: pointer;
-    background: none; border-left: none; border-right: none; border-top: none;
-    width: 100%; font-family: inherit; text-align: left;
-  }
-  .link-row:last-child { border-bottom: none; }
-  .link-row:active { opacity: 0.7; }
-  .link-row .lr-arrow { color: var(--muted); font-size: 14px; }
-
-  /* ===== МОДАЛКИ ===== */
-  .modal-overlay {
-    position: fixed; inset: 0;
-    background: rgba(0,0,0,0.75);
-    display: flex; align-items: center; justify-content: center;
-    padding: 20px; z-index: 200;
-    opacity: 0; pointer-events: none;
-    transition: opacity 0.2s ease;
-  }
+  /* МОДАЛКА ПРОФИЛЯ */
+  .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.75); display: flex; align-items: center; justify-content: center; z-index: 100; opacity: 0; pointer-events: none; transition: 0.2s; }
   .modal-overlay.show { opacity: 1; pointer-events: auto; }
-
-  .modal-card {
-    position: relative; width: 100%; max-width: 380px;
-    background: var(--card); border: 1px solid var(--border);
-    border-radius: 22px; padding: 28px 20px 20px;
-    text-align: center;
-    transform: translateY(20px) scale(0.95);
-    transition: transform 0.22s ease;
-  }
-  .modal-overlay.show .modal-card { transform: translateY(0) scale(1); }
-
-  .modal-close {
-    position: absolute; top: 10px; right: 10px;
-    width: 32px; height: 32px; border-radius: 50%;
-    border: none; background: #232a38; color: var(--text);
-    font-size: 14px; cursor: pointer;
-    display: flex; align-items: center; justify-content: center;
-    z-index: 10;
-  }
-  .modal-close:active { transform: scale(0.92); }
-
-  .modal-avatar {
-    width: 72px; height: 72px; border-radius: 50%;
-    margin: 0 auto 12px;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 30px; font-weight: 800; text-transform: uppercase;
-    color: #1a1206;
-    background: linear-gradient(135deg, #ffd36b 0%, #f5a623 55%, #ff6b00 100%);
-    box-shadow: 0 6px 22px rgba(245,166,35,0.45);
-  }
-  .modal-name { font-size: 18px; font-weight: 800; margin-bottom: 4px; word-break: break-word; }
-  .modal-handle { font-size: 13px; color: var(--muted); margin-bottom: 18px; }
-
-  .modal-stats {
-    display: grid; grid-template-columns: 1fr 1fr;
-    gap: 10px; margin-bottom: 16px;
-  }
-  .modal-stat {
-    background: #10131b; border: 1px solid var(--border);
-    border-radius: 12px; padding: 10px;
-  }
-  .ms-value { font-size: 18px; font-weight: 800; color: var(--gold); word-break: break-all; }
-  .ms-label { font-size: 11px; color: var(--muted); margin-top: 2px; }
-
-  .modal-info {
-    padding-top: 14px; border-top: 1px solid var(--border);
-    font-size: 12px; color: var(--muted); text-align: left;
-  }
-  .modal-info div { padding: 4px 0; }
-  .modal-info span { color: var(--text); font-weight: 600; }
-
-  .doc-modal .modal-card {
-    max-width: 480px;
-    max-height: 85vh;
-    padding: 24px 20px 20px;
-    text-align: left;
-    overflow-y: auto;
-  }
-  .doc-modal .modal-card h2 {
-    color: var(--gold); font-size: 16px; margin: 16px 0 8px;
-  }
-  .doc-modal .modal-card h2:first-of-type { margin-top: 0; }
-  .doc-modal .modal-card p {
-    margin: 0 0 10px; font-size: 13px; color: #b9bfd0; line-height: 1.6;
-  }
-  .doc-modal .modal-card .doc-title {
-    font-size: 18px; font-weight: 800; margin-bottom: 4px; color: var(--text);
-    text-align: center;
-  }
-  .doc-modal .modal-card .doc-meta {
-    font-size: 11px; color: var(--muted); text-align: center;
-    margin-bottom: 16px; padding-bottom: 14px;
-    border-bottom: 1px solid var(--border);
-  }
-  .doc-modal .modal-card a { color: var(--gold); text-decoration: none; }
-
-  /* ===== АДМИН-ПАНЕЛЬ ===== */
-  .hidden { display: none !important; }
-
-  .admin-card {
-    border: 1px dashed rgba(255,90,104,0.55) !important;
-    background: rgba(255,90,104,0.05) !important;
-  }
-
-  .admin-header {
-    display: flex; align-items: center; gap: 8px;
-    font-size: 14px; font-weight: 800; color: var(--red);
-    margin-bottom: 4px;
-  }
-
-  .admin-hint {
-    font-size: 11px; color: var(--muted); margin: 0 0 12px;
-  }
-
-  .admin-row {
-    display: flex; gap: 8px; margin-bottom: 8px;
-  }
-
-  .admin-input {
-    flex: 1; min-width: 0;
-    padding: 10px 12px;
-    border-radius: 10px;
-    border: 1px solid var(--border);
-    background: #10131b;
-    color: var(--text);
-    font-family: inherit;
-    font-size: 14px;
-    outline: none;
-  }
-  .admin-input:focus { border-color: var(--red); }
-
-  .admin-btn {
-    flex: 0 0 auto;
-    padding: 10px 14px;
-    border: none;
-    border-radius: 10px;
-    font-family: inherit;
-    font-size: 12px;
-    font-weight: 800;
-    cursor: pointer;
-    color: #1a1104;
-    background: linear-gradient(135deg, #f5a623, #ff6b00);
-    transition: transform 0.08s ease;
-  }
-  .admin-btn:active { transform: scale(0.97); }
-  .admin-btn.full { width: 100%; flex: none; margin-bottom: 8px; }
-  .admin-btn.danger { background: linear-gradient(135deg, #ff5a68, #c72d3a); color: #ffffff; }
-  .admin-btn.ghost { background: #2a3040; color: var(--text); }
-
-  .admin-state {
-    margin-top: 8px;
-    padding: 10px;
-    border-radius: 8px;
-    background: #0a0d13;
-    border: 1px solid var(--border);
-    color: #8b90a3;
-    font-family: ui-monospace, "SF Mono", Menlo, monospace;
-    font-size: 10px;
-    line-height: 1.45;
-    overflow-x: auto;
-    max-height: 320px;
-    white-space: pre;
-  }
-
-  .bottom-nav {
-    flex: 0 0 auto; display: grid; grid-template-columns: repeat(5, 1fr);
-    gap: 2px; padding: 8px 6px calc(8px + env(safe-area-inset-bottom));
-    background: #12141c; border-top: 1px solid var(--border);
-  }
-  .nav-btn {
-    display: flex; flex-direction: column; align-items: center; gap: 3px;
-    padding: 6px 2px; border: none; border-radius: 12px; background: transparent;
-    color: var(--muted); font-family: inherit; font-size: 10px; font-weight: 600;
-    cursor: pointer; transition: color 0.15s ease, background 0.15s ease;
-  }
-  .nav-btn.active { color: var(--gold); background: rgba(245,166,35,0.1); }
-  .nav-icon { font-size: 18px; line-height: 1; }
-  .nav-label { white-space: nowrap; }
-
-  .toast {
-    position: fixed; left: 50%; bottom: calc(88px + env(safe-area-inset-bottom));
-    transform: translate(-50%, 18px); max-width: 90vw;
-    padding: 11px 18px; border-radius: 12px; border: 1px solid #333c4e;
-    background: #232a38; color: var(--text); font-size: 13px; text-align: center;
-    opacity: 0; pointer-events: none;
-    transition: opacity 0.25s ease, transform 0.25s ease; z-index: 300;
-  }
+  .modal-card { background: var(--card); border: 1px solid var(--border); border-radius: 22px; padding: 25px; width: 90%; max-width: 350px; text-align: center; position: relative; }
+  .modal-close { position: absolute; top: 15px; right: 15px; background: #232a38; border: none; color: var(--text); width: 30px; height: 30px; border-radius: 50%; cursor: pointer; }
+  .modal-avatar { width: 75px; height: 75px; border-radius: 50%; margin: 0 auto 10px; display: flex; align-items: center; justify-content: center; font-size: 30px; font-weight: bold; color: #1a1206; background: linear-gradient(135deg, #ffd36b, #f5a623, #ff6b00); }
+  .modal-name { font-size: 18px; font-weight: 800; }
+  .modal-handle { font-size: 13px; color: var(--muted); margin-bottom: 15px; }
+  .modal-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 15px; }
+  .modal-stat { background: #10131b; border: 1px solid var(--border); border-radius: 12px; padding: 10px; }
+  .ms-value { font-size: 18px; font-weight: 800; color: var(--gold); }
+  .ms-label { font-size: 11px; color: var(--muted); }
+  .modal-info { border-top: 1px solid var(--border); padding-top: 12px; font-size: 12px; color: var(--muted); text-align: left; }
+  
+  .toast { position: fixed; bottom: 80px; left: 50%; transform: translate(-50%, 20px); background: #232a38; padding: 10px 18px; border-radius: 10px; font-size: 13px; opacity: 0; transition: 0.3s; pointer-events: none; z-index: 200; }
   .toast.show { opacity: 1; transform: translate(-50%, 0); }
 </style>
 </head>
 <body>
 <div id="app">
-
+  <!-- ХЕДЕР -->
   <header class="topbar">
-    <div class="profile" id="profileBtn" role="button" aria-label="Открыть профиль">
+    <div class="profile" id="profileBtn">
       <div class="avatar" id="avatarLetter">G</div>
-      <div class="profile-info">
+      <div>
         <div class="profile-name" id="userName">Игрок</div>
         <div class="profile-sub" id="userHandle">@guest</div>
       </div>
     </div>
-    <button type="button" class="channel-btn" id="channelBtn">📢 Канал</button>
+    <a href="https://t.me/goldfarm_so2_live" target="_blank" class="channel-btn">📢 Канал</a>
   </header>
 
   <main>
-
-    <!-- ФАРМ -->
-    <section class="tab-panel active" data-tab="farm">
+    <!-- ВКЛАДКА ФАРМ -->
+    <section class="tab-panel active" id="tab-farm">
       <div class="card">
         <div class="balance-label">Баланс</div>
-        <div class="balance-value">
-          <span id="balanceValue">0</span>
-          <span class="unit">KC</span>
-        </div>
+        <div class="balance-value"><span id="balanceValue">0</span> KC</div>
         <div class="rate">Курс: 250 KC = 1 Gold</div>
         <div class="stats-row">
           <div class="stat-chip">Тапов<b id="statTaps">0</b></div>
@@ -510,1245 +121,249 @@
       <div class="card">
         <div class="energy-head">
           <span>⚡ Энергия</span>
-          <span id="energyText">500 / 500</span>
+          <span id="energyText">0 / 500</span>
         </div>
-        <div class="energy-bar">
-          <div class="energy-fill" id="energyFill"></div>
-        </div>
+        <div class="energy-bar"><div class="energy-fill" id="energyFill"></div></div>
       </div>
 
       <div class="coin-wrap">
-        <button type="button" class="coin" id="coinBtn">
+        <button class="coin" id="coinBtn">
           <span class="coin-emoji">🪙</span>
           <span class="coin-label">ТАП</span>
-          <span class="coin-gain" id="coinGain">+1 KC</span>
         </button>
-        <div class="tap-fx-layer" id="tapFxLayer"></div>
       </div>
 
-      <button type="button" class="bonus-btn" id="bonusBtn">
-        <span class="bonus-main">🎬 Бонус: Полная ⚡ и +5 KC</span>
-        <span class="bonus-sub" id="bonusCounter">Просмотры сегодня: 0 / 40</span>
+      <button class="bonus-btn" id="bonusBtn">
+        🎬 Бонус: +5 KC и полная энергия <br>
+        <span style="font-size:11px; opacity:0.8;" id="bonusCounter">Просмотры: 0 / 40</span>
       </button>
     </section>
 
-    <!-- АПГРЕЙД -->
-    <section class="tab-panel" data-tab="upgrade">
+    <!-- ВКЛАДКА АПГРЕЙД -->
+    <section class="tab-panel" id="tab-upgrade">
       <div class="card">
         <div class="upgrade-item">
           <div class="upgrade-icon">👆</div>
           <div class="upgrade-info">
-            <div class="upgrade-title">Мультитап <span class="lvl" id="multitapLevel">Ур. 1</span></div>
-            <div class="upgrade-sub" id="multitapSub">Сейчас: +1 KC за клик</div>
-            <div class="level-progress"><div class="level-progress-fill" id="multitapProgress"></div></div>
+            <div class="upgrade-title">Мультитап <span id="mLevel" style="color:var(--muted);font-size:12px;">Ур. 1</span></div>
+            <div class="upgrade-sub" id="mSub">+1 KC за клик</div>
           </div>
-          <button type="button" class="buy-btn" id="multitapBtn">100 KC</button>
+          <button class="buy-btn" id="mBtn">100 KC</button>
         </div>
       </div>
-
       <div class="card">
         <div class="upgrade-item">
           <div class="upgrade-icon">🔋</div>
           <div class="upgrade-info">
-            <div class="upgrade-title">Запас энергии <span class="lvl" id="energyLevel">Ур. 1</span></div>
-            <div class="upgrade-sub" id="energySub">Макс. энергия: 500</div>
-            <div class="level-progress"><div class="level-progress-fill" id="energyProgress"></div></div>
+            <div class="upgrade-title">Запас энергии <span id="eLevel" style="color:var(--muted);font-size:12px;">Ур. 1</span></div>
+            <div class="upgrade-sub" id="eSub">Макс: 500</div>
           </div>
-          <button type="button" class="buy-btn" id="energyBtn">120 KC</button>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-title">🎁 Ежедневный бонус</div>
-        <div class="daily-grid" id="dailyGrid"></div>
-        <button type="button" class="daily-btn" id="dailyBtn">Забрать бонус</button>
-      </div>
-    </section>
-
-    <!-- ДРУЗЬЯ -->
-    <section class="tab-panel" data-tab="friends">
-      <div class="card">
-        <div class="card-title">👥 Приглашай друзей</div>
-        <p class="text">За каждого друга, который зайдёт в <b>GoldFarm SO2</b> по твоей ссылке, ты получаешь <b class="gold-text">+25 KC</b>.</p>
-        <p class="text">Бонус начисляется после первого входа друга в приложение. Чем больше друзей — тем быстрее копится Gold.</p>
-        <div class="ref-box">
-          <input type="text" class="ref-input" id="refInput" readonly value="">
-          <button type="button" class="copy-btn" id="copyRefBtn">Копировать</button>
+          <button class="buy-btn" id="eBtn">120 KC</button>
         </div>
       </div>
     </section>
 
-    <!-- ВЫВОД (скрыт) -->
-    <section class="tab-panel" data-tab="withdraw">
+    <!-- ВКЛАДКА ДРУЗЬЯ -->
+    <section class="tab-panel" id="tab-friends">
       <div class="card">
-        <div class="card-title">💸 Вывод голды — скоро</div>
-        <p class="text">Мы финализируем систему выплат. Запуск — в ближайшее время, следи за анонсами в <b class="gold-text">📢 Канале</b>.</p>
-        <p class="text">Пока копи KC и прокачивай мультитап — курс сохранён, ничего не сгорит.</p>
-      </div>
-
-      <div class="card">
-        <div class="card-title">📋 Что уже готово</div>
-        <p class="text">✅ Кликер с мультитапом и энергией<br>
-        ✅ Ежедневный бонус (до 1500 KC) — в «Апгрейде»<br>
-        ✅ Реферальная программа (+25 KC за друга)<br>
-        ✅ Рекламный бонус (+5 KC + полная ⚡)</p>
+        <div style="font-weight:800; font-size:16px; margin-bottom:10px;">👥 Приглашай друзей</div>
+        <p style="font-size:12px; color:var(--muted); margin-bottom:10px;">За каждого друга, который зайдёт по твоей ссылке, ты получаешь <b style="color:var(--gold)">+25 KC</b>.</p>
+        <input type="text" id="refInput" readonly style="width:100%; padding:12px; border-radius:12px; background:#10131b; border:1px solid var(--border); color:var(--muted); margin-bottom:10px; outline:none;">
+        <button id="copyRefBtn" style="width:100%; padding:12px; border:none; border-radius:12px; background:linear-gradient(135deg, #f5a623, #ff6b00); font-weight:800; cursor:pointer;">Копировать ссылку</button>
       </div>
     </section>
-
-    <!-- ОПЦИИ -->
-    <section class="tab-panel" data-tab="options">
-
-      <!-- АДМИН-ПАНЕЛЬ (видна только для ID 8849208006) -->
-      <div class="card admin-card hidden" id="adminCard">
-        <div class="admin-header">🛠️ Админ-панель</div>
-        <p class="admin-hint">Доступ: только @hqadm (ID 8849208006). Действия применяются к твоему аккаунту.</p>
-
-        <div class="admin-row">
-          <input type="number" class="admin-input" id="adminKCInput" inputmode="numeric" placeholder="KC">
-          <button type="button" class="admin-btn" id="adminAddKCBtn">+ KC</button>
-        </div>
-        <div class="admin-row">
-          <button type="button" class="admin-btn full ghost" id="adminQuickKC">⚡ Быстро +1000 KC</button>
-        </div>
-        <div class="admin-row">
-          <input type="number" class="admin-input" id="adminMultitapInput" inputmode="numeric" placeholder="Ур. мультитапа">
-          <button type="button" class="admin-btn" id="adminSetMultitapBtn">Уст.</button>
-        </div>
-        <div class="admin-row">
-          <input type="number" class="admin-input" id="adminEnergyLvlInput" inputmode="numeric" placeholder="Ур. энергии">
-          <button type="button" class="admin-btn" id="adminSetEnergyBtn">Уст.</button>
-        </div>
-        <button type="button" class="admin-btn full" id="adminFillEnergyBtn">⚡ Заполнить энергию</button>
-        <button type="button" class="admin-btn full" id="adminResetAdsBtn">🎬 Сбросить счётчик рекламы</button>
-        <button type="button" class="admin-btn full danger" id="adminResetAllBtn">🗑️ Полный сброс прогресса</button>
-        <button type="button" class="admin-btn full ghost" id="adminShowStateBtn">📊 Показать raw state</button>
-        <pre class="admin-state hidden" id="adminStateView"></pre>
-      </div>
-
-      <div class="card option-row">
-        <div>
-          <div class="option-title">Вибрация при клике</div>
-          <div class="option-sub">Тактильный отклик через Telegram</div>
-        </div>
-        <label class="switch">
-          <input type="checkbox" id="vibrationToggle">
-          <span class="slider"></span>
-        </label>
-      </div>
-
-      <div class="card option-row">
-        <div>
-          <div class="option-title">🔔 Напоминать о полной энергии</div>
-          <div class="option-sub">Уведомление при открытии, если энергия полная</div>
-        </div>
-        <label class="switch">
-          <input type="checkbox" id="energyNotifToggle">
-          <span class="slider"></span>
-        </label>
-      </div>
-
-      <div class="card">
-        <div class="card-title">О приложении</div>
-        <p class="text">GoldFarm SO2 — кликер для фанатов Standoff 2. Тапай монету, копи KC, прокачивай мультитап и обменивай валюту на Gold.</p>
-        <p class="text">Реклама показывается только по твоему желанию — геймплей всегда остаётся бесплатным.</p>
-        <div class="version-row">
-          <span>Версия</span>
-          <span class="version-tag">v1.5.0</span>
-        </div>
-        <div class="version-row" style="margin-top:8px;">
-          <span>Что нового</span>
-          <span class="version-tag" style="background:rgba(56,211,159,0.12);color:#38d39f;border-color:rgba(56,211,159,0.35);">NEW</span>
-        </div>
-        <ul class="changelog">
-          <li>Админ-панель (только для @hqadm)</li>
-          <li>Поддержка — @hqadm</li>
-          <li>Документы встроены в приложение</li>
-          <li>Пересчитан курс KC → Gold</li>
-        </ul>
-        <div class="version-row" style="margin-top:12px;">
-          <span>Разработчик</span>
-          <span style="color:var(--text);font-weight:600;">@hqadm</span>
-        </div>
-        <div class="version-row">
-          <span>Технологии</span>
-          <span style="color:var(--text);font-weight:600;">Telegram WebApp · Adsgram</span>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-title">💬 Поддержка</div>
-        <button type="button" class="link-row" id="supportChannelBtn">
-          <span>📢 Канал проекта</span>
-          <span class="lr-arrow">→</span>
-        </button>
-        <button type="button" class="link-row" id="supportSupportBtn">
-          <span>✍️ Написать в поддержку (@hqadm)</span>
-          <span class="lr-arrow">→</span>
-        </button>
-      </div>
-
-      <div class="card">
-        <div class="card-title">📄 Документы</div>
-        <button type="button" class="link-row" id="openPrivacyBtn">
-          <span>Политика конфиденциальности</span>
-          <span class="lr-arrow">→</span>
-        </button>
-        <button type="button" class="link-row" id="openTermsBtn">
-          <span>Пользовательское соглашение</span>
-          <span class="lr-arrow">→</span>
-        </button>
-      </div>
-    </section>
-
   </main>
 
+  <!-- НИЖНЕЕ МЕНЮ -->
   <nav class="bottom-nav">
-    <button type="button" class="nav-btn active" data-tab="farm">
-      <span class="nav-icon">⛏️</span>
-      <span class="nav-label">Фарм</span>
-    </button>
-    <button type="button" class="nav-btn" data-tab="upgrade">
-      <span class="nav-icon">⬆️</span>
-      <span class="nav-label">Апгрейд</span>
-    </button>
-    <button type="button" class="nav-btn" data-tab="friends">
-      <span class="nav-icon">👥</span>
-      <span class="nav-label">Друзья</span>
-    </button>
-    <button type="button" class="nav-btn" data-tab="withdraw">
-      <span class="nav-icon">🔒</span>
-      <span class="nav-label">Скоро</span>
-    </button>
-    <button type="button" class="nav-btn" data-tab="options">
-      <span class="nav-icon">⚙️</span>
-      <span class="nav-label">Опции</span>
-    </button>
+    <button class="nav-btn active" data-tab="farm"><span class="nav-icon">⛏️</span>Фарм</button>
+    <button class="nav-btn" data-tab="upgrade"><span class="nav-icon">⬆️</span>Апгрейд</button>
+    <button class="nav-btn" data-tab="friends"><span class="nav-icon">👥</span>Друзья</button>
   </nav>
+
+  <!-- МОДАЛКА ПРОФИЛЯ -->
+  <div class="modal-overlay" id="profileModal">
+    <div class="modal-card">
+      <button class="modal-close" id="modalClose">✕</button>
+      <div class="modal-avatar" id="modalAvatar">G</div>
+      <div class="modal-name" id="modalName">Игрок</div>
+      <div class="modal-handle" id="modalHandle">@guest</div>
+      <div class="modal-stats">
+        <div class="modal-stat"><div class="ms-value" id="modalTaps">0</div><div class="ms-label">Тапов</div></div>
+        <div class="modal-stat"><div class="ms-value" id="modalEarned">0</div><div class="ms-label">Заработано</div></div>
+        <div class="modal-stat"><div class="ms-value" id="modalAds">0</div><div class="ms-label">Рекламы</div></div>
+        <div class="modal-stat"><div class="ms-value" id="modalDays">1</div><div class="ms-label">Дней в игре</div></div>
+      </div>
+      <div class="modal-info">
+        <div>🆔 Telegram ID: <span id="modalId">0</span></div>
+        <div>📅 В игре с: <span id="modalSince">—</span></div>
+      </div>
+    </div>
+  </div>
 
   <div class="toast" id="toast"></div>
 </div>
 
-<!-- МОДАЛКА ПРОФИЛЯ -->
-<div class="modal-overlay" id="profileModal" aria-hidden="true">
-  <div class="modal-card" role="dialog" aria-modal="true" aria-label="Профиль">
-    <button type="button" class="modal-close" id="modalClose" aria-label="Закрыть">✕</button>
-    <div class="modal-avatar" id="modalAvatar">G</div>
-    <div class="modal-name" id="modalName">Игрок</div>
-    <div class="modal-handle" id="modalHandle">@guest</div>
-
-    <div class="modal-stats">
-      <div class="modal-stat">
-        <div class="ms-value" id="modalTaps">0</div>
-        <div class="ms-label">Тапов</div>
-      </div>
-      <div class="modal-stat">
-        <div class="ms-value" id="modalEarned">0</div>
-        <div class="ms-label">Заработано KC</div>
-      </div>
-      <div class="modal-stat">
-        <div class="ms-value" id="modalAds">0</div>
-        <div class="ms-label">Рекламы</div>
-      </div>
-      <div class="modal-stat">
-        <div class="ms-value" id="modalDays">1</div>
-        <div class="ms-label">Дней в игре</div>
-      </div>
-    </div>
-
-    <div class="modal-info">
-      <div>🆔 Telegram ID: <span id="modalId">0</span></div>
-      <div>📅 В игре с: <span id="modalSince">—</span></div>
-    </div>
-  </div>
-</div>
-
-<!-- МОДАЛКА ДОКУМЕНТОВ -->
-<div class="modal-overlay doc-modal" id="docModal" aria-hidden="true">
-  <div class="modal-card" role="dialog" aria-modal="true">
-    <button type="button" class="modal-close" id="docModalClose" aria-label="Закрыть">✕</button>
-    <div id="docContent"></div>
-  </div>
-</div>
-
 <script>
-(function () {
-  'use strict';
+  // === ИНИЦИАЛИЗАЦИЯ ===
+  const tg = window.Telegram.WebApp;
+  tg.expand();
+  const user = tg.initDataUnsafe?.user;
+  
+  // Данные пользователя
+  const displayName = user ? (user.first_name || 'Игрок') : 'Гость';
+  const displayHandle = user && user.username ? '@' + user.username : '@guest';
+  const avatarLetter = displayName.charAt(0).toUpperCase();
+  const telegramId = user ? user.id : '0';
+  const referralLink = `https://t.me/so2_goldfarm_bot?start=ref_${telegramId}`;
 
-  /* =========================================================
-     КОНСТАНТЫ
-     ========================================================= */
-  const BLOCK_ID = '62517';
-  const STORAGE_KEY = 'goldfarm_so2_state';
-  const CHANNEL_URL = 'https://t.me/goldfarm_so2_live';
-  const BOT_LINK = 'https://t.me/so2_goldfarm_bot';
-  const SUPPORT_URL = 'https://t.me/hqadm';
+  // Заполняем UI именами
+  document.getElementById('avatarLetter').innerText = avatarLetter;
+  document.getElementById('userName').innerText = displayName;
+  document.getElementById('userHandle').innerText = displayHandle;
+  document.getElementById('refInput').value = referralLink;
 
-  const ADMIN_ID = '8849208006';
-  const DEV_OVERRIDE = false; /* true — только для локального теста без Telegram */
-
-  const MAX_BONUS_PER_DAY = 40;
-  const AD_REWARD_KC = 5;
-  const ENERGY_REGEN_MS = 2000;
-  const BASE_MAX_ENERGY = 500;
-  const ENERGY_STEP = 25;
-  const MULTITAP_BASE_PRICE = 100;
-  const MULTITAP_MULT = 1.6;
-  const ENERGY_BASE_PRICE = 120;
-  const ENERGY_MULT = 1.55;
-
-  const PACKAGES = [
-    { gold: 10,  cost: 2500 },
-    { gold: 25,  cost: 6000 },
-    { gold: 50,  cost: 11500 },
-    { gold: 100, cost: 22000 },
-    { gold: 250, cost: 50000, badge: 'Выгода' },
-    { gold: 500, cost: 95000, badge: 'Лучший курс' }
-  ];
-
-  const DAILY_REWARDS = [50, 100, 200, 350, 500, 800, 1500];
-
-  /* =========================================================
-     TELEGRAM
-     ========================================================= */
-  const tg = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null;
-
-  if (tg) {
-    try { tg.ready(); } catch (e) {}
-    try { tg.expand(); } catch (e) {}
-    try { tg.setHeaderColor('#0f1117'); } catch (e) {}
-    try { tg.setBackgroundColor('#0f1117'); } catch (e) {}
-    try {
-      if (typeof tg.disableVerticalSwipes === 'function') tg.disableVerticalSwipes();
-    } catch (e) {}
-  }
-
-  function parseUserFromUrl() {
-    const sources = [];
-    if (window.location.hash) sources.push(window.location.hash.replace(/^#/, ''));
-    if (window.location.search) sources.push(window.location.search.replace(/^\?/, ''));
-    for (let i = 0; i < sources.length; i++) {
-      try {
-        const params = new URLSearchParams(sources[i]);
-        const raw = params.get('tgWebAppData');
-        if (!raw) continue;
-        const inner = new URLSearchParams(raw);
-        const userJson = inner.get('user');
-        if (!userJson) continue;
-        return JSON.parse(userJson);
-      } catch (e) {}
-    }
-    return null;
-  }
-
-  let tgUser = null;
-  if (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) tgUser = tg.initDataUnsafe.user;
-  if (!tgUser) tgUser = parseUserFromUrl();
-
-  const displayName = (function () {
-    if (!tgUser) return 'Гость';
-    const full = ((tgUser.first_name || '') + ' ' + (tgUser.last_name || '')).trim();
-    return full || tgUser.username || 'Игрок';
-  })();
-
-  const displayHandle = (tgUser && tgUser.username) ? ('@' + tgUser.username) : '@guest';
-  const avatarLetter = (displayName || 'G').charAt(0).toUpperCase();
-  const telegramId = (tgUser && tgUser.id) ? String(tgUser.id) : '0';
-  const referralLink = BOT_LINK + '?start=' + telegramId;
-
-  const isAdmin = (telegramId === ADMIN_ID) || DEV_OVERRIDE;
-
-  /* =========================================================
-     ДАТЫ
-     ========================================================= */
-  function todayKey() {
-    const d = new Date();
-    return d.getFullYear() + '-' +
-      String(d.getMonth() + 1).padStart(2, '0') + '-' +
-      String(d.getDate()).padStart(2, '0');
-  }
-
-  function yesterdayKey() {
-    const d = new Date();
-    d.setDate(d.getDate() - 1);
-    return d.getFullYear() + '-' +
-      String(d.getMonth() + 1).padStart(2, '0') + '-' +
-      String(d.getDate()).padStart(2, '0');
-  }
-
-  function formatDate(ts) {
-    const d = new Date(ts);
-    return String(d.getDate()).padStart(2, '0') + '.' +
-           String(d.getMonth() + 1).padStart(2, '0') + '.' +
-           d.getFullYear();
-  }
-
-  /* =========================================================
-     СОСТОЯНИЕ
-     ========================================================= */
-  function createDefaultState() {
-    return {
-      balance: 0,
-      energy: BASE_MAX_ENERGY,
-      energyUpdatedAt: Date.now(),
-      multitapLevel: 1,
-      energyLevel: 1,
-      bonusViews: 0,
-      bonusDate: todayKey(),
-      dailyStreak: 0,
-      dailyLastDate: '',
-      vibration: true,
-      energyNotif: true,
-      lastEnergyFullNotif: '',
-      registeredAt: Date.now(),
-      gold: 0,
-      requests: [],
-      totalTaps: 0,
-      totalEarned: 0
-    };
-  }
-
-  function normalizeState(raw) {
-    const base = createDefaultState();
-    if (!raw || typeof raw !== 'object') return base;
-    const s = Object.assign(base, raw);
-    s.balance = Math.max(0, Math.floor(Number(s.balance) || 0));
-    s.gold = Math.max(0, Math.floor(Number(s.gold) || 0));
-    s.multitapLevel = Math.max(1, Math.floor(Number(s.multitapLevel) || 1));
-    s.energyLevel = Math.max(1, Math.floor(Number(s.energyLevel) || 1));
-    s.bonusViews = Math.max(0, Math.min(MAX_BONUS_PER_DAY, Math.floor(Number(s.bonusViews) || 0)));
-    s.dailyStreak = Math.max(0, Math.min(7, Math.floor(Number(s.dailyStreak) || 0)));
-    s.dailyLastDate = typeof s.dailyLastDate === 'string' ? s.dailyLastDate : '';
-    s.totalTaps = Math.max(0, Math.floor(Number(s.totalTaps) || 0));
-    s.totalEarned = Math.max(0, Math.floor(Number(s.totalEarned) || 0));
-
-    const energy = Number(s.energy);
-    s.energy = isFinite(energy) ? Math.max(0, energy) : BASE_MAX_ENERGY;
-    const ts = Number(s.energyUpdatedAt);
-    s.energyUpdatedAt = isFinite(ts) && ts > 0 ? ts : Date.now();
-
-    const reg = Number(s.registeredAt);
-    s.registeredAt = isFinite(reg) && reg > 0 ? reg : Date.now();
-
-    s.vibration = s.vibration !== false;
-    s.energyNotif = s.energyNotif !== false;
-    s.lastEnergyFullNotif = typeof s.lastEnergyFullNotif === 'string' ? s.lastEnergyFullNotif : '';
-    s.bonusDate = typeof s.bonusDate === 'string' ? s.bonusDate : todayKey();
-    s.requests = Array.isArray(s.requests) ? s.requests.slice(0, 50) : [];
-    return s;
-  }
-
-  let state = createDefaultState();
-  let sessionStartBalance = 0;
-
-  function getMaxEnergy() {
-    return BASE_MAX_ENERGY + (state.energyLevel - 1) * ENERGY_STEP;
-  }
-  function getTapReward() { return state.multitapLevel; }
-  function getMultitapPrice() {
-    return Math.ceil((MULTITAP_BASE_PRICE * Math.pow(MULTITAP_MULT, state.multitapLevel - 1)) / 10) * 10;
-  }
-  function getEnergyPrice() {
-    return Math.ceil((ENERGY_BASE_PRICE * Math.pow(ENERGY_MULT, state.energyLevel - 1)) / 10) * 10;
-  }
-  function getDaysInGame() {
-    const ms = Date.now() - state.registeredAt;
-    return Math.max(1, Math.floor(ms / 86400000) + 1);
-  }
-
-  let localRaw = null;
-  try { localRaw = localStorage.getItem(STORAGE_KEY); } catch (e) { localRaw = null; }
-  if (localRaw) {
-    try { state = normalizeState(JSON.parse(localRaw)); } catch (e) { state = createDefaultState(); }
-  }
-
-  if (tg && tg.CloudStorage && typeof tg.CloudStorage.getItem === 'function') {
-    try {
-      tg.CloudStorage.getItem(STORAGE_KEY, function (err, value) {
-        if (!err && value && !localRaw) {
-          try { state = normalizeState(JSON.parse(value)); refreshAll(); } catch (e) {}
-        }
-      });
-    } catch (e) {}
-  }
-
-  sessionStartBalance = state.balance;
-
-  let cloudSaveTimer = null;
-  function saveState() {
-    let json;
-    try { json = JSON.stringify(state); } catch (e) { return; }
-    try { localStorage.setItem(STORAGE_KEY, json); } catch (e) {}
-    if (cloudSaveTimer) clearTimeout(cloudSaveTimer);
-    cloudSaveTimer = setTimeout(function () {
-      if (tg && tg.CloudStorage && typeof tg.CloudStorage.setItem === 'function') {
-        try { tg.CloudStorage.setItem(STORAGE_KEY, json, function () {}); } catch (e) {}
-      }
-    }, 3000);
-  }
-
-  function ensureDailyReset() {
-    const key = todayKey();
-    if (state.bonusDate !== key) {
-      state.bonusDate = key;
-      state.bonusViews = 0;
-    }
-  }
-
-  function applyEnergyRegen() {
-    const maxEnergy = getMaxEnergy();
-    const now = Date.now();
-    if (state.energy >= maxEnergy) {
-      state.energy = maxEnergy;
-      state.energyUpdatedAt = now;
-      return 0;
-    }
-    const last = state.energyUpdatedAt || now;
-    const ticks = Math.floor((now - last) / ENERGY_REGEN_MS);
-    if (ticks <= 0) return 0;
-    const gained = Math.min(ticks, maxEnergy - state.energy);
-    state.energy = Math.min(maxEnergy, state.energy + ticks);
-    state.energyUpdatedAt = last + ticks * ENERGY_REGEN_MS;
-    if (state.energy >= maxEnergy) {
-      state.energy = maxEnergy;
-      state.energyUpdatedAt = now;
-    }
-    return gained;
-  }
-
-  /* =========================================================
-     DOM
-     ========================================================= */
-  const el = {
-    profileBtn: document.getElementById('profileBtn'),
-    avatarLetter: document.getElementById('avatarLetter'),
-    userName: document.getElementById('userName'),
-    userHandle: document.getElementById('userHandle'),
-    channelBtn: document.getElementById('channelBtn'),
-
-    balanceValue: document.getElementById('balanceValue'),
-    statTaps: document.getElementById('statTaps'),
-    statSession: document.getElementById('statSession'),
-
-    dailyGrid: document.getElementById('dailyGrid'),
-    dailyBtn: document.getElementById('dailyBtn'),
-
-    energyText: document.getElementById('energyText'),
-    energyFill: document.getElementById('energyFill'),
-
-    coinBtn: document.getElementById('coinBtn'),
-    coinGain: document.getElementById('coinGain'),
-    tapFxLayer: document.getElementById('tapFxLayer'),
-
-    bonusBtn: document.getElementById('bonusBtn'),
-    bonusCounter: document.getElementById('bonusCounter'),
-
-    multitapLevel: document.getElementById('multitapLevel'),
-    multitapSub: document.getElementById('multitapSub'),
-    multitapBtn: document.getElementById('multitapBtn'),
-    multitapProgress: document.getElementById('multitapProgress'),
-
-    energyLevel: document.getElementById('energyLevel'),
-    energySub: document.getElementById('energySub'),
-    energyBtn: document.getElementById('energyBtn'),
-    energyProgress: document.getElementById('energyProgress'),
-
-    refInput: document.getElementById('refInput'),
-    copyRefBtn: document.getElementById('copyRefBtn'),
-
-    vibrationToggle: document.getElementById('vibrationToggle'),
-    energyNotifToggle: document.getElementById('energyNotifToggle'),
-
-    profileModal: document.getElementById('profileModal'),
-    modalClose: document.getElementById('modalClose'),
-    modalAvatar: document.getElementById('modalAvatar'),
-    modalName: document.getElementById('modalName'),
-    modalHandle: document.getElementById('modalHandle'),
-    modalTaps: document.getElementById('modalTaps'),
-    modalEarned: document.getElementById('modalEarned'),
-    modalAds: document.getElementById('modalAds'),
-    modalDays: document.getElementById('modalDays'),
-    modalId: document.getElementById('modalId'),
-    modalSince: document.getElementById('modalSince'),
-
-    docModal: document.getElementById('docModal'),
-    docModalClose: document.getElementById('docModalClose'),
-    docContent: document.getElementById('docContent'),
-    openPrivacyBtn: document.getElementById('openPrivacyBtn'),
-    openTermsBtn: document.getElementById('openTermsBtn'),
-
-    supportChannelBtn: document.getElementById('supportChannelBtn'),
-    supportSupportBtn: document.getElementById('supportSupportBtn'),
-
-    /* Админка */
-    adminCard: document.getElementById('adminCard'),
-    adminKCInput: document.getElementById('adminKCInput'),
-    adminAddKCBtn: document.getElementById('adminAddKCBtn'),
-    adminQuickKC: document.getElementById('adminQuickKC'),
-    adminMultitapInput: document.getElementById('adminMultitapInput'),
-    adminSetMultitapBtn: document.getElementById('adminSetMultitapBtn'),
-    adminEnergyLvlInput: document.getElementById('adminEnergyLvlInput'),
-    adminSetEnergyBtn: document.getElementById('adminSetEnergyBtn'),
-    adminFillEnergyBtn: document.getElementById('adminFillEnergyBtn'),
-    adminResetAdsBtn: document.getElementById('adminResetAdsBtn'),
-    adminResetAllBtn: document.getElementById('adminResetAllBtn'),
-    adminShowStateBtn: document.getElementById('adminShowStateBtn'),
-    adminStateView: document.getElementById('adminStateView'),
-
-    toast: document.getElementById('toast'),
-    navButtons: Array.prototype.slice.call(document.querySelectorAll('.nav-btn')),
-    panels: Array.prototype.slice.call(document.querySelectorAll('.tab-panel'))
+  // === СОСТОЯНИЕ (Сохраняется в памяти телефона) ===
+  let state = JSON.parse(localStorage.getItem('gf_state')) || {
+    balance: 0, energy: 500, maxEnergy: 500,
+    multitapLvl: 1, energyLvl: 1, taps: 0, ads: 0,
+    registeredAt: new Date().toLocaleDateString('ru-RU')
   };
+  let sessionStart = state.balance;
 
-  /* =========================================================
-     UI ХЕЛПЕРЫ
-     ========================================================= */
-  function formatNumber(v) {
-    return Math.floor(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+  function save() { localStorage.setItem('gf_state', JSON.stringify(state)); }
+  function formatNum(n) { return Math.floor(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
+
+  // === ОТРИСОВКА ===
+  function updateUI() {
+    document.getElementById('balanceValue').innerText = formatNum(state.balance);
+    document.getElementById('statTaps').innerText = formatNum(state.taps);
+    
+    let sessionEarned = state.balance - sessionStart;
+    document.getElementById('statSession').innerText = (sessionEarned >= 0 ? '+' : '') + formatNum(sessionEarned) + ' KC';
+
+    document.getElementById('energyText').innerText = `${Math.floor(state.energy)} / ${state.maxEnergy}`;
+    document.getElementById('energyFill').style.width = `${(state.energy / state.maxEnergy) * 100}%`;
+    document.getElementById('bonusCounter').innerText = `Просмотры: ${state.ads} / 40`;
+
+    // Апгрейды
+    document.getElementById('mLevel').innerText = `Ур. ${state.multitapLvl}`;
+    document.getElementById('mSub').innerText = `+${state.multitapLvl} KC за клик`;
+    let mPrice = 100 * Math.pow(1.6, state.multitapLvl - 1);
+    document.getElementById('mBtn').innerText = `${formatNum(mPrice)} KC`;
+    document.getElementById('mBtn').disabled = state.balance < mPrice;
+
+    document.getElementById('eLevel').innerText = `Ур. ${state.energyLvl}`;
+    document.getElementById('eSub').innerText = `Макс: ${state.maxEnergy}`;
+    let ePrice = 120 * Math.pow(1.55, state.energyLvl - 1);
+    document.getElementById('eBtn').innerText = `${formatNum(ePrice)} KC`;
+    document.getElementById('eBtn').disabled = state.balance < ePrice;
   }
 
-  let toastTimer = null;
-  function showToast(text) {
-    el.toast.textContent = text;
-    el.toast.classList.add('show');
-    if (toastTimer) clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { el.toast.classList.remove('show'); }, 2600);
-  }
+  // === ТАПЫ ===
+  document.getElementById('coinBtn').addEventListener('click', () => {
+    if (state.energy <= 0) { showToast('Энергия на нуле!'); return; }
+    state.energy -= 1;
+    state.balance += state.multitapLvl;
+    state.taps += 1;
+    updateUI();
+    save();
+    if(tg.HapticFeedback) tg.HapticFeedback.impactOccurred('light');
+  });
 
-  function haptic(type) {
-    if (!state.vibration || !tg || !tg.HapticFeedback) return;
+  // === РЕКЛАМА (ADSGRAM) ===
+  const adController = window.Adsgram ? window.Adsgram.init({ blockId: "62517" }) : null;
+  document.getElementById('bonusBtn').addEventListener('click', async () => {
+    if (state.ads >= 40) { showToast('Лимит на сегодня'); return; }
+    if (!adController) { showToast('Реклама недоступна'); return; }
+
+    document.getElementById('bonusBtn').innerText = "Загрузка...";
     try {
-      if (type === 'light') tg.HapticFeedback.impactOccurred('light');
-      else if (type === 'medium') tg.HapticFeedback.impactOccurred('medium');
-      else if (type === 'success') tg.HapticFeedback.notificationOccurred('success');
-      else if (type === 'error') tg.HapticFeedback.notificationOccurred('error');
-    } catch (e) {}
-  }
-
-  function switchTab(name) {
-    el.panels.forEach(function (p) { p.classList.toggle('active', p.dataset.tab === name); });
-    el.navButtons.forEach(function (b) { b.classList.toggle('active', b.dataset.tab === name); });
-    const main = document.querySelector('main');
-    if (main) main.scrollTop = 0;
-  }
-
-  function spawnTapFx(amount) {
-    const wrap = el.coinBtn.parentElement;
-    if (!wrap) return;
-    const fx = document.createElement('span');
-    fx.className = 'tap-fx';
-    fx.textContent = '+' + amount + ' KC';
-    const cx = wrap.clientWidth / 2;
-    const cy = wrap.clientHeight / 2;
-    fx.style.left = (cx + (Math.random() - 0.5) * 70) + 'px';
-    fx.style.top = (cy - 20 + (Math.random() - 0.5) * 40) + 'px';
-    el.tapFxLayer.appendChild(fx);
-    setTimeout(function () {
-      if (fx.parentNode) fx.parentNode.removeChild(fx);
-    }, 900);
-  }
-
-  /* =========================================================
-     МОДАЛКА ПРОФИЛЯ
-     ========================================================= */
-  function openProfileModal() {
-    el.modalAvatar.textContent = avatarLetter;
-    el.modalName.textContent = displayName;
-    el.modalHandle.textContent = displayHandle;
-    el.modalTaps.textContent = formatNumber(state.totalTaps);
-    el.modalEarned.textContent = formatNumber(state.totalEarned);
-    el.modalAds.textContent = formatNumber(state.bonusViews);
-    el.modalDays.textContent = getDaysInGame();
-    el.modalId.textContent = telegramId;
-    el.modalSince.textContent = formatDate(state.registeredAt);
-    el.profileModal.classList.add('show');
-    el.profileModal.setAttribute('aria-hidden', 'false');
-    document.body.style.overflow = 'hidden';
-    haptic('light');
-  }
-
-  function closeProfileModal() {
-    el.profileModal.classList.remove('show');
-    el.profileModal.setAttribute('aria-hidden', 'true');
-    document.body.style.overflow = '';
-  }
-
-  /* =========================================================
-     МОДАЛКА ДОКУМЕНТОВ
-     ========================================================= */
-  const PRIVACY_HTML = `
-    <div class="doc-title">Политика конфиденциальности</div>
-    <div class="doc-meta">GoldFarm SO2 · Обновлено 29.11.2026</div>
-
-    <p>Настоящая Политика описывает, какие данные собирает Telegram Mini App «GoldFarm SO2» (далее — Приложение), как они используются и как вы можете их удалить.</p>
-
-    <h2>1. Какие данные собираются</h2>
-    <p>Приложение получает от Telegram следующие данные: уникальный ID пользователя, имя, фамилию (если указана), username (если указан), язык интерфейса. Данные передаются через официальный Telegram WebApp SDK. Платёжные данные, номера карт и пароли Приложение не собирает и не хранит.</p>
-
-    <h2>2. Как используются данные</h2>
-    <p>Данные используются исключительно для: авторизации в Приложении, сохранения игрового прогресса (баланс, апгрейды, счётчики), начисления реферальных бонусов и обработки заявок на внутриигровые награды. Данные не продаются и не передаются третьим лицам, кроме случаев, предусмотренных законом.</p>
-
-    <h2>3. Хранение данных</h2>
-    <p>Игровой прогресс сохраняется локально на устройстве (localStorage) и в Telegram CloudStorage. Серверная часть Приложения может хранить ID пользователя, игровой прогресс и историю заявок в течение срока использования Приложения.</p>
-
-    <h2>4. Реклама</h2>
-    <p>В Приложении используется рекламная сеть Adsgram. Рекламные ролики показываются только по добровольному нажатию кнопки «Бонус». Adsgram может собирать технические данные устройства для показа рекламы в соответствии со своей политикой конфиденциальности.</p>
-
-    <h2>5. Удаление данных</h2>
-    <p>Вы можете в любой момент запросить удаление своих данных, написав в поддержку: <a href="https://t.me/hqadm" target="_blank">@hqadm</a>. Данные будут удалены в течение 7 рабочих дней.</p>
-
-    <h2>6. Контакты</h2>
-    <p>По всем вопросам: <a href="https://t.me/hqadm" target="_blank">@hqadm</a></p>
-
-    <h2>7. Изменения политики</h2>
-    <p>Актуальная версия Политики всегда доступна внутри Приложения в разделе «Опции → Документы». Продолжая пользоваться Приложением, вы соглашаетесь с текущей редакцией.</p>
-  `;
-
-  const TERMS_HTML = `
-    <div class="doc-title">Пользовательское соглашение</div>
-    <div class="doc-meta">GoldFarm SO2 · Обновлено 29.11.2026</div>
-
-    <p>Настоящее Соглашение регулирует использование Telegram Mini App «GoldFarm SO2» (далее — Приложение). Запуская Приложение, вы соглашаетесь с условиями ниже.</p>
-
-    <h2>1. Суть сервиса</h2>
-    <p>Приложение — развлекательный кликер, в котором пользователь зарабатывает внутриигровую валюту «Kai Coin (KC)» за тапы, ежедневные бонусы и просмотр добровольной рекламы. Валюта может быть обменяна на внутриигровую «Gold» согласно курсу в Приложении.</p>
-
-    <h2>2. Виртуальные предметы</h2>
-    <p>Все награды, включая Gold, KC и внутриигровые предметы, являются виртуальными и не имеют денежной стоимости. Приложение не продаёт их за реальные деньги и не гарантирует обмен на реальные ценности вне правил, опубликованных в официальном канале.</p>
-
-    <h2>3. Правила использования</h2>
-    <p>Запрещено: использование автоматических скриптов, ботов, эмуляторов тапов; создание множественных аккаунтов для накрутки KC; передача аккаунта третьим лицам; попытки обхода рекламных лимитов и дневных ограничений. При нарушении — прогресс может быть аннулирован без компенсации.</p>
-
-    <h2>4. Реклама</h2>
-    <p>Приложение использует рекламную сеть Adsgram. Реклама показывается только по добровольному нажатию кнопки «Бонус». Отказ от просмотра не блокирует основной геймплей.</p>
-
-    <h2>5. Ограничение ответственности</h2>
-    <p>Приложение предоставляется «как есть». Разработчик не гарантирует бесперебойную работу, не несёт ответственности за возможные сбои, потерю прогресса (за исключением случаев, вызванных ошибкой на нашей стороне) и за действия третьих лиц (Telegram, Adsgram).</p>
-
-    <h2>6. Изменения</h2>
-    <p>Разработчик вправе изменять условия, курс, цены апгрейдов и правила начислений. Актуальная версия Соглашения всегда доступна внутри Приложения в разделе «Опции → Документы».</p>
-
-    <h2>7. Контакты</h2>
-    <p>По всем вопросам: <a href="https://t.me/hqadm" target="_blank">@hqadm</a></p>
-  `;
-
-  function openDocModal(html) {
-    el.docContent.innerHTML = html;
-    el.docModal.classList.add('show');
-    el.docModal.setAttribute('aria-hidden', 'false');
-    document.body.style.overflow = 'hidden';
-    haptic('light');
-  }
-
-  function closeDocModal() {
-    el.docModal.classList.remove('show');
-    el.docModal.setAttribute('aria-hidden', 'true');
-    document.body.style.overflow = '';
-  }
-
-  /* =========================================================
-     ОТРИСОВКА
-     ========================================================= */
-  function updateFarm() {
-    const maxEnergy = getMaxEnergy();
-    el.balanceValue.textContent = formatNumber(state.balance);
-    el.statTaps.textContent = formatNumber(state.totalTaps);
-    const delta = state.balance - sessionStartBalance;
-    el.statSession.textContent = (delta >= 0 ? '+' : '') + formatNumber(delta) + ' KC';
-
-    el.energyText.textContent = Math.floor(state.energy) + ' / ' + maxEnergy;
-    el.energyFill.style.width = Math.max(0, Math.min(100, (state.energy / maxEnergy) * 100)) + '%';
-
-    el.coinGain.textContent = '+' + getTapReward() + ' KC';
-    el.bonusCounter.textContent = 'Просмотры сегодня: ' + state.bonusViews + ' / ' + MAX_BONUS_PER_DAY;
-    el.bonusBtn.disabled = state.bonusViews >= MAX_BONUS_PER_DAY;
-  }
-
-  function updateDailyBonus() {
-    const today = todayKey();
-    const yesterday = yesterdayKey();
-
-    let currentDay;
-    if (state.dailyLastDate === today) {
-      currentDay = 0;
-    } else if (state.dailyLastDate === yesterday) {
-      currentDay = state.dailyStreak % 7;
-      if (currentDay === 0) currentDay = 7;
-    } else {
-      currentDay = 0;
+      await adController.show();
+      state.ads += 1;
+      state.balance += 5;
+      state.energy = state.maxEnergy;
+      updateUI(); save();
+      showToast('+5 KC и энергия!');
+    } catch (e) {
+      showToast('Ролик не досмотрен');
     }
-
-    el.dailyGrid.innerHTML = '';
-    for (let i = 0; i < 7; i++) {
-      const cell = document.createElement('div');
-      cell.className = 'daily-cell';
-      const dayNum = i + 1;
-      const reward = DAILY_REWARDS[i];
-      const claimedIdx = (state.dailyLastDate === today) ? (state.dailyStreak - 1) : -1;
-
-      if (i === currentDay) cell.classList.add('active');
-      if (claimedIdx >= 0 && i <= claimedIdx) cell.classList.add('claimed');
-
-      const dDay = document.createElement('div');
-      dDay.className = 'd-day';
-      dDay.textContent = 'Д' + dayNum;
-
-      const dRew = document.createElement('div');
-      dRew.className = 'd-reward';
-      dRew.textContent = reward >= 1000 ? (reward / 1000) + 'k' : String(reward);
-
-      cell.appendChild(dDay);
-      cell.appendChild(dRew);
-      el.dailyGrid.appendChild(cell);
-    }
-
-    if (state.dailyLastDate === today) {
-      el.dailyBtn.disabled = true;
-      el.dailyBtn.textContent = 'Бонус на сегодня получен ✓';
-    } else {
-      el.dailyBtn.disabled = false;
-      const idx = (state.dailyLastDate === yesterday) ? (state.dailyStreak % 7) : 0;
-      const reward = DAILY_REWARDS[idx];
-      el.dailyBtn.textContent = 'Забрать +' + formatNumber(reward) + ' KC';
-    }
-  }
-
-  function updateUpgrades() {
-    el.multitapLevel.textContent = 'Ур. ' + state.multitapLevel;
-    el.multitapSub.textContent = 'Сейчас: +' + getTapReward() + ' KC за клик';
-    const mPrice = getMultitapPrice();
-    el.multitapBtn.textContent = formatNumber(mPrice) + ' KC';
-    el.multitapBtn.disabled = state.balance < mPrice;
-    el.multitapProgress.style.width = Math.min(100, (state.balance / mPrice) * 100) + '%';
-
-    el.energyLevel.textContent = 'Ур. ' + state.energyLevel;
-    el.energySub.textContent = 'Макс. энергия: ' + getMaxEnergy();
-    const ePrice = getEnergyPrice();
-    el.energyBtn.textContent = formatNumber(ePrice) + ' KC';
-    el.energyBtn.disabled = state.balance < ePrice;
-    el.energyProgress.style.width = Math.min(100, (state.balance / ePrice) * 100) + '%';
-  }
-
-  function updateOptions() {
-    el.vibrationToggle.checked = state.vibration;
-    el.energyNotifToggle.checked = state.energyNotif;
-  }
-
-  function refreshAll() {
-    updateFarm();
-    updateDailyBonus();
-    updateUpgrades();
-    updateOptions();
-  }
-
-  /* =========================================================
-     УВЕДОМЛЕНИЕ О ПОЛНОЙ ЭНЕРГИИ
-     ========================================================= */
-  function checkEnergyNotification() {
-    if (!state.energyNotif) return;
-    const maxEnergy = getMaxEnergy();
-    if (state.energy < maxEnergy) return;
-    const today = todayKey();
-    if (state.lastEnergyFullNotif === today) return;
-    state.lastEnergyFullNotif = today;
-    saveState();
-    showToast('⚡ Энергия восстановлена — заходи фармить!');
-  }
-
-  /* =========================================================
-     ADSGRAM
-     ========================================================= */
-  let adController = null;
-  let adBusy = false;
-
-  function getAdController() {
-    if (adController) return adController;
-    try {
-      if (window.Adsgram && typeof window.Adsgram.init === 'function') {
-        adController = window.Adsgram.init({ blockId: BLOCK_ID });
-      }
-    } catch (e) { adController = null; }
-    return adController;
-  }
-
-  function watchRewardedAd() {
-    if (adBusy) return;
-    ensureDailyReset();
-    if (state.bonusViews >= MAX_BONUS_PER_DAY) {
-      showToast('Дневной лимит бонусов исчерпан (' + MAX_BONUS_PER_DAY + '/' + MAX_BONUS_PER_DAY + ')');
-      return;
-    }
-    const controller = getAdController();
-    if (!controller || typeof controller.show !== 'function') {
-      showToast('Реклама временно недоступна. Попробуй позже.');
-      return;
-    }
-    adBusy = true;
-    el.bonusBtn.disabled = true;
-    el.bonusCounter.textContent = 'Загрузка ролика…';
-
-    controller.show().then(function () {
-      adBusy = false;
-      state.bonusViews += 1;
-      state.balance += AD_REWARD_KC;
-      state.totalEarned += AD_REWARD_KC;
-      state.energy = getMaxEnergy();
-      state.energyUpdatedAt = Date.now();
-      updateFarm();
-      updateUpgrades();
-      saveState();
-      haptic('success');
-      showToast('Бонус получен: +' + AD_REWARD_KC + ' KC и полная энергия ⚡');
-    }).catch(function (error) {
-      adBusy = false;
-      updateFarm();
-      haptic('error');
-      let reason = '';
-      if (error) reason = String(error.detail || error.reason || error.message || error);
-      if (/no.?ad|empty|not.?found|unavailable|error/i.test(reason)) {
-        showToast('Реклама временно недоступна. Попробуй позже.');
-      } else {
-        showToast('Ролик не досмотрен — бонус не начислен.');
-      }
-    });
-  }
-
-  /* =========================================================
-     АДМИН-ПАНЕЛЬ
-     ========================================================= */
-  let adminResetConfirm = false;
-
-  function initAdmin() {
-    if (!isAdmin) return;
-    el.adminCard.classList.remove('hidden');
-
-    el.adminAddKCBtn.addEventListener('click', function () {
-      const amount = parseInt(el.adminKCInput.value, 10);
-      if (!amount || amount <= 0) {
-        showToast('Введи положительное число');
-        haptic('error');
-        return;
-      }
-      state.balance += amount;
-      state.totalEarned += amount;
-      el.adminKCInput.value = '';
-      updateFarm();
-      updateUpgrades();
-      saveState();
-      haptic('success');
-      showToast('+' + formatNumber(amount) + ' KC начислено');
-    });
-
-    el.adminQuickKC.addEventListener('click', function () {
-      state.balance += 1000;
-      state.totalEarned += 1000;
-      updateFarm();
-      updateUpgrades();
-      saveState();
-      haptic('success');
-      showToast('+1 000 KC');
-    });
-
-    el.adminSetMultitapBtn.addEventListener('click', function () {
-      const lvl = parseInt(el.adminMultitapInput.value, 10);
-      if (!lvl || lvl < 1 || lvl > 999) {
-        showToast('Введи уровень 1–999');
-        haptic('error');
-        return;
-      }
-      state.multitapLevel = lvl;
-      el.adminMultitapInput.value = '';
-      updateFarm();
-      updateUpgrades();
-      saveState();
-      haptic('success');
-      showToast('Мультитап: Ур. ' + lvl);
-    });
-
-    el.adminSetEnergyBtn.addEventListener('click', function () {
-      const lvl = parseInt(el.adminEnergyLvlInput.value, 10);
-      if (!lvl || lvl < 1 || lvl > 999) {
-        showToast('Введи уровень 1–999');
-        haptic('error');
-        return;
-      }
-      state.energyLevel = lvl;
-      state.energy = getMaxEnergy();
-      state.energyUpdatedAt = Date.now();
-      el.adminEnergyLvlInput.value = '';
-      updateFarm();
-      updateUpgrades();
-      saveState();
-      haptic('success');
-      showToast('Энергия: Ур. ' + lvl + ' (макс. ' + getMaxEnergy() + ')');
-    });
-
-    el.adminFillEnergyBtn.addEventListener('click', function () {
-      state.energy = getMaxEnergy();
-      state.energyUpdatedAt = Date.now();
-      updateFarm();
-      saveState();
-      haptic('success');
-      showToast('⚡ Энергия заполнена');
-    });
-
-    el.adminResetAdsBtn.addEventListener('click', function () {
-      state.bonusViews = 0;
-      state.bonusDate = todayKey();
-      updateFarm();
-      saveState();
-      haptic('success');
-      showToast('🎬 Счётчик рекламы сброшен');
-    });
-
-    el.adminResetAllBtn.addEventListener('click', function () {
-      if (!adminResetConfirm) {
-        adminResetConfirm = true;
-        el.adminResetAllBtn.textContent = '⚠️ Нажми ещё раз для сброса';
-        showToast('Нажми повторно в течение 5 секунд');
-        setTimeout(function () {
-          adminResetConfirm = false;
-          el.adminResetAllBtn.textContent = '🗑️ Полный сброс прогресса';
-        }, 5000);
-        return;
-      }
-      adminResetConfirm = false;
-      el.adminResetAllBtn.textContent = '🗑️ Полный сброс прогресса';
-      state = createDefaultState();
-      sessionStartBalance = 0;
-      saveState();
-      refreshAll();
-      haptic('success');
-      showToast('🗑️ Прогресс сброшен');
-    });
-
-    el.adminShowStateBtn.addEventListener('click', function () {
-      if (el.adminStateView.classList.contains('hidden')) {
-        try {
-          el.adminStateView.textContent = JSON.stringify(state, null, 2);
-        } catch (e) {
-          el.adminStateView.textContent = 'Не удалось отобразить state';
-        }
-        el.adminStateView.classList.remove('hidden');
-      } else {
-        el.adminStateView.classList.add('hidden');
-      }
-    });
-  }
-
-  /* =========================================================
-     ОБРАБОТЧИКИ
-     ========================================================= */
-
-  el.profileBtn.addEventListener('click', openProfileModal);
-  el.modalClose.addEventListener('click', closeProfileModal);
-  el.profileModal.addEventListener('click', function (e) {
-    if (e.target === el.profileModal) closeProfileModal();
+    document.getElementById('bonusBtn').innerHTML = '🎬 Бонус: +5 KC и полная энергия <br><span style="font-size:11px; opacity:0.8;" id="bonusCounter">Просмотры: '+state.ads+' / 40</span>';
   });
 
-  el.openPrivacyBtn.addEventListener('click', function () { openDocModal(PRIVACY_HTML); });
-  el.openTermsBtn.addEventListener('click', function () { openDocModal(TERMS_HTML); });
-  el.docModalClose.addEventListener('click', closeDocModal);
-  el.docModal.addEventListener('click', function (e) {
-    if (e.target === el.docModal) closeDocModal();
-  });
-
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') {
-      if (el.profileModal.classList.contains('show')) closeProfileModal();
-      if (el.docModal.classList.contains('show')) closeDocModal();
+  // === АПГРЕЙДЫ ===
+  document.getElementById('mBtn').addEventListener('click', () => {
+    let price = Math.floor(100 * Math.pow(1.6, state.multitapLvl - 1));
+    if (state.balance >= price) {
+      state.balance -= price;
+      state.multitapLvl += 1;
+      updateUI(); save(); showToast('Мультитап улучшен!');
     }
   });
 
-  el.coinBtn.addEventListener('click', function () {
-    const maxEnergy = getMaxEnergy();
-    if (state.energy < 1) {
-      showToast('⚡ Энергия на нуле — подожди или забери бонус');
-      haptic('error');
-      return;
-    }
-    const wasFull = state.energy >= maxEnergy;
-    state.energy = Math.max(0, state.energy - 1);
-    if (wasFull) state.energyUpdatedAt = Date.now();
-
-    const reward = getTapReward();
-    state.balance += reward;
-    state.totalEarned += reward;
-    state.totalTaps += 1;
-
-    spawnTapFx(reward);
-    haptic('light');
-    updateFarm();
-    updateUpgrades();
-    saveState();
-  });
-
-  el.bonusBtn.addEventListener('click', watchRewardedAd);
-
-  el.multitapBtn.addEventListener('click', function () {
-    const price = getMultitapPrice();
-    if (state.balance < price) {
-      showToast('Недостаточно KC для улучшения');
-      haptic('error');
-      return;
-    }
-    state.balance -= price;
-    state.multitapLevel += 1;
-    haptic('success');
-    showToast('Мультитап улучшен до ур. ' + state.multitapLevel + ' (+' + getTapReward() + ' KC/клик)');
-    updateFarm();
-    updateUpgrades();
-    saveState();
-  });
-
-  el.energyBtn.addEventListener('click', function () {
-    const price = getEnergyPrice();
-    if (state.balance < price) {
-      showToast('Недостаточно KC для улучшения');
-      haptic('error');
-      return;
-    }
-    state.balance -= price;
-    state.energyLevel += 1;
-    const maxEnergy = getMaxEnergy();
-    state.energy = Math.min(maxEnergy, state.energy + ENERGY_STEP);
-    if (state.energy >= maxEnergy) state.energyUpdatedAt = Date.now();
-    haptic('success');
-    showToast('Запас энергии увеличен до ' + maxEnergy + ' ⚡');
-    updateFarm();
-    updateUpgrades();
-    saveState();
-  });
-
-  el.dailyBtn.addEventListener('click', function () {
-    const today = todayKey();
-    if (state.dailyLastDate === today) {
-      showToast('Бонус на сегодня уже получен');
-      return;
-    }
-    let nextStreak;
-    if (state.dailyLastDate === yesterdayKey()) {
-      nextStreak = (state.dailyStreak % 7) + 1;
-    } else {
-      nextStreak = 1;
-    }
-    const reward = DAILY_REWARDS[nextStreak - 1];
-    state.balance += reward;
-    state.totalEarned += reward;
-    state.dailyLastDate = today;
-    state.dailyStreak = nextStreak;
-    haptic('success');
-    showToast('День ' + nextStreak + ': +' + formatNumber(reward) + ' KC 🎁');
-    updateFarm();
-    updateDailyBonus();
-    updateUpgrades();
-    saveState();
-  });
-
-  function fallbackCopy(text, ok, fail) {
-    try {
-      const area = document.createElement('textarea');
-      area.value = text;
-      area.style.position = 'fixed';
-      area.style.top = '-1000px';
-      area.style.opacity = '0';
-      document.body.appendChild(area);
-      area.select();
-      const done = document.execCommand('copy');
-      document.body.removeChild(area);
-      done ? ok() : fail();
-    } catch (e) { fail(); }
-  }
-
-  el.copyRefBtn.addEventListener('click', function () {
-    const onOk = function () { haptic('success'); showToast('Ссылка скопирована'); };
-    const onFail = function () { haptic('error'); showToast('Не удалось скопировать'); };
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(referralLink).then(onOk).catch(function () {
-        fallbackCopy(referralLink, onOk, onFail);
-      });
-    } else {
-      fallbackCopy(referralLink, onOk, onFail);
+  document.getElementById('eBtn').addEventListener('click', () => {
+    let price = Math.floor(120 * Math.pow(1.55, state.energyLvl - 1));
+    if (state.balance >= price) {
+      state.balance -= price;
+      state.energyLvl += 1;
+      state.maxEnergy += 25;
+      state.energy = state.maxEnergy;
+      updateUI(); save(); showToast('Энергия улучшена!');
     }
   });
 
-  el.vibrationToggle.addEventListener('change', function () {
-    state.vibration = this.checked;
-    if (state.vibration) haptic('light');
-    saveState();
+  // === РЕФЕРАЛКА ===
+  document.getElementById('copyRefBtn').addEventListener('click', () => {
+    navigator.clipboard.writeText(referralLink);
+    showToast('Ссылка скопирована!');
   });
 
-  el.energyNotifToggle.addEventListener('change', function () {
-    state.energyNotif = this.checked;
-    haptic('light');
-    saveState();
-    if (state.energyNotif) {
-      showToast('Напоминания о полной энергии включены');
-    }
-  });
-
-  function openTelegramLink(url) {
-    if (tg && typeof tg.openTelegramLink === 'function') {
-      try { tg.openTelegramLink(url); return; } catch (e) {}
-    }
-    window.open(url, '_blank');
-  }
-
-  el.channelBtn.addEventListener('click', function () { openTelegramLink(CHANNEL_URL); });
-  el.supportChannelBtn.addEventListener('click', function () { openTelegramLink(CHANNEL_URL); });
-  el.supportSupportBtn.addEventListener('click', function () { openTelegramLink(SUPPORT_URL); });
-
-  el.navButtons.forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      switchTab(btn.dataset.tab);
-      haptic('light');
+  // === НАВИГАЦИЯ ===
+  document.querySelectorAll('.nav-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(`tab-${btn.dataset.tab}`).classList.add('active');
     });
   });
 
-  /* =========================================================
-     ИНИЦИАЛИЗАЦИЯ
-     ========================================================= */
-  function init() {
-    el.avatarLetter.textContent = avatarLetter;
-    el.userName.textContent = displayName;
-    el.userHandle.textContent = displayHandle;
-    el.refInput.value = referralLink;
+  // === ПРОФИЛЬ ===
+  document.getElementById('profileBtn').addEventListener('click', () => {
+    document.getElementById('modalAvatar').innerText = avatarLetter;
+    document.getElementById('modalName').innerText = displayName;
+    document.getElementById('modalHandle').innerText = displayHandle;
+    document.getElementById('modalTaps').innerText = formatNum(state.taps);
+    document.getElementById('modalEarned').innerText = formatNum(state.balance);
+    document.getElementById('modalAds').innerText = formatNum(state.ads);
+    document.getElementById('modalId').innerText = telegramId;
+    document.getElementById('modalSince').innerText = state.registeredAt;
+    document.getElementById('profileModal').classList.add('show');
+  });
 
-    ensureDailyReset();
-    applyEnergyRegen();
+  document.getElementById('modalClose').addEventListener('click', () => {
+    document.getElementById('profileModal').classList.remove('show');
+  });
 
-    refreshAll();
-    saveState();
-
-    if (isAdmin) {
-      initAdmin();
-    }
-
-    setTimeout(checkEnergyNotification, 1500);
-
-    setInterval(function () {
-      ensureDailyReset();
-      const gained = applyEnergyRegen();
-      if (gained > 0) updateFarm();
-    }, 1000);
-
-    setInterval(function () { saveState(); }, 15000);
-
-    document.addEventListener('visibilitychange', function () {
-      if (document.hidden) {
-        saveState();
-      } else {
-        ensureDailyReset();
-        applyEnergyRegen();
-        updateFarm();
-        updateDailyBonus();
-      }
-    });
-
-    window.addEventListener('pagehide', function () { saveState(); });
+  // === ВСПОМОГАТЕЛЬНЫЕ ===
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.innerText = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2000);
   }
 
-  init();
-})();
+  // Восстановление энергии (1 в 2 сек)
+  setInterval(() => {
+    if (state.energy < state.maxEnergy) {
+      state.energy = Math.min(state.maxEnergy, state.energy + 1);
+      updateUI();
+    }
+  }, 2000);
+
+  // Запуск
+  updateUI();
+  save();
 </script>
 </body>
 </html>
