@@ -12,6 +12,7 @@
   :root {
     --bg: #0f1117; --card: #181b24; --gold: #f5a623; --orange: #ff6b00;
     --text: #e9ecf5; --muted: #8b90a3; --border: #262b38; --green: #38d39f; --red: #ff5a68;
+    --blue: #4b69ff; --purple: #8847ff; --pink: #d32ce6;
   }
   html, body { margin: 0; padding: 0; height: 100%; overflow-x: hidden; background: var(--bg); }
   body { color: var(--text); font-family: -apple-system, BlinkMacSystemFont, sans-serif; font-size: 14px; user-select: none; -webkit-user-select: none; }
@@ -32,7 +33,7 @@
   .tab-panel.active { display: block; animation: fadeIn 0.2s ease; }
   @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
 
-  /* КАРТОЧКИ И БАЛАНС */
+  /* КАРТОЧКИ */
   .card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 16px; margin-bottom: 12px; }
   .card-title { font-size: 15px; font-weight: 800; margin-bottom: 10px; }
   .text { margin: 0 0 10px; font-size: 13px; color: #b9bfd0; }
@@ -45,24 +46,21 @@
   .stat-chip { flex: 1; padding: 8px 10px; border-radius: 10px; background: #10131b; border: 1px solid var(--border); font-size: 11px; color: var(--muted); }
   .stat-chip b { display: block; font-size: 13px; color: var(--text); margin-top: 2px; }
 
-  /* ЭНЕРГИЯ */
+  /* ЭНЕРГИЯ И ТАПЫ */
   .energy-head { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; margin-bottom: 8px; }
   .energy-head span:last-child { color: var(--gold); }
   .energy-bar { height: 14px; border-radius: 10px; background: #0b0d12; overflow: hidden; }
   .energy-fill { height: 100%; width: 100%; background: linear-gradient(90deg, #f5a623, #ff6b00); transition: width 0.2s; }
-
-  /* КНОПКА ТАПА */
   .coin-wrap { display: flex; justify-content: center; padding: 20px 0; }
   .coin { width: 200px; height: 200px; border-radius: 50%; border: none; background: radial-gradient(circle at 32% 26%, #ffe08a, #f5a623, #b35c00); box-shadow: 0 16px 44px rgba(245,166,35,0.32); color: #2a1a03; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; transition: transform 0.1s; }
   .coin:active { transform: scale(0.92); }
   .coin-emoji { font-size: 48px; }
   .coin-label { font-size: 14px; font-weight: 900; letter-spacing: 2px; }
 
-  /* КНОПКА РЕКЛАМЫ */
   .bonus-btn { width: 100%; padding: 14px; border: none; border-radius: 16px; font-size: 14px; font-weight: 800; color: #1a1104; background: linear-gradient(135deg, #f5a623, #ff6b00); cursor: pointer; }
   .bonus-btn:disabled { opacity: 0.5; }
 
-  /* АПГРЕЙДЫ И БОНУСЫ */
+  /* АПГРЕЙДЫ */
   .upgrade-item { display: flex; align-items: center; gap: 12px; }
   .upgrade-icon { width: 46px; height: 46px; border-radius: 14px; background: rgba(245,166,35,0.12); display: flex; align-items: center; justify-content: center; font-size: 22px; }
   .upgrade-info { flex: 1; }
@@ -85,6 +83,17 @@
   .ref-input { flex: 1; padding: 10px; border-radius: 12px; background: #10131b; border: 1px solid var(--border); color: var(--text); outline: none; font-size: 12px; }
   .copy-btn { padding: 0 15px; border: none; border-radius: 12px; background: linear-gradient(135deg, #f5a623, #ff6b00); font-weight: 800; color: #1a1104; cursor: pointer; }
 
+  /* КЕЙСЫ */
+  .case-icon { font-size: 80px; text-align: center; margin: 20px 0; animation: float 2s infinite ease-in-out; }
+  @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+  .case-open-btn { width: 100%; padding: 15px; border: none; border-radius: 16px; font-size: 16px; font-weight: 800; color: #1a1104; background: linear-gradient(135deg, #f5a623, #ff6b00); cursor: pointer; margin-bottom: 20px;}
+  .case-open-btn:disabled { opacity: 0.5; }
+  
+  .inventory-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .inv-item { background: #10131b; border-radius: 10px; padding: 8px; text-align: center; border-bottom: 3px solid #333; }
+  .inv-item .i-name { font-size: 10px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .inv-item .i-rarity { font-size: 9px; color: var(--muted); }
+
   /* ОПЦИИ */
   .option-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
   .option-title { font-weight: 700; font-size: 14px; }
@@ -100,16 +109,11 @@
   .link-row:last-child { border-bottom: none; }
   .link-row span:last-child { color: var(--muted); }
   
-  /* АДМИНКА */
+  /* АДМИНКА (скрытая) */
   .admin-card { border: 1px dashed var(--red); background: rgba(255,90,104,0.05); }
   .admin-header { color: var(--red); font-weight: 800; margin-bottom: 8px; }
   .admin-row { display: flex; gap: 8px; margin-bottom: 8px; }
-  
-  /* ИСПРАВЛЕНИЕ СИНЕГО ТЕКСТА В ПОЛЯХ */
   .admin-input { flex: 1; padding: 10px; border-radius: 8px; border: 1px solid var(--border); background: #10131b; color: #fff; outline: none; }
-  .admin-input::placeholder { color: #8b90a3; opacity: 1; }
-  
-  /* ИСПРАВЛЕНИЕ СИНЕГО ТЕКСТА НА КНОПКАХ */
   .admin-btn { padding: 10px; border: none; border-radius: 8px; font-weight: 800; background: var(--gold); cursor: pointer; color: #1a1104; }
   .admin-btn.full { width: 100%; }
   .admin-btn.danger { background: var(--red); color: #ffffff; }
@@ -136,12 +140,6 @@
   .ms-label { font-size: 11px; color: var(--muted); }
   .modal-info { border-top: 1px solid var(--border); padding-top: 12px; font-size: 12px; color: var(--muted); text-align: left; }
 
-  /* ДОКУМЕНТЫ */
-  .doc-content { text-align: left; font-size: 13px; line-height: 1.5; color: #b9bfd0; }
-  .doc-content h2 { color: var(--gold); font-size: 16px; margin: 15px 0 5px; }
-  .doc-content h2:first-child { margin-top: 0; }
-  .doc-content p { margin: 0 0 10px; }
-  
   .toast { position: fixed; bottom: 80px; left: 50%; transform: translate(-50%, 20px); background: #232a38; padding: 10px 18px; border-radius: 10px; font-size: 13px; opacity: 0; transition: 0.3s; pointer-events: none; z-index: 200; color: #fff; }
   .toast.show { opacity: 1; transform: translate(-50%, 0); }
 </style>
@@ -161,12 +159,12 @@
   </header>
 
   <main>
-    <!-- ВКЛАДКА ФАРМ -->
+    <!-- ФАРМ -->
     <section class="tab-panel active" id="tab-farm">
       <div class="card">
-        <div class="balance-label">Баланс</div>
+        <div class="balance-label">Очки</div>
         <div class="balance-value"><span id="balanceValue">0</span> KC</div>
-        <div class="rate">Курс: 250 KC = 1 Gold</div>
+        <div class="rate">Игровая валюта</div>
         <div class="stats-row">
           <div class="stat-chip">Тапов<b id="statTaps">0</b></div>
           <div class="stat-chip">За сессию<b id="statSession">+0 KC</b></div>
@@ -188,13 +186,10 @@
         </button>
       </div>
 
-      <!-- Кнопка рекламы (без счетчика) -->
-      <button class="bonus-btn" id="bonusBtn">
-        🎬 Бонус: +5 KC и полная энергия
-      </button>
+      <button class="bonus-btn" id="bonusBtn">🎬 Бонус за просмотр</button>
     </section>
 
-    <!-- ВКЛАДКА АПГРЕЙД -->
+    <!-- АПГРЕЙД -->
     <section class="tab-panel" id="tab-upgrade">
       <div class="card">
         <div class="upgrade-item">
@@ -216,7 +211,6 @@
           <button class="buy-btn" id="eBtn">120 KC</button>
         </div>
       </div>
-
       <div class="card">
         <div class="card-title">🎁 Ежедневный бонус</div>
         <div class="daily-grid" id="dailyGrid"></div>
@@ -224,11 +218,11 @@
       </div>
     </section>
 
-    <!-- ВКЛАДКА ДРУЗЬЯ -->
+    <!-- ДРУЗЬЯ -->
     <section class="tab-panel" id="tab-friends">
       <div class="card">
         <div class="card-title">👥 Приглашай друзей</div>
-        <p class="text">За каждого друга, который зайдёт в <b>GoldFarm SO2</b> по твоей ссылке, ты получаешь <b class="gold-text">+25 KC</b>.</p>
+        <p class="text">За каждого друга по ссылке ты получаешь <b class="gold-text">+25 KC</b>.</p>
         <div class="ref-box">
           <input type="text" class="ref-input" id="refInput" readonly value="">
           <button class="copy-btn" id="copyRefBtn">Копировать</button>
@@ -236,35 +230,23 @@
       </div>
     </section>
 
-    <!-- ВКЛАДКА СКОРО -->
-    <section class="tab-panel" id="tab-withdraw">
+    <!-- КЕЙСЫ -->
+    <section class="tab-panel" id="tab-cases">
+      <div class="card" style="text-align: center;">
+        <div class="card-title">📦 Кейс Standoff 2</div>
+        <div class="case-icon">🗃️</div>
+        <button class="case-open-btn" id="openCaseBtn">Открыть за 1000 KC</button>
+      </div>
+
       <div class="card">
-        <div class="card-title">💸 Вывод голды — скоро</div>
-        <p class="text">Мы финализируем систему выплат. Запуск — в ближайшее время, следи за анонсами в <b class="gold-text">📢 Канале</b>.</p>
-        <p class="text">Пока копи KC и прокачивай мультитап — курс сохранён, ничего не сгорит.</p>
+        <div class="card-title">🎒 Твой инвентарь</div>
+        <div class="inventory-grid" id="inventoryGrid"></div>
       </div>
     </section>
 
-    <!-- ВКЛАДКА ОПЦИИ -->
+    <!-- ОПЦИИ -->
     <section class="tab-panel" id="tab-options">
-      
-      <!-- АДМИН-ПАНЕЛЬ (Скрыта для обычных юзеров) -->
-      <div class="card admin-card" id="adminCard" style="display:none;">
-        <div class="admin-header">🛠️ Админ-панель</div>
-        <div class="admin-row">
-          <input type="number" class="admin-input" id="adminKC" placeholder="KC">
-          <button class="admin-btn" id="adminAddKCBtn">+ KC</button>
-        </div>
-        <div class="admin-row">
-          <button class="admin-btn full" id="adminQuickKC">⚡ Быстро +1000 KC</button>
-        </div>
-        <div class="admin-row">
-          <input type="number" class="admin-input" id="adminMultitap" placeholder="Ур. мультитапа">
-          <button class="admin-btn" id="adminSetMultitapBtn">Уст.</button>
-        </div>
-        <button class="admin-btn full" id="adminFillEnergyBtn" style="margin-bottom:8px;">⚡ Заполнить энергию</button>
-        <button class="admin-btn full danger" id="adminResetBtn">🗑️ Полный сброс прогресса</button>
-      </div>
+      <div id="secretAdminContainer"></div> <!-- Сюда вставится админка при клике -->
 
       <div class="card">
         <div class="option-row">
@@ -277,24 +259,14 @@
             <span class="slider"></span>
           </label>
         </div>
-        <div class="option-row" style="margin-bottom:0;">
-          <div>
-            <div class="option-title">🔔 Напоминания</div>
-            <div class="option-sub">Уведомлять о полной энергии</div>
-          </div>
-          <label class="switch">
-            <input type="checkbox" id="energyNotifToggle" checked>
-            <span class="slider"></span>
-          </label>
-        </div>
       </div>
 
       <div class="card">
         <div class="card-title">О приложении</div>
-        <p class="text">GoldFarm SO2 — кликер для фанатов Standoff 2. Тапай монету, копи KC и обменивай валюту на Gold.</p>
+        <p class="text">GoldFarm SO2 — фан-кликер для фанатов Standoff 2. Тапай монету, копи KC и открывай виртуальные кейсы со скинами.</p>
         <div style="display:flex; justify-content:space-between; font-size:12px; color:var(--muted); margin-top:10px;">
           <span>Версия</span>
-          <span style="color:var(--gold); font-weight:bold;">v1.5.0</span>
+          <span style="color:var(--gold); font-weight:bold;">v1.6.0</span>
         </div>
       </div>
 
@@ -307,16 +279,6 @@
           <span>✍️ Поддержка (@hqadm)</span><span>→</span>
         </div>
       </div>
-
-      <div class="card">
-        <div class="card-title">📄 Документы</div>
-        <div class="link-row" onclick="openDoc('privacy')">
-          <span>Политика конфиденциальности</span><span>→</span>
-        </div>
-        <div class="link-row" onclick="openDoc('terms')">
-          <span>Пользовательское соглашение</span><span>→</span>
-        </div>
-      </div>
     </section>
   </main>
 
@@ -325,7 +287,7 @@
     <button class="nav-btn active" data-tab="farm"><span class="nav-icon">⛏️</span>Фарм</button>
     <button class="nav-btn" data-tab="upgrade"><span class="nav-icon">⬆️</span>Апгрейд</button>
     <button class="nav-btn" data-tab="friends"><span class="nav-icon">👥</span>Друзья</button>
-    <button class="nav-btn" data-tab="withdraw"><span class="nav-icon">🔒</span>Скоро</button>
+    <button class="nav-btn" data-tab="cases"><span class="nav-icon">📦</span>Кейсы</button>
     <button class="nav-btn" data-tab="options"><span class="nav-icon">⚙️</span>Опции</button>
   </nav>
 
@@ -338,22 +300,23 @@
       <div class="modal-handle" id="modalHandle">@guest</div>
       <div class="modal-stats">
         <div class="modal-stat"><div class="ms-value" id="modalTaps">0</div><div class="ms-label">Тапов</div></div>
-        <div class="modal-stat"><div class="ms-value" id="modalEarned">0</div><div class="ms-label">Заработано</div></div>
-        <div class="modal-stat"><div class="ms-value" id="modalAds">0</div><div class="ms-label">Рекламы</div></div>
-        <div class="modal-stat"><div class="ms-value" id="modalDays">1</div><div class="ms-label">Дней в игре</div></div>
+        <div class="modal-stat"><div class="ms-value" id="modalEarned">0</div><div class="ms-label">Очков</div></div>
       </div>
       <div class="modal-info">
         <div>🆔 ID: <span id="modalId">0</span></div>
-        <div>📅 В игре с: <span id="modalSince">—</span></div>
       </div>
     </div>
   </div>
 
-  <!-- МОДАЛКА ДОКУМЕНТОВ -->
-  <div class="modal-overlay" id="docModal">
-    <div class="modal-card">
-      <button class="modal-close" onclick="document.getElementById('docModal').classList.remove('show')">✕</button>
-      <div id="docContent" class="doc-content"></div>
+  <!-- МОДАЛКА ВЫПАДЕНИЯ КЕЙСА -->
+  <div class="modal-overlay" id="caseResultModal">
+    <div class="modal-card" id="caseResultCard">
+      <button class="modal-close" onclick="document.getElementById('caseResultModal').classList.remove('show')">✕</button>
+      <div style="font-size: 16px; font-weight: 800; margin-bottom: 20px; color: var(--muted);">ВЫПАЛ СКИН</div>
+      <div id="dropRarity" style="font-size: 12px; font-weight: 800; text-transform: uppercase; margin-bottom: 5px;"></div>
+      <div id="dropName" style="font-size: 22px; font-weight: 900; margin-bottom: 20px;"></div>
+      <div style="font-size: 50px; margin-bottom: 20px;">🔫</div>
+      <button class="buy-btn" style="width: 100%;" onclick="document.getElementById('caseResultModal').classList.remove('show')">Забрать</button>
     </div>
   </div>
 
@@ -361,46 +324,33 @@
 </div>
 
 <script>
-  // === ИНИЦИАЛИЗАЦИЯ ===
   const tg = window.Telegram.WebApp;
   tg.expand();
   const user = tg.initDataUnsafe?.user;
   
   const displayName = user ? (user.first_name || 'Игрок') : 'Гость';
-  const displayHandle = user && user.username ? '@' + user.username : '@guest';
-  const avatarLetter = displayName.charAt(0).toUpperCase();
   const telegramId = user ? user.id.toString() : '0';
   const referralLink = `https://t.me/so2_goldfarm_bot?start=ref_${telegramId}`;
-
   const ADMIN_ID = "8849208006"; // Твой ID
 
-  document.getElementById('avatarLetter').innerText = avatarLetter;
   document.getElementById('userName').innerText = displayName;
-  document.getElementById('userHandle').innerText = displayHandle;
   document.getElementById('refInput').value = referralLink;
 
-  // === СОСТОЯНИЕ ===
+  // СОСТОЯНИЕ
   const todayDate = new Date().toLocaleDateString('ru-RU');
   let state = JSON.parse(localStorage.getItem('gf_state')) || {
     balance: 0, energy: 500, maxEnergy: 500,
     multitapLvl: 1, energyLvl: 1, taps: 0, ads: 0,
-    registeredAt: todayDate,
-    dailyLastDate: '', dailyStreak: 0,
-    vibration: true, energyNotif: true,
-    adsDate: todayDate
+    dailyLastDate: '', dailyStreak: 0, vibration: true,
+    inventory: []
   };
   let sessionStart = state.balance;
-  
-  if (state.adsDate !== todayDate) {
-    state.ads = 0;
-    state.adsDate = todayDate;
-    save();
-  }
+  if(!state.inventory) state.inventory = [];
 
   function save() { localStorage.setItem('gf_state', JSON.stringify(state)); }
   function formatNum(n) { return Math.floor(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
 
-  // === ОТРИСОВКА ===
+  // ОТРИСОВКА
   function updateUI() {
     document.getElementById('balanceValue').innerText = formatNum(state.balance);
     document.getElementById('statTaps').innerText = formatNum(state.taps);
@@ -410,81 +360,24 @@
 
     document.getElementById('energyText').innerText = `${Math.floor(state.energy)} / ${state.maxEnergy}`;
     document.getElementById('energyFill').style.width = `${(state.energy / state.maxEnergy) * 100}%`;
-
-    document.getElementById('mLevel').innerText = `Ур. ${state.multitapLvl}`;
-    document.getElementById('mSub').innerText = `+${state.multitapLvl} KC за клик`;
+    
     let mPrice = Math.floor(100 * Math.pow(1.6, state.multitapLvl - 1));
     document.getElementById('mBtn').innerText = `${formatNum(mPrice)} KC`;
     document.getElementById('mBtn').disabled = state.balance < mPrice;
+    document.getElementById('mLevel').innerText = `Ур. ${state.multitapLvl}`;
 
-    document.getElementById('eLevel').innerText = `Ур. ${state.energyLvl}`;
-    document.getElementById('eSub').innerText = `Макс: ${state.maxEnergy}`;
     let ePrice = Math.floor(120 * Math.pow(1.55, state.energyLvl - 1));
     document.getElementById('eBtn').innerText = `${formatNum(ePrice)} KC`;
     document.getElementById('eBtn').disabled = state.balance < ePrice;
+    document.getElementById('eLevel').innerText = `Ур. ${state.energyLvl}`;
 
-    updateDailyBonusUI();
-    
     document.getElementById('vibrationToggle').checked = state.vibration;
-    document.getElementById('energyNotifToggle').checked = state.energyNotif;
+
+    renderInventory();
+    renderDaily();
   }
 
-  // === ЕЖЕДНЕВНЫЙ БОНУС ===
-  const DAILY_REWARDS = [50, 100, 200, 350, 500, 800, 1500];
-  function updateDailyBonusUI() {
-    const grid = document.getElementById('dailyGrid');
-    grid.innerHTML = '';
-    
-    let currentDay = 0;
-    if (state.dailyLastDate === todayDate) {
-      currentDay = -1;
-    } else {
-      const yesterday = new Date(); yesterday.setDate(yesterday.getDate() - 1);
-      if (state.dailyLastDate === yesterday.toLocaleDateString('ru-RU')) {
-        currentDay = state.dailyStreak % 7;
-      }
-    }
-
-    for (let i = 0; i < 7; i++) {
-      const div = document.createElement('div');
-      div.className = 'daily-cell';
-      if (i === currentDay) div.classList.add('active');
-      if (currentDay === -1 && i <= state.dailyStreak - 1) div.classList.add('claimed');
-      div.innerHTML = `<div class="d-day">Д${i+1}</div><div class="d-reward">${DAILY_REWARDS[i] >= 1000 ? (DAILY_REWARDS[i]/1000)+'k' : DAILY_REWARDS[i]}</div>`;
-      grid.appendChild(div);
-    }
-
-    const btn = document.getElementById('dailyBtn');
-    if (currentDay === -1) {
-      btn.disabled = true;
-      btn.innerText = 'Бонус получен ✓';
-    } else {
-      btn.disabled = false;
-      let reward = DAILY_REWARDS[currentDay];
-      btn.innerText = `Забрать +${formatNum(reward)} KC`;
-    }
-  }
-
-  document.getElementById('dailyBtn').addEventListener('click', () => {
-    if (state.dailyLastDate === todayDate) return;
-    const yesterday = new Date(); yesterday.setDate(yesterday.getDate() - 1);
-    
-    let nextStreak = 1;
-    if (state.dailyLastDate === yesterday.toLocaleDateString('ru-RU')) {
-      nextStreak = (state.dailyStreak % 7) + 1;
-    }
-    
-    let reward = DAILY_REWARDS[nextStreak - 1];
-    state.balance += reward;
-    state.dailyLastDate = todayDate;
-    state.dailyStreak = nextStreak;
-    
-    updateUI(); save();
-    showToast(`Начислено +${reward} KC!`);
-    if (state.vibration && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
-  });
-
-  // === ТАПЫ ===
+  // ТАПЫ
   document.getElementById('coinBtn').addEventListener('click', () => {
     if (state.energy <= 0) { showToast('Энергия на нуле!'); return; }
     state.energy -= 1;
@@ -494,10 +387,10 @@
     if (state.vibration && tg.HapticFeedback) tg.HapticFeedback.impactOccurred('light');
   });
 
-  // === РЕКЛАМА ===
+  // РЕКЛАМА
   const adController = window.Adsgram ? window.Adsgram.init({ blockId: "62517" }) : null;
   document.getElementById('bonusBtn').addEventListener('click', async () => {
-    if (state.ads >= 40) { showToast('Лимит на сегодня (40/40)'); return; }
+    if (state.ads >= 40) { showToast('Лимит на сегодня'); return; }
     if (!adController) { showToast('Реклама недоступна'); return; }
 
     const originalText = document.getElementById('bonusBtn').innerText;
@@ -509,41 +402,127 @@
       state.balance += 5;
       state.energy = state.maxEnergy;
       updateUI(); save();
-      showToast('+5 KC и энергия восстановлена!');
+      showToast('+5 KC и энергия!');
     } catch (e) {
       showToast('Ролик не досмотрен');
     }
     document.getElementById('bonusBtn').innerText = originalText;
   });
 
-  // === АПГРЕЙДЫ ===
+  // АПГРЕЙДЫ
   document.getElementById('mBtn').addEventListener('click', () => {
     let price = Math.floor(100 * Math.pow(1.6, state.multitapLvl - 1));
     if (state.balance >= price) {
-      state.balance -= price;
-      state.multitapLvl += 1;
-      updateUI(); save(); showToast('Мультитап улучшен!');
+      state.balance -= price; state.multitapLvl += 1;
+      updateUI(); save(); showToast('Мультитап куплен!');
     }
   });
-
   document.getElementById('eBtn').addEventListener('click', () => {
     let price = Math.floor(120 * Math.pow(1.55, state.energyLvl - 1));
     if (state.balance >= price) {
-      state.balance -= price;
-      state.energyLvl += 1;
-      state.maxEnergy += 25;
-      state.energy = state.maxEnergy;
+      state.balance -= price; state.energyLvl += 1; state.maxEnergy += 25; state.energy = state.maxEnergy;
       updateUI(); save(); showToast('Энергия улучшена!');
     }
   });
 
-  // === РЕФЕРАЛКА ===
+  // КЕЙСЫ
+  const CASE_ITEMS = [
+    { name: "P250 | Песчаная буря", rarity: "Обычный", color: "var(--blue)", chance: 60 },
+    { name: "MP9 | Гроза", rarity: "Необычный", color: "var(--purple)", chance: 25 },
+    { name: "AK-47 | Красная линия", rarity: "Редкий", color: "var(--pink)", chance: 12 },
+    { name: "Керамбит | Градиент", rarity: "Легендарный", color: "var(--gold)", chance: 3 }
+  ];
+
+  document.getElementById('openCaseBtn').addEventListener('click', () => {
+    if (state.balance < 1000) { showToast('Нужно 1000 KC!'); return; }
+    state.balance -= 1000;
+    
+    let rand = Math.random() * 100;
+    let cumulative = 0;
+    let droppedItem = CASE_ITEMS[0];
+    
+    for (let item of CASE_ITEMS) {
+      cumulative += item.chance;
+      if (rand <= cumulative) {
+        droppedItem = item;
+        break;
+      }
+    }
+
+    state.inventory.unshift(droppedItem);
+    updateUI(); save();
+    
+    document.getElementById('dropName').innerText = droppedItem.name;
+    document.getElementById('dropName').style.color = droppedItem.color;
+    document.getElementById('dropRarity').innerText = droppedItem.rarity;
+    document.getElementById('dropRarity').style.color = droppedItem.color;
+    document.getElementById('caseResultModal').classList.add('show');
+    
+    if (state.vibration && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
+  });
+
+  function renderInventory() {
+    const grid = document.getElementById('inventoryGrid');
+    if (state.inventory.length === 0) {
+      grid.innerHTML = '<div style="grid-column: span 3; text-align: center; color: var(--muted); font-size: 12px;">Пока пусто. Открой первый кейс!</div>';
+      return;
+    }
+    grid.innerHTML = '';
+    state.inventory.slice(0, 6).forEach(item => {
+      const div = document.createElement('div');
+      div.className = 'inv-item';
+      div.style.borderBottomColor = item.color;
+      div.innerHTML = `<div class="i-name" style="color:${item.color}">${item.name}</div><div class="i-rarity">${item.rarity}</div>`;
+      grid.appendChild(div);
+    });
+  }
+
+  // ЕЖЕДНЕВНЫЙ БОНУС
+  const DAILY_REWARDS = [50, 100, 200, 350, 500, 800, 1500];
+  function renderDaily() {
+    const grid = document.getElementById('dailyGrid');
+    grid.innerHTML = '';
+    let currentDay = 0;
+    if (state.dailyLastDate === todayDate) currentDay = -1;
+    else {
+      const yesterday = new Date(); yesterday.setDate(yesterday.getDate() - 1);
+      if (state.dailyLastDate === yesterday.toLocaleDateString('ru-RU')) currentDay = state.dailyStreak % 7;
+    }
+
+    for (let i = 0; i < 7; i++) {
+      const div = document.createElement('div');
+      div.className = 'daily-cell';
+      if (i === currentDay) div.classList.add('active');
+      if (currentDay === -1 && i <= state.dailyStreak - 1) div.classList.add('claimed');
+      div.innerHTML = `<div class="d-day">Д${i+1}</div><div class="d-reward">${DAILY_REWARDS[i] >= 1000 ? (DAILY_REWARDS[i]/1000)+'k' : DAILY_REWARDS[i]}</div>`;
+      grid.appendChild(div);
+    }
+    const btn = document.getElementById('dailyBtn');
+    if (currentDay === -1) { btn.disabled = true; btn.innerText = 'Бонус получен ✓'; }
+    else { btn.disabled = false; btn.innerText = `Забрать +${formatNum(DAILY_REWARDS[currentDay])} KC`; }
+  }
+
+  document.getElementById('dailyBtn').addEventListener('click', () => {
+    if (state.dailyLastDate === todayDate) return;
+    const yesterday = new Date(); yesterday.setDate(yesterday.getDate() - 1);
+    let nextStreak = 1;
+    if (state.dailyLastDate === yesterday.toLocaleDateString('ru-RU')) nextStreak = (state.dailyStreak % 7) + 1;
+    
+    let reward = DAILY_REWARDS[nextStreak - 1];
+    state.balance += reward;
+    state.dailyLastDate = todayDate;
+    state.dailyStreak = nextStreak;
+    updateUI(); save();
+    showToast(`Начислено +${reward} KC!`);
+  });
+
+  // РЕФЕРАЛКА
   document.getElementById('copyRefBtn').addEventListener('click', () => {
     navigator.clipboard.writeText(referralLink);
     showToast('Ссылка скопирована!');
   });
 
-  // === НАВИГАЦИЯ ===
+  // НАВИГАЦИЯ
   document.querySelectorAll('.nav-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
@@ -553,70 +532,73 @@
     });
   });
 
-  // === ОПЦИИ ===
+  // ОПЦИИ (вибрация)
   document.getElementById('vibrationToggle').addEventListener('change', (e) => {
     state.vibration = e.target.checked;
     save();
     if (state.vibration && tg.HapticFeedback) tg.HapticFeedback.impactOccurred('light');
   });
-  document.getElementById('energyNotifToggle').addEventListener('change', (e) => {
-    state.energyNotif = e.target.checked;
-    save();
-  });
 
-  // === ПРОФИЛЬ ===
+  // ПРОФИЛЬ
   document.getElementById('profileBtn').addEventListener('click', () => {
-    document.getElementById('modalAvatar').innerText = avatarLetter;
     document.getElementById('modalName').innerText = displayName;
-    document.getElementById('modalHandle').innerText = displayHandle;
     document.getElementById('modalTaps').innerText = formatNum(state.taps);
     document.getElementById('modalEarned').innerText = formatNum(state.balance);
-    document.getElementById('modalAds').innerText = formatNum(state.ads);
     document.getElementById('modalId').innerText = telegramId;
-    document.getElementById('modalSince').innerText = state.registeredAt;
     document.getElementById('profileModal').classList.add('show');
   });
   document.getElementById('modalClose').addEventListener('click', () => {
     document.getElementById('profileModal').classList.remove('show');
   });
 
-  // === ДОКУМЕНТЫ ===
-  const DOCS = {
-    privacy: `<h2>Политика конфиденциальности</h2><p>Приложение собирает только ваш Telegram ID для сохранения игрового прогресса. Данные не передаются третьим лицам.</p>`,
-    terms: `<h2>Пользовательское соглашение</h2><p>Игра предоставляется "как есть". Вывод средств появится в будущих обновлениях. Использование ботов и скриптов запрещено.</p>`
+  // === СЕКРЕТНАЯ АДМИНКА ===
+  let secretClicks = 0;
+  document.getElementById('profileBtn').addEventListener('click', () => {
+    if (telegramId !== ADMIN_ID) return;
+    
+    secretClicks++;
+    setTimeout(() => { secretClicks = 0; }, 1000);
+    
+    if (secretClicks >= 5) {
+      secretClicks = 0;
+      openSecretAdmin();
+    }
+  });
+
+  function openSecretAdmin() {
+    const container = document.getElementById('secretAdminContainer');
+    if (container.innerHTML !== '') return; // Уже открыта
+    
+    const adminHtml = `
+      <div class="card admin-card">
+        <div class="admin-header">🛠️ Секретная админка</div>
+        <div class="admin-row">
+          <input type="number" class="admin-input" id="secKC" placeholder="KC">
+          <button class="admin-btn" onclick="addSecretKC()">+ KC</button>
+        </div>
+        <div class="admin-row">
+          <button class="admin-btn full" onclick="addSecretKC(10000)">⚡ Быстро +10000 KC</button>
+        </div>
+        <button class="admin-btn full danger" onclick="resetSecret()" style="margin-top:8px;">🗑️ Сброс прогресса</button>
+      </div>
+    `;
+    
+    container.innerHTML = adminHtml;
+    showToast('Админка активирована!');
+  }
+
+  window.addSecretKC = function(amount) {
+    let val = amount || parseInt(document.getElementById('secKC').value);
+    if (val > 0) { 
+      state.balance += val; 
+      updateUI(); save(); 
+      showToast(`+${val} KC`); 
+    }
   };
-  function openDoc(type) {
-    document.getElementById('docContent').innerHTML = DOCS[type];
-    document.getElementById('docModal').classList.add('show');
-  }
+  window.resetSecret = function() {
+    if(confirm('Сбросить ВЕСЬ прогресс?')) { localStorage.removeItem('gf_state'); location.reload(); }
+  };
 
-  // === АДМИН-ПАНЕЛЬ ===
-  if (telegramId === ADMIN_ID) {
-    document.getElementById('adminCard').style.display = 'block';
-
-    document.getElementById('adminAddKCBtn').onclick = () => {
-      let val = parseInt(document.getElementById('adminKC').value);
-      if (val > 0) { state.balance += val; updateUI(); save(); showToast(`+${val} KC`); }
-    };
-    document.getElementById('adminQuickKC').onclick = () => {
-      state.balance += 1000; updateUI(); save(); showToast(`+1000 KC`);
-    };
-    document.getElementById('adminSetMultitapBtn').onclick = () => {
-      let val = parseInt(document.getElementById('adminMultitap').value);
-      if (val > 0) { state.multitapLvl = val; updateUI(); save(); showToast(`Мультитап: ${val}`); }
-    };
-    document.getElementById('adminFillEnergyBtn').onclick = () => {
-      state.energy = state.maxEnergy; updateUI(); save(); showToast(`Энергия полная`);
-    };
-    document.getElementById('adminResetBtn').onclick = () => {
-      if(confirm('Точно сбросить ВЕСЬ прогресс?')) {
-        localStorage.removeItem('gf_state');
-        location.reload();
-      }
-    };
-  }
-
-  // === ВСПОМОГАТЕЛЬНЫЕ ===
   function showToast(msg) {
     const t = document.getElementById('toast');
     t.innerText = msg;
@@ -624,17 +606,12 @@
     setTimeout(() => t.classList.remove('show'), 2000);
   }
 
-  // Восстановление энергии
+  // РЕГЕНЕРАЦИЯ
   setInterval(() => {
-    if (state.energy < state.maxEnergy) {
-      state.energy = Math.min(state.maxEnergy, state.energy + 1);
-      updateUI();
-    }
+    if (state.energy < state.maxEnergy) { state.energy = Math.min(state.maxEnergy, state.energy + 1); updateUI(); }
   }, 2000);
 
-  // Запуск
-  updateUI();
-  save();
+  updateUI(); save();
 </script>
 </body>
 </html>
