@@ -95,9 +95,10 @@
   .reel-item .r-emoji { font-size: 30px; margin-bottom: 5px; }
   .reel-item .r-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; width: 100%; font-weight: bold; }
 
-  .inventory-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-  .inv-item { background: #10131b; border-radius: 10px; padding: 8px; text-align: center; border-bottom: 3px solid #333; }
-  .inv-item .i-name { font-size: 10px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  /* ИСПРАВЛЕННЫЙ ИНВЕНТАРЬ */
+  .inventory-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; width: 100%; }
+  .inv-item { background: #10131b; border-radius: 10px; padding: 8px; text-align: center; border-bottom: 3px solid #333; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; height: 70px; }
+  .inv-item .i-name { font-size: 10px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; width: 100%; }
   .inv-item .i-rarity { font-size: 9px; color: var(--muted); }
 
   .option-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
@@ -298,13 +299,18 @@
     </div>
   </div>
 
+  <!-- МОДАЛКА ВЫПАДЕНИЯ С КНОПКОЙ ПРОДАЖИ -->
   <div class="modal-overlay" id="dropResultModal">
     <div class="modal-card" id="dropResultCard">
       <div style="font-size: 16px; font-weight: 800; margin-bottom: 20px; color: var(--muted);">ТЕБЕ ВЫПАЛО</div>
       <div id="dropRarity" style="font-size: 12px; font-weight: 800; text-transform: uppercase; margin-bottom: 5px;"></div>
       <div id="dropName" style="font-size: 22px; font-weight: 900; margin-bottom: 20px;"></div>
       <div style="font-size: 50px; margin-bottom: 20px;">🔫</div>
-      <button class="buy-btn" style="width: 100%;" onclick="document.getElementById('dropResultModal').classList.remove('show')">Забрать в инвентарь</button>
+      
+      <div style="display: flex; gap: 10px;">
+        <button class="buy-btn" style="flex: 1; background: #2a3040; color: #fff;" onclick="sellDroppedItem()">Продать за <span id="dropSellPrice">0</span> KC</button>
+        <button class="buy-btn" style="flex: 1;" onclick="keepDroppedItem()">В инвентарь</button>
+      </div>
     </div>
   </div>
 
@@ -377,7 +383,7 @@
     if (state.vibration && tg.HapticFeedback) tg.HapticFeedback.impactOccurred('light');
   });
 
-  // === ВИКТОРИНА (26 ВОПРОСОВ) ===
+  // === ВИКТОРИНА ===
   const QUIZ_DATA = [
     { q: "Какая снайперская винтовка есть в Standoff 2?", a: ["AWM", "AKR", "M4A1", "FAMAS"], c: 0 },
     { q: "Какой нож считается самым дорогим и желанным в игре?", a: ["Керамбит", "Бабочка", "Кунай", "M9 Штык-нож"], c: 3 },
@@ -480,17 +486,19 @@
     if (state.balance >= price) { state.balance -= price; state.autotapLvl += 1; updateUI(); save(); showToast('Бот нанят!'); }
   });
 
-  // === КЕЙСЫ ===
+  // === КЕЙСЫ (ДОБАВЛЕНА ЦЕНА ПРОДАЖИ) ===
   const CASE_ITEMS = [
-    { name: "P250 | Песчаная буря", rarity: "Обычный", color: "var(--blue)", chance: 50, emoji: "🔫" },
-    { name: "MP9 | Гроза", rarity: "Необычный", color: "var(--purple)", chance: 25, emoji: "🔫" },
-    { name: "AKR | Вулкан", rarity: "Редкий", color: "var(--pink)", chance: 15, emoji: "🔫" },
-    { name: "M4A1 | Циклон", rarity: "Редкий", color: "var(--pink)", chance: 7, emoji: "🔫" },
-    { name: "AWM | Драконье стекло", rarity: "Легендарный", color: "var(--gold)", chance: 2.5, emoji: "🎯" },
-    { name: "Керамбит | Градиент", rarity: "Легендарный", color: "var(--gold)", chance: 0.5, emoji: "🔪" }
+    { name: "P250 | Песчаная буря", rarity: "Обычный", color: "var(--blue)", chance: 50, emoji: "🔫", sellPrice: 300 },
+    { name: "MP9 | Гроза", rarity: "Необычный", color: "var(--purple)", chance: 25, emoji: "🔫", sellPrice: 800 },
+    { name: "AKR | Вулкан", rarity: "Редкий", color: "var(--pink)", chance: 15, emoji: "🔫", sellPrice: 1500 },
+    { name: "M4A1 | Циклон", rarity: "Редкий", color: "var(--pink)", chance: 7, emoji: "🔫", sellPrice: 2000 },
+    { name: "AWM | Драконье стекло", rarity: "Легендарный", color: "var(--gold)", chance: 2.5, emoji: "🎯", sellPrice: 5000 },
+    { name: "Керамбит | Градиент", rarity: "Легендарный", color: "var(--gold)", chance: 0.5, emoji: "🔪", sellPrice: 10000 }
   ];
 
   let isSpinning = false;
+  let currentDrop = null;
+
   document.getElementById('openCaseBtn').addEventListener('click', () => {
     if (isSpinning) return;
     if (state.balance < 1000) { showToast('Нужно 1000 KC!'); return; }
@@ -506,6 +514,7 @@
       cumulative += item.chance;
       if (rand <= cumulative) { winningItem = item; break; }
     }
+    currentDrop = winningItem;
 
     const reelStrip = document.getElementById('reelStrip');
     reelStrip.innerHTML = '';
@@ -540,13 +549,11 @@
         isSpinning = false;
         document.getElementById('rouletteModal').classList.remove('show');
         
-        state.inventory.unshift(winningItem);
-        updateUI(); save();
-
         document.getElementById('dropName').innerText = winningItem.name;
         document.getElementById('dropName').style.color = winningItem.color;
         document.getElementById('dropRarity').innerText = winningItem.rarity;
         document.getElementById('dropRarity').style.color = winningItem.color;
+        document.getElementById('dropSellPrice').innerText = formatNum(winningItem.sellPrice);
         document.getElementById('dropResultModal').classList.add('show');
 
         if (state.vibration && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
@@ -554,6 +561,26 @@
     }, 100);
   });
 
+  // ФУНКЦИИ ПРОДАЖИ И СОХРАНЕНИЯ СКИНА
+  window.sellDroppedItem = function() {
+    if(!currentDrop) return;
+    state.balance += currentDrop.sellPrice;
+    updateUI(); save();
+    document.getElementById('dropResultModal').classList.remove('show');
+    showToast(`Продано за ${formatNum(currentDrop.sellPrice)} KC!`);
+    currentDrop = null;
+  };
+
+  window.keepDroppedItem = function() {
+    if(!currentDrop) return;
+    state.inventory.unshift(currentDrop);
+    updateUI(); save();
+    document.getElementById('dropResultModal').classList.remove('show');
+    showToast('Скин добавлен в инвентарь!');
+    currentDrop = null;
+  };
+
+  // ФИКС ОТОБРАЖЕНИЯ ИНВЕНТАРЯ
   function renderInventory() {
     const grid = document.getElementById('inventoryGrid');
     if (state.inventory.length === 0) {
