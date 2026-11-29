@@ -250,7 +250,7 @@
   }
   .copy-btn:active { transform: scale(0.97); }
 
-  /* ===== Вывод ===== */
+  /* ===== Вывод (скрыт, оставлены стили для будущего) ===== */
   .withdraw-balance {
     display: flex; justify-content: space-between; align-items: center;
     padding: 12px 14px; margin-bottom: 12px;
@@ -351,6 +351,9 @@
     color: var(--gold); background: rgba(245,166,35,0.12);
     border: 1px solid rgba(245,166,35,0.35);
   }
+
+  .link-gold { color: #f5a623; text-decoration: none; font-weight: 600; }
+  .link-gold:active { opacity: 0.7; }
 
   /* ===== Нижнее меню ===== */
   .bottom-nav {
@@ -482,28 +485,20 @@
       </div>
     </section>
 
-    <!-- ============== ВЫВОД ============== -->
+    <!-- ============== ВЫВОД (ВРЕМЕННО ЗАКРЫТ) ============== -->
     <section class="tab-panel" data-tab="withdraw">
       <div class="card">
-        <div class="card-title">💸 Вывод голды</div>
-        <div class="withdraw-balance">
-          <span class="wb-label">Доступно</span>
-          <span class="wb-value" id="withdrawBalance">0 KC</span>
-        </div>
-        <p class="text">Выбери пакет Gold и укажи номер паттерна скина, который хочешь получить.</p>
-
-        <div class="packages" id="packages"></div>
-
-        <label class="field-label" for="patternInput">Номер паттерна скина (000–999)</label>
-        <input type="text" class="input" id="patternInput" inputmode="numeric" maxlength="3" placeholder="000" autocomplete="off">
-
-        <button type="button" class="primary-btn" id="withdrawBtn">Создать заявку</button>
-        <div class="hint">KC списываются сразу. Заявка обрабатывается до 24 часов.</div>
+        <div class="card-title">💸 Вывод голды — скоро</div>
+        <p class="text">Мы финализируем систему выплат. Запуск — в ближайшее время, следи за анонсами в <b class="gold-text">📢 Канале</b>.</p>
+        <p class="text">Пока копи KC и прокачивай мультитап — курс сохранён, ничего не сгорит.</p>
       </div>
 
       <div class="card">
-        <div class="card-title">История заявок</div>
-        <div id="historyList"><div class="empty-history">Заявок пока нет</div></div>
+        <div class="card-title">📋 Что уже готово</div>
+        <p class="text">✅ Кликер с мультитапом и энергией<br>
+        ✅ Ежедневный бонус (до 1500 KC)<br>
+        ✅ Реферальная программа (+25 KC за друга)<br>
+        ✅ Рекламный бонус (+5 KC + полная ⚡)</p>
       </div>
     </section>
 
@@ -524,9 +519,12 @@
         <div class="card-title">О приложении</div>
         <p class="text">GoldFarm SO2 — кликер для фанатов Standoff 2. Тапай монету, копи KC, прокачивай мультитап и обменивай валюту на Gold.</p>
         <p class="text">Реклама показывается только по твоему желанию — геймплей всегда остаётся бесплатным.</p>
+        <p class="text" style="margin-bottom:0;">
+          <a href="/privacy.html" target="_blank" class="link-gold">Политика конфиденциальности</a>
+        </p>
         <div class="version-row">
           <span>Текущая версия</span>
-          <span class="version-tag">v1.3.0</span>
+          <span class="version-tag">v1.3.1</span>
         </div>
       </div>
     </section>
@@ -547,8 +545,8 @@
       <span class="nav-label">Друзья</span>
     </button>
     <button type="button" class="nav-btn" data-tab="withdraw">
-      <span class="nav-icon">💸</span>
-      <span class="nav-label">Вывод</span>
+      <span class="nav-icon">🔒</span>
+      <span class="nav-label">Скоро</span>
     </button>
     <button type="button" class="nav-btn" data-tab="options">
       <span class="nav-icon">⚙️</span>
@@ -581,7 +579,6 @@
   const ENERGY_BASE_PRICE = 120;
   const ENERGY_MULT = 1.55;
 
-  /* 6 пакетов с улучшенным курсом для крупных пакетов */
   const PACKAGES = [
     { gold: 10,  cost: 100 },
     { gold: 25,  cost: 240 },
@@ -591,7 +588,6 @@
     { gold: 500, cost: 3800, badge: 'Лучший курс' }
   ];
 
-  /* 7-дневный ежедневный бонус */
   const DAILY_REWARDS = [50, 100, 200, 350, 500, 800, 1500];
 
   /* =========================================================
@@ -721,7 +717,6 @@
     return Math.ceil((ENERGY_BASE_PRICE * Math.pow(ENERGY_MULT, state.energyLevel - 1)) / 10) * 10;
   }
 
-  /* --- Загрузка --- */
   let localRaw = null;
   try { localRaw = localStorage.getItem(STORAGE_KEY); } catch (e) { localRaw = null; }
   if (localRaw) {
@@ -740,7 +735,6 @@
 
   sessionStartBalance = state.balance;
 
-  /* --- Сохранение --- */
   let cloudSaveTimer = null;
   function saveState() {
     let json;
@@ -762,9 +756,6 @@
     }
   }
 
-  /* =========================================================
-     ЭНЕРГИЯ
-     ========================================================= */
   function applyEnergyRegen() {
     const maxEnergy = getMaxEnergy();
     const now = Date.now();
@@ -825,6 +816,7 @@
     refInput: document.getElementById('refInput'),
     copyRefBtn: document.getElementById('copyRefBtn'),
 
+    /* Вывод скрыт — эти элементы могут быть null */
     withdrawBalance: document.getElementById('withdrawBalance'),
     packages: document.getElementById('packages'),
     patternInput: document.getElementById('patternInput'),
@@ -903,7 +895,10 @@
     el.bonusCounter.textContent = 'Просмотры сегодня: ' + state.bonusViews + ' / ' + MAX_BONUS_PER_DAY;
     el.bonusBtn.disabled = state.bonusViews >= MAX_BONUS_PER_DAY;
 
-    el.withdrawBalance.textContent = formatNumber(state.balance) + ' KC';
+    /* Защита — на случай если вкладка вывода вернётся */
+    if (el.withdrawBalance) {
+      el.withdrawBalance.textContent = formatNumber(state.balance) + ' KC';
+    }
   }
 
   function updateDailyBonus() {
@@ -983,11 +978,12 @@
   }
 
   /* =========================================================
-     ПАКЕТЫ ВЫВОДА
+     ПАКЕТЫ ВЫВОДА — функции готовы, но HTML скрыт
      ========================================================= */
   let selectedPackage = PACKAGES[0];
 
   function renderPackages() {
+    if (!el.packages) return;
     el.packages.innerHTML = '';
     PACKAGES.forEach(function (pkg) {
       const btn = document.createElement('button');
@@ -1021,6 +1017,7 @@
   }
 
   function renderHistory() {
+    if (!el.historyList) return;
     el.historyList.innerHTML = '';
     if (!state.requests.length) {
       const empty = document.createElement('div');
@@ -1227,40 +1224,45 @@
     }
   });
 
-  el.patternInput.addEventListener('input', function () {
-    this.value = this.value.replace(/\D/g, '').slice(0, 3);
-  });
-
-  el.withdrawBtn.addEventListener('click', function () {
-    const pattern = el.patternInput.value.trim();
-    if (!/^\d{3}$/.test(pattern)) {
-      showToast('Введи трёхзначный номер паттерна (000–999)');
-      haptic('error');
-      return;
-    }
-    if (state.balance < selectedPackage.cost) {
-      showToast('Недостаточно KC для пакета ' + selectedPackage.gold + ' Gold');
-      haptic('error');
-      return;
-    }
-    state.balance -= selectedPackage.cost;
-    state.gold += selectedPackage.gold;
-    state.requests.unshift({
-      gold: selectedPackage.gold,
-      cost: selectedPackage.cost,
-      pattern: pattern,
-      date: Date.now(),
-      status: 'В обработке'
+  /* Паттерн и кнопка вывода — обёрнуты в if на случай отсутствия */
+  if (el.patternInput) {
+    el.patternInput.addEventListener('input', function () {
+      this.value = this.value.replace(/\D/g, '').slice(0, 3);
     });
-    state.requests = state.requests.slice(0, 50);
-    el.patternInput.value = '';
-    updateFarm();
-    updateUpgrades();
-    renderHistory();
-    saveState();
-    haptic('success');
-    showToast('Заявка создана: ' + selectedPackage.gold + ' Gold, паттерн ' + pattern);
-  });
+  }
+
+  if (el.withdrawBtn) {
+    el.withdrawBtn.addEventListener('click', function () {
+      const pattern = el.patternInput.value.trim();
+      if (!/^\d{3}$/.test(pattern)) {
+        showToast('Введи трёхзначный номер паттерна (000–999)');
+        haptic('error');
+        return;
+      }
+      if (state.balance < selectedPackage.cost) {
+        showToast('Недостаточно KC для пакета ' + selectedPackage.gold + ' Gold');
+        haptic('error');
+        return;
+      }
+      state.balance -= selectedPackage.cost;
+      state.gold += selectedPackage.gold;
+      state.requests.unshift({
+        gold: selectedPackage.gold,
+        cost: selectedPackage.cost,
+        pattern: pattern,
+        date: Date.now(),
+        status: 'В обработке'
+      });
+      state.requests = state.requests.slice(0, 50);
+      el.patternInput.value = '';
+      updateFarm();
+      updateUpgrades();
+      renderHistory();
+      saveState();
+      haptic('success');
+      showToast('Заявка создана: ' + selectedPackage.gold + ' Gold, паттерн ' + pattern);
+    });
+  }
 
   el.vibrationToggle.addEventListener('change', function () {
     state.vibration = this.checked;
