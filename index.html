@@ -566,7 +566,7 @@
   /* =========================================================
      КОНСТАНТЫ
      ========================================================= */
-  const BLOCK_ID = '62512';
+  const BLOCK_ID = '62517';
   const STORAGE_KEY = 'goldfarm_so2_state';
   const CHANNEL_URL = 'https://t.me/goldfarm_so2_live';
   const BOT_LINK = 'https://t.me/so2_goldfarm_bot';
@@ -910,18 +910,16 @@
     const today = todayKey();
     const yesterday = yesterdayKey();
 
-    /* Определяем текущий день серии для отображения */
     let currentDay;
     if (state.dailyLastDate === today) {
-      currentDay = 0; /* уже получено сегодня */
+      currentDay = 0;
     } else if (state.dailyLastDate === yesterday) {
-      currentDay = state.dailyStreak % 7; /* 0..6 — индекс следующей награды */
-      if (currentDay === 0) currentDay = 7; /* после 7-го дня начинаем заново с 1 */
+      currentDay = state.dailyStreak % 7;
+      if (currentDay === 0) currentDay = 7;
     } else {
-      currentDay = 0; /* серия сброшена — начинаем с 1 */
+      currentDay = 0;
     }
 
-    /* Рисуем сетку */
     el.dailyGrid.innerHTML = '';
     for (let i = 0; i < 7; i++) {
       const cell = document.createElement('div');
@@ -946,7 +944,6 @@
       el.dailyGrid.appendChild(cell);
     }
 
-    /* Состояние кнопки */
     if (state.dailyLastDate === today) {
       el.dailyBtn.disabled = true;
       el.dailyBtn.textContent = 'Бонус на сегодня получен ✓';
@@ -1118,7 +1115,6 @@
      ОБРАБОТЧИКИ
      ========================================================= */
 
-  /* --- Тап --- */
   el.coinBtn.addEventListener('click', function () {
     const maxEnergy = getMaxEnergy();
     if (state.energy < 1) {
@@ -1142,10 +1138,8 @@
     saveState();
   });
 
-  /* --- Реклама --- */
   el.bonusBtn.addEventListener('click', watchRewardedAd);
 
-  /* --- Апгрейд мультитапа --- */
   el.multitapBtn.addEventListener('click', function () {
     const price = getMultitapPrice();
     if (state.balance < price) {
@@ -1162,7 +1156,6 @@
     saveState();
   });
 
-  /* --- Апгрейд энергии --- */
   el.energyBtn.addEventListener('click', function () {
     const price = getEnergyPrice();
     if (state.balance < price) {
@@ -1182,7 +1175,6 @@
     saveState();
   });
 
-  /* --- Ежедневный бонус --- */
   el.dailyBtn.addEventListener('click', function () {
     const today = todayKey();
     if (state.dailyLastDate === today) {
@@ -1208,7 +1200,6 @@
     saveState();
   });
 
-  /* --- Копирование рефералки --- */
   function fallbackCopy(text, ok, fail) {
     try {
       const area = document.createElement('textarea');
@@ -1236,12 +1227,10 @@
     }
   });
 
-  /* --- Паттерн: только цифры --- */
   el.patternInput.addEventListener('input', function () {
     this.value = this.value.replace(/\D/g, '').slice(0, 3);
   });
 
-  /* --- Создание заявки --- */
   el.withdrawBtn.addEventListener('click', function () {
     const pattern = el.patternInput.value.trim();
     if (!/^\d{3}$/.test(pattern)) {
@@ -1273,14 +1262,12 @@
     showToast('Заявка создана: ' + selectedPackage.gold + ' Gold, паттерн ' + pattern);
   });
 
-  /* --- Вибрация --- */
   el.vibrationToggle.addEventListener('change', function () {
     state.vibration = this.checked;
     if (state.vibration) haptic('light');
     saveState();
   });
 
-  /* --- Канал --- */
   el.channelBtn.addEventListener('click', function () {
     if (tg && typeof tg.openTelegramLink === 'function') {
       try { tg.openTelegramLink(CHANNEL_URL); return; } catch (e) {}
@@ -1288,7 +1275,6 @@
     window.open(CHANNEL_URL, '_blank');
   });
 
-  /* --- Навигация --- */
   el.navButtons.forEach(function (btn) {
     btn.addEventListener('click', function () {
       switchTab(btn.dataset.tab);
