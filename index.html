@@ -38,26 +38,29 @@
   
   .balance-label { font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; }
   .balance-value { font-size: 34px; font-weight: 800; color: var(--gold); margin: 4px 0; }
-  .rate { font-size: 12px; color: var(--muted); margin-bottom: 10px; }
-  .stats-row { display: flex; gap: 10px; }
-  .stat-chip { flex: 1; padding: 8px 10px; border-radius: 10px; background: #10131b; border: 1px solid var(--border); font-size: 11px; color: var(--muted); }
-  .stat-chip b { display: block; font-size: 13px; color: var(--text); margin-top: 2px; }
+  
+  /* МЕНЮ ИГР */
+  .game-menu-btn { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 15px; background: #10131b; border: 1px solid var(--border); border-radius: 14px; color: var(--text); font-size: 15px; font-weight: 700; cursor: pointer; margin-bottom: 10px; transition: 0.2s; }
+  .game-menu-btn:active { background: #1a1f2b; transform: scale(0.98); }
+  .gm-icon { font-size: 24px; margin-right: 10px; }
+  
+  /* ИГРА РЕАКЦИЯ */
+  #reactionGame { display: none; flex-direction: column; align-items: center; justify-content: center; height: 300px; background: #2a3040; border-radius: 18px; margin-bottom: 12px; cursor: pointer; text-align: center; transition: background 0.1s; }
+  #reactionGame.wait { background: #ff5a68; }
+  #reactionGame.ready { background: #38d39f; }
+  #reactionGame.result { background: #181b24; border: 1px solid var(--border); }
+  .rg-text { font-size: 20px; font-weight: 800; color: #fff; padding: 20px; }
 
-  .energy-head { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; margin-bottom: 8px; }
-  .energy-head span:last-child { color: var(--gold); }
-  .energy-bar { height: 14px; border-radius: 10px; background: #0b0d12; overflow: hidden; }
-  .energy-fill { height: 100%; width: 100%; background: linear-gradient(90deg, #f5a623, #ff6b00); transition: width 0.2s; }
-  .coin-wrap { display: flex; justify-content: center; padding: 20px 0; }
-  .coin { width: 200px; height: 200px; border-radius: 50%; border: none; background: radial-gradient(circle at 32% 26%, #ffe08a, #f5a623, #b35c00); box-shadow: 0 16px 44px rgba(245,166,35,0.32); color: #2a1a03; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; transition: transform 0.1s; }
-  .coin:active { transform: scale(0.92); }
-  .coin-emoji { font-size: 48px; }
-  .coin-label { font-size: 14px; font-weight: 900; letter-spacing: 2px; }
+  /* ВИКТОРИНА */
+  .quiz-header { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-bottom: 10px; }
+  .quiz-question { font-size: 16px; font-weight: 800; margin-bottom: 20px; text-align: center; line-height: 1.4; }
+  .quiz-option { display: block; width: 100%; padding: 14px; margin-bottom: 10px; border-radius: 12px; background: #10131b; border: 1px solid var(--border); color: var(--text); font-size: 14px; font-weight: 600; text-align: left; cursor: pointer; transition: 0.2s; }
+  .quiz-option:active { background: #1a1f2b; }
+  .quiz-option.correct { background: rgba(56,211,159,0.2); border-color: var(--green); color: var(--green); }
+  .quiz-option.wrong { background: rgba(255,90,104,0.2); border-color: var(--red); color: var(--red); }
 
-  .bonus-btn { width: 100%; padding: 14px; border: none; border-radius: 16px; font-size: 14px; font-weight: 800; color: #1a1104; background: linear-gradient(135deg, #f5a623, #ff6b00); cursor: pointer; }
-  .bonus-btn:disabled { opacity: 0.5; }
-
+  /* АПГРЕЙДЫ */
   .upgrade-item { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
-  .upgrade-item:last-child { margin-bottom: 0; }
   .upgrade-icon { width: 46px; height: 46px; border-radius: 14px; background: rgba(245,166,35,0.12); display: flex; align-items: center; justify-content: center; font-size: 22px; }
   .upgrade-info { flex: 1; }
   .upgrade-title { font-weight: 700; font-size: 14px; }
@@ -74,13 +77,7 @@
   .daily-btn { width: 100%; padding: 12px; border: none; border-radius: 12px; font-weight: 800; color: #1a1104; background: linear-gradient(135deg, #f5a623, #ff6b00); cursor: pointer; }
   .daily-btn:disabled { opacity: 0.4; cursor: not-allowed; background: #2a3040; color: var(--muted); }
 
-  .quiz-header { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-bottom: 10px; }
-  .quiz-question { font-size: 16px; font-weight: 800; margin-bottom: 20px; text-align: center; line-height: 1.4; }
-  .quiz-option { display: block; width: 100%; padding: 14px; margin-bottom: 10px; border-radius: 12px; background: #10131b; border: 1px solid var(--border); color: var(--text); font-size: 14px; font-weight: 600; text-align: left; cursor: pointer; transition: 0.2s; }
-  .quiz-option:active { background: #1a1f2b; }
-  .quiz-option.correct { background: rgba(56,211,159,0.2); border-color: var(--green); color: var(--green); }
-  .quiz-option.wrong { background: rgba(255,90,104,0.2); border-color: var(--red); color: var(--red); }
-
+  /* КЕЙСЫ */
   .case-container { text-align: center; padding: 20px 0; }
   .case-icon { font-size: 80px; animation: float 2s infinite ease-in-out; }
   @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
@@ -95,12 +92,12 @@
   .reel-item .r-emoji { font-size: 30px; margin-bottom: 5px; }
   .reel-item .r-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; width: 100%; font-weight: bold; }
 
-  /* ИСПРАВЛЕННЫЙ ИНВЕНТАРЬ */
   .inventory-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; width: 100%; }
   .inv-item { background: #10131b; border-radius: 10px; padding: 8px; text-align: center; border-bottom: 3px solid #333; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; height: 70px; }
   .inv-item .i-name { font-size: 10px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; width: 100%; }
   .inv-item .i-rarity { font-size: 9px; color: var(--muted); }
 
+  /* ОПЦИИ */
   .option-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
   .option-title { font-weight: 700; font-size: 14px; }
   .option-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
@@ -160,64 +157,51 @@
   </header>
 
   <main>
-    <section class="tab-panel active" id="tab-farm">
+    <!-- ВКЛАДКА ИГРЫ (ВМЕСТО КЛИКЕРА) -->
+    <section class="tab-panel active" id="tab-games">
       <div class="card">
-        <div class="balance-label">Монеты</div>
+        <div class="balance-label">Твой баланс</div>
         <div class="balance-value"><span id="balanceValue">0</span> KC</div>
-        <div class="rate" id="incomeRate">Доход в секунду: +0 KC</div>
-        <div class="stats-row">
-          <div class="stat-chip">Тапов<b id="statTaps">0</b></div>
-          <div class="stat-chip">За сессию<b id="statSession">+0 KC</b></div>
-        </div>
+        <div class="rate" id="incomeRate">Пассивный доход: +0 KC/сек</div>
       </div>
-      <div class="card">
-        <div class="energy-head"><span>⚡ Энергия</span><span id="energyText">0 / 500</span></div>
-        <div class="energy-bar"><div class="energy-fill" id="energyFill"></div></div>
+
+      <div class="card" id="gameMenu">
+        <div class="card-title">🎮 Выбери игру</div>
+        <button class="game-menu-btn" onclick="startReactionGame()">
+          <div><span class="gm-icon">⚡</span> Тест на реакцию</div>
+          <span>До 500 KC</span>
+        </button>
+        <button class="game-menu-btn" onclick="switchTab('quiz')">
+          <div><span class="gm-icon">🧠</span> Викторина Standoff 2</div>
+          <span>+500 KC</span>
+        </button>
       </div>
-      <div class="coin-wrap">
-        <button class="coin" id="coinBtn"><span class="coin-emoji">🪙</span><span class="coin-label">ТАП</span></button>
+
+      <!-- МИНИ-ИГРА: РЕАКЦИЯ -->
+      <div id="reactionGame" onclick="handleReactionClick()">
+        <div class="rg-text" id="rgText">Нажми, чтобы начать</div>
       </div>
-      <button class="bonus-btn" id="bonusBtn">🎬 Бонус за просмотр</button>
     </section>
 
+    <!-- ВКЛАДКА КВИЗ -->
     <section class="tab-panel" id="tab-quiz">
       <div class="card">
         <div class="quiz-header">
             <span>Проверь знания</span>
             <span id="quizProgress">Вопрос: 1 / 26</span>
         </div>
-        <div id="quizContent" style="margin-top: 15px;">
-          <!-- Сюда рендерится вопрос -->
-        </div>
+        <div id="quizContent" style="margin-top: 15px;"></div>
       </div>
+      <button class="buy-btn" style="width: 100%; background: #2a3040; color: #fff; margin-top: 10px;" onclick="switchTab('games')">Назад к играм</button>
     </section>
 
+    <!-- ВКЛАДКА АПГРЕЙДЫ (ТЕПЕРЬ ТОЛЬКО БОТ И БОНУС) -->
     <section class="tab-panel" id="tab-upgrade">
-      <div class="card">
-        <div class="upgrade-item">
-          <div class="upgrade-icon">👆</div>
-          <div class="upgrade-info">
-            <div class="upgrade-title">Мультитап <span id="mLevel" style="color:var(--muted);font-size:12px;">Ур. 1</span></div>
-            <div class="upgrade-sub" id="mSub">+1 KC за клик</div>
-          </div>
-          <button class="buy-btn" id="mBtn">100 KC</button>
-        </div>
-      </div>
-      <div class="card">
-        <div class="upgrade-item">
-          <div class="upgrade-icon">🔋</div>
-          <div class="upgrade-info">
-            <div class="upgrade-title">Запас энергии <span id="eLevel" style="color:var(--muted);font-size:12px;">Ур. 1</span></div>
-            <div class="upgrade-sub" id="eSub">Макс: 500</div>
-          </div>
-          <button class="buy-btn" id="eBtn">120 KC</button>
-        </div>
-      </div>
       <div class="card">
         <div class="upgrade-item">
           <div class="upgrade-icon">🤖</div>
           <div class="upgrade-info">
-            <div class="upgrade-title">Бот-кликер <span id="aLevel" style="color:var(--muted);font-size:12px;">Ур. 0</span></div>
+            <div class="upgrade-title">Бот-фармер <span id="aLevel" style="color:var(--muted);font-size:12px;">Ур. 0</span></div>
             <div class="upgrade-sub" id="aSub">Доход: +0 KC/сек</div>
           </div>
           <button class="buy-btn" id="aBtn">50 000 KC</button>
@@ -230,6 +214,7 @@
       </div>
     </section>
 
+    <!-- ВКЛАДКА КЕЙСЫ -->
     <section class="tab-panel" id="tab-cases">
       <div class="card case-container">
         <div class="card-title">📦 Кейс Standoff 2</div>
@@ -242,6 +227,7 @@
       </div>
     </section>
 
+    <!-- ВКЛАДКА ОПЦИИ -->
     <section class="tab-panel" id="tab-options">
       <div id="secretAdminContainer"></div>
       <div class="card">
@@ -255,7 +241,7 @@
       </div>
       <div class="card">
         <div class="card-title">О приложении</div>
-        <p class="text">GoldFarm SO2 — фан-игра для поклонников Standoff 2. Проходи викторину, открывай кейсы и собирай коллекцию скинов.</p>
+        <p class="text">GoldFarm SO2 — сборник мини-игр для фанатов Standoff 2. Проходи тесты, зарабатывай KC и открывай кейсы со скинами.</p>
       </div>
       <div class="card">
         <div class="card-title">💬 Поддержка</div>
@@ -266,10 +252,9 @@
   </main>
 
   <nav class="bottom-nav">
-    <button class="nav-btn active" data-tab="farm"><span class="nav-icon">🎮</span>Игра</button>
-    <button class="nav-btn" data-tab="quiz"><span class="nav-icon">🧠</span>Квиз</button>
-    <button class="nav-btn" data-tab="upgrade"><span class="nav-icon">⬆️</span>Апгрейд</button>
+    <button class="nav-btn active" data-tab="games"><span class="nav-icon">🎮</span>Игры</button>
     <button class="nav-btn" data-tab="cases"><span class="nav-icon">📦</span>Кейсы</button>
+    <button class="nav-btn" data-tab="upgrade"><span class="nav-icon">⬆️</span>Бонусы</button>
     <button class="nav-btn" data-tab="options"><span class="nav-icon">⚙️</span>Опции</button>
   </nav>
 
@@ -281,7 +266,7 @@
       <div class="modal-name" id="modalName">Игрок</div>
       <div class="modal-handle" id="modalHandle">@guest</div>
       <div class="modal-stats">
-        <div class="modal-stat"><div class="ms-value" id="modalTaps">0</div><div class="ms-label">Тапов</div></div>
+        <div class="modal-stat"><div class="ms-value" id="modalTaps">0</div><div class="ms-label">Игр пройдено</div></div>
         <div class="modal-stat"><div class="ms-value" id="modalEarned">0</div><div class="ms-label">Монет</div></div>
       </div>
       <div class="modal-info"><div>🆔 ID: <span id="modalId">0</span></div></div>
@@ -299,7 +284,6 @@
     </div>
   </div>
 
-  <!-- МОДАЛКА ВЫПАДЕНИЯ С КНОПКОЙ ПРОДАЖИ -->
   <div class="modal-overlay" id="dropResultModal">
     <div class="modal-card" id="dropResultCard">
       <div style="font-size: 16px; font-weight: 800; margin-bottom: 20px; color: var(--muted);">ТЕБЕ ВЫПАЛО</div>
@@ -330,15 +314,14 @@
 
   const todayDate = new Date().toLocaleDateString('ru-RU');
   let state = JSON.parse(localStorage.getItem('gf_state')) || {
-    balance: 0, energy: 500, maxEnergy: 500,
-    multitapLvl: 1, energyLvl: 1, autotapLvl: 0, taps: 0, ads: 0,
+    balance: 0, autotapLvl: 0, gamesPlayed: 0, ads: 0,
     dailyLastDate: '', dailyStreak: 0, vibration: true,
     inventory: [], quizIndex: 0
   };
-  let sessionStart = state.balance;
   if(!state.inventory) state.inventory = [];
   if(state.autotapLvl === undefined) state.autotapLvl = 0;
   if(state.quizIndex === undefined) state.quizIndex = 0;
+  if(state.gamesPlayed === undefined) state.gamesPlayed = 0;
 
   function save() { localStorage.setItem('gf_state', JSON.stringify(state)); }
   function formatNum(n) { return Math.floor(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
@@ -348,23 +331,8 @@
 
   function updateUI() {
     document.getElementById('balanceValue').innerText = formatNum(state.balance);
-    document.getElementById('statTaps').innerText = formatNum(state.taps);
-    let sessionEarned = state.balance - sessionStart;
-    document.getElementById('statSession').innerText = (sessionEarned >= 0 ? '+' : '') + formatNum(sessionEarned) + ' KC';
-    document.getElementById('energyText').innerText = `${Math.floor(state.energy)} / ${state.maxEnergy}`;
-    document.getElementById('energyFill').style.width = `${(state.energy / state.maxEnergy) * 100}%`;
-    document.getElementById('incomeRate').innerText = `Доход в секунду: +${formatNum(getAutoTapIncome())} KC`;
+    document.getElementById('incomeRate').innerText = `Пассивный доход: +${formatNum(getAutoTapIncome())} KC/сек`;
     
-    let mPrice = Math.floor(100 * Math.pow(1.6, state.multitapLvl - 1));
-    document.getElementById('mBtn').innerText = `${formatNum(mPrice)} KC`;
-    document.getElementById('mBtn').disabled = state.balance < mPrice;
-    document.getElementById('mLevel').innerText = `Ур. ${state.multitapLvl}`;
-
-    let ePrice = Math.floor(120 * Math.pow(1.55, state.energyLvl - 1));
-    document.getElementById('eBtn').innerText = `${formatNum(ePrice)} KC`;
-    document.getElementById('eBtn').disabled = state.balance < ePrice;
-    document.getElementById('eLevel').innerText = `Ур. ${state.energyLvl}`;
-
     let aPrice = getAutoTapPrice();
     document.getElementById('aBtn').innerText = `${formatNum(aPrice)} KC`;
     document.getElementById('aBtn').disabled = state.balance < aPrice;
@@ -376,12 +344,96 @@
     renderDaily();
   }
 
-  document.getElementById('coinBtn').addEventListener('click', () => {
-    if (state.energy <= 0) { showToast('Энергия на нуле!'); return; }
-    state.energy -= 1; state.balance += state.multitapLvl; state.taps += 1;
-    updateUI(); save();
-    if (state.vibration && tg.HapticFeedback) tg.HapticFeedback.impactOccurred('light');
+  // --- НАВИГАЦИЯ ---
+  function switchTab(tabId) {
+    document.querySelectorAll('.nav-btn').forEach(b => {
+      if(b.dataset.tab === tabId) b.classList.add('active');
+      else b.classList.remove('active');
+    });
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.getElementById(`tab-${tabId}`).classList.add('active');
+    
+    if(tabId === 'quiz') renderQuiz();
+  }
+
+  document.querySelectorAll('.nav-btn').forEach(btn => {
+    btn.addEventListener('click', () => switchTab(btn.dataset.tab));
   });
+
+  // === МИНИ-ИГРА: ТЕСТ НА РЕАКЦИЮ ===
+  let reactionState = 'idle';
+  let reactionTimeout = null;
+
+  window.startReactionGame = function() {
+    const rg = document.getElementById('reactionGame');
+    const rgText = document.getElementById('rgText');
+    
+    document.getElementById('gameMenu').style.display = 'none';
+    rg.style.display = 'flex';
+    
+    rg.className = 'wait';
+    rgText.innerText = 'Жди зеленого цвета...';
+    reactionState = 'waiting';
+
+    const delay = Math.floor(Math.random() * 3000) + 2000; // от 2 до 5 сек
+    
+    reactionTimeout = setTimeout(() => {
+      if (reactionState === 'waiting') {
+        rg.className = 'ready';
+        rgText.innerText = 'ЖМИ!';
+        reactionState = 'ready';
+        window.reactionStartTime = Date.now();
+      }
+    }, delay);
+  };
+
+  window.handleReactionClick = function() {
+    const rg = document.getElementById('reactionGame');
+    const rgText = document.getElementById('rgText');
+    
+    if (reactionState === 'idle' || reactionState === 'result') return;
+
+    if (reactionState === 'waiting') {
+      clearTimeout(reactionTimeout);
+      rg.className = 'result';
+      rgText.innerText = 'Слишком рано! Попробуй еще.';
+      reactionState = 'result';
+      setTimeout(() => { finishReactionGame(0); }, 1500);
+      if(tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('error');
+      return;
+    }
+
+    if (reactionState === 'ready') {
+      const timeTaken = Date.now() - window.reactionStartTime;
+      rg.className = 'result';
+      reactionState = 'result';
+      
+      let reward = 0;
+      if (timeTaken < 300) { reward = 500; rgText.innerText = `${timeTaken} мс! Супер! +500 KC`; }
+      else if (timeTaken < 500) { reward = 250; rgText.innerText = `${timeTaken} мс! Отлично! +250 KC`; }
+      else if (timeTaken < 800) { reward = 100; rgText.innerText = `${timeTaken} мс. Хорошо. +100 KC`; }
+      else { reward = 0; rgText.innerText = `${timeTaken} мс. Слишком медленно.`; }
+
+      if (reward > 0) {
+        state.balance += reward;
+        state.gamesPlayed++;
+        updateUI(); save();
+        if(tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
+      } else {
+        if(tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('error');
+      }
+
+      setTimeout(() => { finishReactionGame(reward); }, 2000);
+    }
+  };
+
+  function finishReactionGame(reward) {
+    document.getElementById('gameMenu').style.display = 'block';
+    document.getElementById('reactionGame').style.display = 'none';
+    document.getElementById('reactionGame').className = '';
+    reactionState = 'idle';
+    document.getElementById('rgText').innerText = 'Нажми, чтобы начать';
+  }
 
   // === ВИКТОРИНА ===
   const QUIZ_DATA = [
@@ -414,9 +466,7 @@
   ];
 
   function renderQuiz() {
-    if(state.quizIndex >= QUIZ_DATA.length) {
-        state.quizIndex = 0;
-    }
+    if(state.quizIndex >= QUIZ_DATA.length) state.quizIndex = 0;
     const data = QUIZ_DATA[state.quizIndex];
     const content = document.getElementById('quizContent');
     document.getElementById('quizProgress').innerText = `Вопрос: ${state.quizIndex + 1} / ${QUIZ_DATA.length}`;
@@ -425,7 +475,6 @@
     data.a.forEach((answer, index) => {
       html += `<button class="quiz-option" onclick="checkQuizAnswer(${index})">${answer}</button>`;
     });
-    
     content.innerHTML = html;
   }
 
@@ -441,6 +490,7 @@
 
     if (selectedIndex === data.c) {
       state.balance += 500;
+      state.gamesPlayed++;
       showToast('Правильно! +500 KC');
       if (state.vibration && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
     } else {
@@ -459,34 +509,14 @@
 
   // === РЕКЛАМА ===
   const adController = window.Adsgram ? window.Adsgram.init({ blockId: "62705" }) : null;
-  document.getElementById('bonusBtn').addEventListener('click', async () => {
-    if (state.ads >= 40) { showToast('Лимит на сегодня'); return; }
-    if (!adController) { showToast('Реклама недоступна'); return; }
-    const originalText = document.getElementById('bonusBtn').innerText;
-    document.getElementById('bonusBtn').innerText = "Загрузка...";
-    try {
-      await adController.show();
-      state.ads += 1; state.balance += 5; state.energy = state.maxEnergy;
-      updateUI(); save(); showToast('+5 KC и энергия!');
-    } catch (e) { showToast('Ошибка рекламы'); }
-    document.getElementById('bonusBtn').innerText = originalText;
-  });
-
+  
   // === АПГРЕЙДЫ ===
-  document.getElementById('mBtn').addEventListener('click', () => {
-    let price = Math.floor(100 * Math.pow(1.6, state.multitapLvl - 1));
-    if (state.balance >= price) { state.balance -= price; state.multitapLvl += 1; updateUI(); save(); showToast('Мультитап куплен!'); }
-  });
-  document.getElementById('eBtn').addEventListener('click', () => {
-    let price = Math.floor(120 * Math.pow(1.55, state.energyLvl - 1));
-    if (state.balance >= price) { state.balance -= price; state.energyLvl += 1; state.maxEnergy += 25; state.energy = state.maxEnergy; updateUI(); save(); showToast('Энергия улучшена!'); }
-  });
   document.getElementById('aBtn').addEventListener('click', () => {
     let price = getAutoTapPrice();
     if (state.balance >= price) { state.balance -= price; state.autotapLvl += 1; updateUI(); save(); showToast('Бот нанят!'); }
   });
 
-  // === КЕЙСЫ (ДОБАВЛЕНА ЦЕНА ПРОДАЖИ) ===
+  // === КЕЙСЫ ===
   const CASE_ITEMS = [
     { name: "P250 | Песчаная буря", rarity: "Обычный", color: "var(--blue)", chance: 50, emoji: "🔫", sellPrice: 300 },
     { name: "MP9 | Гроза", rarity: "Необычный", color: "var(--purple)", chance: 25, emoji: "🔫", sellPrice: 800 },
@@ -561,7 +591,6 @@
     }, 100);
   });
 
-  // ФУНКЦИИ ПРОДАЖИ И СОХРАНЕНИЯ СКИНА
   window.sellDroppedItem = function() {
     if(!currentDrop) return;
     state.balance += currentDrop.sellPrice;
@@ -580,7 +609,6 @@
     currentDrop = null;
   };
 
-  // ФИКС ОТОБРАЖЕНИЯ ИНВЕНТАРЯ
   function renderInventory() {
     const grid = document.getElementById('inventoryGrid');
     if (state.inventory.length === 0) {
@@ -630,28 +658,18 @@
     updateUI(); save(); showToast(`Начислено +${reward} KC!`);
   });
 
-  // НАВИГАЦИЯ
-  document.querySelectorAll('.nav-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-      btn.classList.add('active'); document.getElementById(`tab-${btn.dataset.tab}`).classList.add('active');
-      
-      if(btn.dataset.tab === 'quiz') renderQuiz();
-    });
-  });
-
+  // ОПЦИИ И ПРОФИЛЬ
   document.getElementById('vibrationToggle').addEventListener('change', (e) => { state.vibration = e.target.checked; save(); });
   document.getElementById('profileBtn').addEventListener('click', () => {
     document.getElementById('modalName').innerText = displayName;
-    document.getElementById('modalTaps').innerText = formatNum(state.taps);
+    document.getElementById('modalTaps').innerText = formatNum(state.gamesPlayed);
     document.getElementById('modalEarned').innerText = formatNum(state.balance);
     document.getElementById('modalId').innerText = telegramId;
     document.getElementById('profileModal').classList.add('show');
   });
   document.getElementById('modalClose').addEventListener('click', () => { document.getElementById('profileModal').classList.remove('show'); });
 
-  // АДМИНКА
+  // СЕКРЕТНАЯ АДМИНКА
   let secretClicks = 0;
   document.getElementById('profileBtn').addEventListener('click', () => {
     if (telegramId !== ADMIN_ID) return;
@@ -687,10 +705,7 @@
     t.innerText = msg; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 2000);
   }
   
-  setInterval(() => { 
-    if (state.energy < state.maxEnergy) { state.energy = Math.min(state.maxEnergy, state.energy + 1); updateUI(); }
-  }, 2000);
-
+  // ПАССИВНЫЙ ДОХОД
   setInterval(() => {
     let income = getAutoTapIncome();
     if (income > 0) { state.balance += income; updateUI(); save(); }
