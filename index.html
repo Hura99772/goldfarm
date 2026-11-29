@@ -56,7 +56,6 @@
   .bonus-btn { width: 100%; padding: 14px; border: none; border-radius: 16px; font-size: 14px; font-weight: 800; color: #1a1104; background: linear-gradient(135deg, #f5a623, #ff6b00); cursor: pointer; }
   .bonus-btn:disabled { opacity: 0.5; }
 
-  /* АПГРЕЙДЫ */
   .upgrade-item { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
   .upgrade-item:last-child { margin-bottom: 0; }
   .upgrade-icon { width: 46px; height: 46px; border-radius: 14px; background: rgba(245,166,35,0.12); display: flex; align-items: center; justify-content: center; font-size: 22px; }
@@ -75,7 +74,6 @@
   .daily-btn { width: 100%; padding: 12px; border: none; border-radius: 12px; font-weight: 800; color: #1a1104; background: linear-gradient(135deg, #f5a623, #ff6b00); cursor: pointer; }
   .daily-btn:disabled { opacity: 0.4; cursor: not-allowed; background: #2a3040; color: var(--muted); }
 
-  /* КЕЙСЫ */
   .case-container { text-align: center; padding: 20px 0; }
   .case-icon { font-size: 80px; animation: float 2s infinite ease-in-out; }
   @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
@@ -175,7 +173,6 @@
     </section>
 
     <section class="tab-panel" id="tab-upgrade">
-      <!-- Мультитап -->
       <div class="card">
         <div class="upgrade-item">
           <div class="upgrade-icon">👆</div>
@@ -186,8 +183,6 @@
           <button class="buy-btn" id="mBtn">100 KC</button>
         </div>
       </div>
-      
-      <!-- Энергия -->
       <div class="card">
         <div class="upgrade-item">
           <div class="upgrade-icon">🔋</div>
@@ -198,8 +193,6 @@
           <button class="buy-btn" id="eBtn">120 KC</button>
         </div>
       </div>
-
-      <!-- ПАССИВНЫЙ ДОХОД (НОВОЕ) -->
       <div class="card">
         <div class="upgrade-item">
           <div class="upgrade-icon">🤖</div>
@@ -210,7 +203,6 @@
           <button class="buy-btn" id="aBtn">50 000 KC</button>
         </div>
       </div>
-
       <div class="card">
         <div class="card-title">🎁 Ежедневный бонус</div>
         <div class="daily-grid" id="dailyGrid"></div>
@@ -272,7 +264,6 @@
     <button class="nav-btn" data-tab="options"><span class="nav-icon">⚙️</span>Опции</button>
   </nav>
 
-  <!-- МОДАЛКИ -->
   <div class="modal-overlay" id="profileModal">
     <div class="modal-card">
       <button class="modal-close" id="modalClose">✕</button>
@@ -350,19 +341,16 @@
     document.getElementById('energyFill').style.width = `${(state.energy / state.maxEnergy) * 100}%`;
     document.getElementById('incomeRate').innerText = `Доход в секунду: +${formatNum(getAutoTapIncome())} KC`;
     
-    // Мультитап
     let mPrice = Math.floor(100 * Math.pow(1.6, state.multitapLvl - 1));
     document.getElementById('mBtn').innerText = `${formatNum(mPrice)} KC`;
     document.getElementById('mBtn').disabled = state.balance < mPrice;
     document.getElementById('mLevel').innerText = `Ур. ${state.multitapLvl}`;
 
-    // Энергия
     let ePrice = Math.floor(120 * Math.pow(1.55, state.energyLvl - 1));
     document.getElementById('eBtn').innerText = `${formatNum(ePrice)} KC`;
     document.getElementById('eBtn').disabled = state.balance < ePrice;
     document.getElementById('eLevel').innerText = `Ур. ${state.energyLvl}`;
 
-    // Бот
     let aPrice = getAutoTapPrice();
     document.getElementById('aBtn').innerText = `${formatNum(aPrice)} KC`;
     document.getElementById('aBtn').disabled = state.balance < aPrice;
@@ -374,7 +362,6 @@
     renderDaily();
   }
 
-  // ТАПЫ
   document.getElementById('coinBtn').addEventListener('click', () => {
     if (state.energy <= 0) { showToast('Энергия на нуле!'); return; }
     state.energy -= 1; state.balance += state.multitapLvl; state.taps += 1;
@@ -382,8 +369,8 @@
     if (state.vibration && tg.HapticFeedback) tg.HapticFeedback.impactOccurred('light');
   });
 
-  // РЕКЛАМА
-  const adController = window.Adsgram ? window.Adsgram.init({ blockId: "62517" }) : null;
+  // === РЕКЛАМА (ID ИСПРАВЛЕН НА 62705) ===
+  const adController = window.Adsgram ? window.Adsgram.init({ blockId: "62705" }) : null;
   document.getElementById('bonusBtn').addEventListener('click', async () => {
     if (state.ads >= 40) { showToast('Лимит на сегодня'); return; }
     if (!adController) { showToast('Реклама недоступна'); return; }
@@ -397,7 +384,6 @@
     document.getElementById('bonusBtn').innerText = originalText;
   });
 
-  // АПГРЕЙДЫ
   document.getElementById('mBtn').addEventListener('click', () => {
     let price = Math.floor(100 * Math.pow(1.6, state.multitapLvl - 1));
     if (state.balance >= price) { state.balance -= price; state.multitapLvl += 1; updateUI(); save(); showToast('Мультитап куплен!'); }
@@ -411,7 +397,6 @@
     if (state.balance >= price) { state.balance -= price; state.autotapLvl += 1; updateUI(); save(); showToast('Бот нанят!'); }
   });
 
-  // РУЛЕТКА КЕЙСОВ
   const CASE_ITEMS = [
     { name: "P250 | Песчаная буря", rarity: "Обычный", color: "var(--blue)", chance: 50, emoji: "🔫" },
     { name: "MP9 | Гроза", rarity: "Необычный", color: "var(--purple)", chance: 25, emoji: "🔫" },
@@ -501,7 +486,6 @@
     });
   }
 
-  // ЕЖЕДНЕВНЫЙ БОНУС
   const DAILY_REWARDS = [50, 100, 200, 350, 500, 800, 1500];
   function renderDaily() {
     const grid = document.getElementById('dailyGrid');
@@ -535,7 +519,6 @@
     updateUI(); save(); showToast(`Начислено +${reward} KC!`);
   });
 
-  // НАВИГАЦИЯ, ПРОФИЛЬ, РЕФЕРАЛКА
   document.getElementById('copyRefBtn').addEventListener('click', () => { navigator.clipboard.writeText(referralLink); showToast('Ссылка скопирована!'); });
   document.querySelectorAll('.nav-btn').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -556,7 +539,6 @@
   
   document.getElementById('modalClose').addEventListener('click', () => { document.getElementById('profileModal').classList.remove('show'); });
 
-  // АДМИНКА
   let secretClicks = 0;
   document.getElementById('profileBtn').addEventListener('click', () => {
     if (telegramId !== ADMIN_ID) return;
@@ -592,18 +574,13 @@
     t.innerText = msg; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 2000);
   }
   
-  // РЕГЕНЕРАЦИЯ ЭНЕРГИИ
   setInterval(() => { 
     if (state.energy < state.maxEnergy) { state.energy = Math.min(state.maxEnergy, state.energy + 1); updateUI(); }
   }, 2000);
 
-  // ПАССИВНЫЙ ДОХОД (КАЖДУЮ СЕКУНДУ)
   setInterval(() => {
     let income = getAutoTapIncome();
-    if (income > 0) {
-      state.balance += income;
-      updateUI(); save();
-    }
+    if (income > 0) { state.balance += income; updateUI(); save(); }
   }, 1000);
 
   updateUI(); save();
