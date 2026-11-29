@@ -8,722 +8,376 @@
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script src="https://sad.adsgram.ai/js/sad.min.js"></script>
 <style>
-  * {
-    box-sizing: border-box;
-    -webkit-tap-highlight-color: transparent;
-  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
   :root {
-    --bg: #0f1117;
-    --card: #181b24;
-    --card-soft: #1f2430;
-    --gold: #f5a623;
-    --orange: #ff6b00;
-    --text: #e9ecf5;
-    --muted: #8b90a3;
-    --border: #262b38;
-    --green: #38d39f;
-    --red: #ff5a68;
+    --bg: #0f1117; --card: #181b24; --card-soft: #1f2430;
+    --gold: #f5a623; --orange: #ff6b00;
+    --text: #e9ecf5; --muted: #8b90a3; --border: #262b38;
+    --green: #38d39f; --red: #ff5a68;
   }
 
-  html,
-  body {
-    margin: 0;
-    padding: 0;
-    height: 100%;
-    overflow-x: hidden;
+  html, body {
+    margin: 0; padding: 0; height: 100%; overflow-x: hidden;
     background: var(--bg);
   }
 
   body {
     color: var(--text);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    font-size: 14px;
-    line-height: 1.45;
-    -webkit-font-smoothing: antialiased;
-    user-select: none;
-    -webkit-user-select: none;
-    overscroll-behavior-y: none;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    font-size: 14px; line-height: 1.45; -webkit-font-smoothing: antialiased;
+    user-select: none; -webkit-user-select: none; overscroll-behavior-y: none;
   }
 
   #app {
-    display: flex;
-    flex-direction: column;
-    height: 100vh;
-    height: 100dvh;
-    max-width: 560px;
-    margin: 0 auto;
-    overflow: hidden;
-    background: var(--bg);
+    display: flex; flex-direction: column; height: 100vh; height: 100dvh;
+    max-width: 560px; margin: 0 auto; overflow: hidden; background: var(--bg);
   }
 
-  /* ---------- Шапка ---------- */
   .topbar {
-    flex: 0 0 auto;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    padding: 12px 14px;
-    background: #12141c;
-    border-bottom: 1px solid var(--border);
+    flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; padding: 12px 14px; background: #12141c; border-bottom: 1px solid var(--border);
   }
 
-  .profile {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    min-width: 0;
-  }
+  .profile { display: flex; align-items: center; gap: 10px; min-width: 0; }
 
   .avatar {
-    flex: 0 0 auto;
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 17px;
-    font-weight: 800;
-    text-transform: uppercase;
-    color: #1a1206;
+    flex: 0 0 auto; width: 40px; height: 40px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 17px; font-weight: 800; text-transform: uppercase; color: #1a1206;
     background: linear-gradient(135deg, #ffd36b 0%, #f5a623 55%, #ff6b00 100%);
     box-shadow: 0 4px 14px rgba(245, 166, 35, 0.35);
   }
 
-  .profile-info {
-    min-width: 0;
-  }
-
-  .profile-name {
-    font-size: 14px;
-    font-weight: 700;
-    max-width: 46vw;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .profile-sub {
-    font-size: 11px;
-    color: var(--muted);
-    max-width: 46vw;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
+  .profile-info { min-width: 0; }
+  .profile-name { font-size: 14px; font-weight: 700; max-width: 46vw;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .profile-sub { font-size: 11px; color: var(--muted); max-width: 46vw;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
   .channel-btn {
-    flex: 0 0 auto;
-    padding: 8px 12px;
-    border-radius: 12px;
-    border: 1px solid rgba(245, 166, 35, 0.45);
-    background: rgba(245, 166, 35, 0.1);
-    color: var(--gold);
-    font-size: 12px;
-    font-weight: 700;
-    font-family: inherit;
-    cursor: pointer;
+    flex: 0 0 auto; padding: 8px 12px; border-radius: 12px;
+    border: 1px solid rgba(245,166,35,0.45); background: rgba(245,166,35,0.1);
+    color: var(--gold); font-size: 12px; font-weight: 700;
+    font-family: inherit; cursor: pointer;
   }
+  .channel-btn:active { transform: scale(0.97); }
 
-  .channel-btn:active {
-    transform: scale(0.97);
-  }
-
-  /* ---------- Контент ---------- */
   main {
-    flex: 1 1 auto;
-    min-height: 0;
-    overflow-y: auto;
-    overflow-x: hidden;
-    padding: 14px 14px 24px;
-    -webkit-overflow-scrolling: touch;
+    flex: 1 1 auto; min-height: 0; overflow-y: auto; overflow-x: hidden;
+    padding: 14px 14px 24px; -webkit-overflow-scrolling: touch;
   }
 
-  .tab-panel {
-    display: none;
-  }
-
-  .tab-panel.active {
-    display: block;
-    animation: fadeIn 0.18s ease;
-  }
-
-  @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(6px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; animation: fadeIn 0.18s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 
   .card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 18px;
-    padding: 16px;
-    margin-bottom: 12px;
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 18px; padding: 16px; margin-bottom: 12px;
   }
+  .card-title { font-size: 15px; font-weight: 800; margin-bottom: 10px; }
+  .text { margin: 0 0 10px; font-size: 13px; color: #b9bfd0; }
+  .text:last-child { margin-bottom: 0; }
+  .gold-text { color: var(--gold); }
 
-  .card-title {
-    font-size: 15px;
-    font-weight: 800;
-    margin-bottom: 10px;
-  }
-
-  .text {
-    margin: 0 0 10px;
-    font-size: 13px;
-    color: #b9bfd0;
-  }
-
-  .text:last-child {
-    margin-bottom: 0;
-  }
-
-  .gold-text {
-    color: var(--gold);
-  }
-
-  /* ---------- Баланс ---------- */
-  .balance-label {
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.6px;
-    text-transform: uppercase;
-    color: var(--muted);
-  }
-
+  .balance-label { font-size: 12px; font-weight: 600; letter-spacing: 0.6px;
+    text-transform: uppercase; color: var(--muted); }
   .balance-value {
-    display: flex;
-    align-items: baseline;
-    gap: 8px;
-    margin: 4px 0 6px;
-    font-size: 34px;
-    font-weight: 800;
-    color: var(--gold);
-    text-shadow: 0 4px 18px rgba(245, 166, 35, 0.25);
-    word-break: break-all;
+    display: flex; align-items: baseline; gap: 8px; margin: 4px 0 6px;
+    font-size: 34px; font-weight: 800; color: var(--gold);
+    text-shadow: 0 4px 18px rgba(245,166,35,0.25); word-break: break-all;
   }
+  .balance-value .unit { font-size: 15px; font-weight: 700; color: #c9a15a; }
+  .rate { font-size: 12px; color: var(--muted); }
 
-  .balance-value .unit {
-    font-size: 15px;
-    font-weight: 700;
-    color: #c9a15a;
+  .stats-row {
+    display: flex; gap: 10px; margin-top: 10px; flex-wrap: wrap;
   }
-
-  .rate {
-    font-size: 12px;
-    color: var(--muted);
+  .stat-chip {
+    flex: 1 1 calc(50% - 5px); min-width: 0;
+    padding: 8px 10px; border-radius: 10px;
+    background: #10131b; border: 1px solid var(--border);
+    font-size: 11px; color: var(--muted);
   }
+  .stat-chip b { display: block; margin-top: 2px; font-size: 13px; color: var(--text); font-weight: 800; }
 
-  /* ---------- Энергия ---------- */
-  .energy-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    font-size: 13px;
-    font-weight: 700;
-    margin-bottom: 8px;
+  /* ===== Ежедневный бонус ===== */
+  .daily-grid {
+    display: grid; grid-template-columns: repeat(7, 1fr);
+    gap: 5px; margin: 12px 0;
   }
-
-  .energy-head span:last-child {
-    color: var(--gold);
-    font-variant-numeric: tabular-nums;
+  .daily-cell {
+    display: flex; flex-direction: column; align-items: center; gap: 2px;
+    padding: 8px 1px; border-radius: 10px; background: #10131b;
+    border: 1px solid var(--border); font-size: 8px; text-align: center;
+    transition: all 0.2s ease;
   }
-
-  .energy-bar {
-    height: 14px;
-    border-radius: 10px;
-    background: #0b0d12;
-    border: 1px solid #232838;
-    overflow: hidden;
+  .daily-cell.active {
+    border-color: var(--gold); background: rgba(245,166,35,0.12);
+    box-shadow: 0 0 0 1px var(--gold), 0 6px 16px rgba(245,166,35,0.2);
   }
+  .daily-cell.claimed {
+    opacity: 0.35;
+    background: rgba(56,211,159,0.08);
+    border-color: rgba(56,211,159,0.3);
+  }
+  .daily-cell .d-day { font-size: 9px; color: var(--muted); font-weight: 600; }
+  .daily-cell .d-reward { font-size: 11px; font-weight: 800; color: var(--gold); word-break: break-all; }
+  .daily-cell.claimed .d-reward { color: var(--green); }
 
-  .energy-fill {
-    height: 100%;
-    width: 100%;
-    border-radius: 10px;
+  .daily-btn {
+    width: 100%; padding: 13px 16px; border: none; border-radius: 14px;
+    font-family: inherit; font-size: 14px; font-weight: 800; cursor: pointer;
+    color: #1a1104; background: linear-gradient(135deg, #f5a623 0%, #ff6b00 100%);
+    box-shadow: 0 10px 26px rgba(255,107,0,0.28);
+    transition: transform 0.08s ease, opacity 0.2s ease;
+  }
+  .daily-btn:active { transform: scale(0.98); }
+  .daily-btn:disabled { opacity: 0.45; box-shadow: none; cursor: not-allowed;
+    color: var(--muted); background: #2a3040; }
+
+  /* ===== Энергия ===== */
+  .energy-head { display: flex; align-items: center; justify-content: space-between;
+    font-size: 13px; font-weight: 700; margin-bottom: 8px; }
+  .energy-head span:last-child { color: var(--gold); font-variant-numeric: tabular-nums; }
+
+  .energy-bar { height: 14px; border-radius: 10px; background: #0b0d12;
+    border: 1px solid #232838; overflow: hidden; }
+  .energy-fill { height: 100%; width: 100%; border-radius: 10px;
     background: linear-gradient(90deg, #f5a623 0%, #ff6b00 100%);
-    transition: width 0.25s ease;
-  }
+    transition: width 0.25s ease; }
 
-  /* ---------- Монета ---------- */
+  /* ===== Монета ===== */
   .coin-wrap {
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 14px 0 8px;
+    position: relative; display: flex; align-items: center;
+    justify-content: center; padding: 14px 0 8px;
   }
 
   .coin {
-    position: relative;
-    width: clamp(168px, 54vw, 214px);
-    height: clamp(168px, 54vw, 214px);
-    border: none;
-    border-radius: 50%;
-    padding: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 2px;
-    cursor: pointer;
-    touch-action: manipulation;
-    color: #2a1a03;
-    font-family: inherit;
+    position: relative; width: clamp(168px, 54vw, 214px); height: clamp(168px, 54vw, 214px);
+    border: none; border-radius: 50%; padding: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 2px; cursor: pointer; touch-action: manipulation;
+    color: #2a1a03; font-family: inherit;
     background: radial-gradient(circle at 32% 26%, #ffe08a 0%, #f5a623 42%, #e07b00 78%, #b35c00 100%);
-    box-shadow:
-      0 16px 44px rgba(245, 166, 35, 0.32),
-      inset 0 -10px 22px rgba(120, 60, 0, 0.45),
-      inset 0 8px 18px rgba(255, 240, 200, 0.5);
+    box-shadow: 0 16px 44px rgba(245,166,35,0.32),
+                inset 0 -10px 22px rgba(120,60,0,0.45),
+                inset 0 8px 18px rgba(255,240,200,0.5);
     transition: transform 0.08s ease;
   }
-
-  .coin:active {
-    transform: scale(0.93);
-  }
-
+  .coin:active { transform: scale(0.93); }
   .coin::after {
-    content: "";
-    position: absolute;
-    inset: -12px;
-    border-radius: 50%;
-    border: 2px solid rgba(245, 166, 35, 0.28);
-    animation: coinPulse 2.4s ease-in-out infinite;
-    pointer-events: none;
+    content: ""; position: absolute; inset: -12px; border-radius: 50%;
+    border: 2px solid rgba(245,166,35,0.28);
+    animation: coinPulse 2.4s ease-in-out infinite; pointer-events: none;
   }
-
   @keyframes coinPulse {
     0%, 100% { transform: scale(1); opacity: 0.55; }
     50% { transform: scale(1.07); opacity: 0.12; }
   }
+  .coin-emoji { font-size: clamp(38px, 12vw, 48px); line-height: 1;
+    filter: drop-shadow(0 3px 6px rgba(80,40,0,0.35)); }
+  .coin-label { font-size: 13px; font-weight: 900; letter-spacing: 3px; opacity: 0.8; }
+  .coin-gain { font-size: 12px; font-weight: 700; opacity: 0.75; }
 
-  .coin-emoji {
-    font-size: clamp(38px, 12vw, 48px);
-    line-height: 1;
-    filter: drop-shadow(0 3px 6px rgba(80, 40, 0, 0.35));
-  }
-
-  .coin-label {
-    font-size: 13px;
-    font-weight: 900;
-    letter-spacing: 3px;
-    opacity: 0.8;
-  }
-
-  .coin-gain {
-    font-size: 12px;
-    font-weight: 700;
-    opacity: 0.75;
-  }
-
-  .tap-fx-layer {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    overflow: visible;
-  }
-
+  .tap-fx-layer { position: absolute; inset: 0; pointer-events: none; overflow: visible; }
   .tap-fx {
-    position: absolute;
-    font-size: 18px;
-    font-weight: 800;
-    color: var(--gold);
-    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
-    white-space: nowrap;
-    pointer-events: none;
+    position: absolute; font-size: 18px; font-weight: 800; color: var(--gold);
+    text-shadow: 0 2px 10px rgba(0,0,0,0.65); white-space: nowrap; pointer-events: none;
     animation: floatUp 0.85s ease-out forwards;
   }
-
   @keyframes floatUp {
     0% { opacity: 1; transform: translate(-50%, 0) scale(1); }
     100% { opacity: 0; transform: translate(-50%, -74px) scale(1.25); }
   }
 
-  /* ---------- Бонусная кнопка ---------- */
   .bonus-btn {
-    width: 100%;
-    margin-top: 16px;
-    padding: 14px 16px;
-    border: none;
-    border-radius: 16px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 3px;
-    cursor: pointer;
-    font-family: inherit;
-    color: #1a1104;
+    width: 100%; margin-top: 16px; padding: 14px 16px; border: none;
+    border-radius: 16px; display: flex; flex-direction: column; align-items: center;
+    gap: 3px; cursor: pointer; font-family: inherit; color: #1a1104;
     background: linear-gradient(135deg, #f5a623 0%, #ff6b00 100%);
-    box-shadow: 0 10px 26px rgba(255, 107, 0, 0.28);
+    box-shadow: 0 10px 26px rgba(255,107,0,0.28);
     transition: transform 0.08s ease, opacity 0.2s ease;
   }
+  .bonus-btn:active { transform: scale(0.98); }
+  .bonus-btn:disabled { opacity: 0.45; box-shadow: none; cursor: not-allowed; }
+  .bonus-main { font-size: 14px; font-weight: 800; }
+  .bonus-sub { font-size: 11px; font-weight: 700; opacity: 0.75; }
 
-  .bonus-btn:active {
-    transform: scale(0.98);
-  }
-
-  .bonus-btn:disabled {
-    opacity: 0.45;
-    box-shadow: none;
-    cursor: not-allowed;
-  }
-
-  .bonus-main {
-    font-size: 14px;
-    font-weight: 800;
-  }
-
-  .bonus-sub {
-    font-size: 11px;
-    font-weight: 700;
-    opacity: 0.75;
-  }
-
-  /* ---------- Апгрейды ---------- */
-  .upgrade-item {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-
+  /* ===== Апгрейды ===== */
+  .upgrade-item { display: flex; align-items: center; gap: 12px; }
   .upgrade-icon {
-    flex: 0 0 auto;
-    width: 46px;
-    height: 46px;
-    border-radius: 14px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 22px;
-    background: rgba(245, 166, 35, 0.12);
+    flex: 0 0 auto; width: 46px; height: 46px; border-radius: 14px;
+    display: flex; align-items: center; justify-content: center; font-size: 22px;
+    background: rgba(245,166,35,0.12);
   }
+  .upgrade-info { flex: 1 1 auto; min-width: 0; }
+  .upgrade-title { font-size: 14px; font-weight: 700; }
+  .lvl { margin-left: 4px; font-size: 12px; font-weight: 600; color: var(--muted); }
+  .upgrade-sub { margin-top: 2px; font-size: 12px; color: var(--muted); }
 
-  .upgrade-info {
-    flex: 1 1 auto;
-    min-width: 0;
+  .level-progress {
+    margin-top: 8px; height: 6px; border-radius: 4px;
+    background: #0b0d12; overflow: hidden;
   }
-
-  .upgrade-title {
-    font-size: 14px;
-    font-weight: 700;
-  }
-
-  .lvl {
-    margin-left: 4px;
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--muted);
-  }
-
-  .upgrade-sub {
-    margin-top: 2px;
-    font-size: 12px;
-    color: var(--muted);
+  .level-progress-fill {
+    height: 100%; width: 0%; border-radius: 4px;
+    background: linear-gradient(90deg, #f5a623, #ff6b00);
+    transition: width 0.25s ease;
   }
 
   .buy-btn {
-    flex: 0 0 auto;
-    padding: 10px 12px;
-    border: none;
-    border-radius: 12px;
-    font-family: inherit;
-    font-size: 13px;
-    font-weight: 800;
-    cursor: pointer;
-    color: #1a1104;
-    background: linear-gradient(135deg, #f5a623, #ff6b00);
+    flex: 0 0 auto; padding: 10px 12px; border: none; border-radius: 12px;
+    font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer;
+    color: #1a1104; background: linear-gradient(135deg, #f5a623, #ff6b00);
     transition: transform 0.08s ease, opacity 0.2s ease;
   }
+  .buy-btn:active { transform: scale(0.97); }
+  .buy-btn:disabled { opacity: 0.4; cursor: not-allowed; color: var(--muted); background: #2a3040; }
 
-  .buy-btn:active {
-    transform: scale(0.97);
-  }
-
-  .buy-btn:disabled {
-    opacity: 0.4;
-    cursor: not-allowed;
-    color: var(--muted);
-    background: #2a3040;
-  }
-
-  /* ---------- Рефералка ---------- */
-  .ref-box {
-    display: flex;
-    gap: 8px;
-    margin-top: 12px;
-  }
-
+  /* ===== Рефералка ===== */
+  .ref-box { display: flex; gap: 8px; margin-top: 12px; }
   .ref-input {
-    flex: 1 1 auto;
-    min-width: 0;
-    padding: 12px;
-    border-radius: 12px;
-    border: 1px solid var(--border);
-    background: #10131b;
-    color: var(--muted);
-    font-size: 12px;
-    font-family: inherit;
-    outline: none;
+    flex: 1 1 auto; min-width: 0; padding: 12px; border-radius: 12px;
+    border: 1px solid var(--border); background: #10131b; color: var(--muted);
+    font-size: 12px; font-family: inherit; outline: none;
   }
-
   .copy-btn {
-    flex: 0 0 auto;
-    padding: 0 16px;
-    border: none;
-    border-radius: 12px;
-    font-family: inherit;
-    font-size: 13px;
-    font-weight: 800;
-    cursor: pointer;
-    color: #1a1104;
-    background: linear-gradient(135deg, #f5a623, #ff6b00);
+    flex: 0 0 auto; padding: 0 16px; border: none; border-radius: 12px;
+    font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer;
+    color: #1a1104; background: linear-gradient(135deg, #f5a623, #ff6b00);
+  }
+  .copy-btn:active { transform: scale(0.97); }
+
+  /* ===== Вывод ===== */
+  .withdraw-balance {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 12px 14px; margin-bottom: 12px;
+    border-radius: 14px; background: #10131b; border: 1px solid var(--border);
+  }
+  .withdraw-balance .wb-label { font-size: 11px; color: var(--muted); font-weight: 600; }
+  .withdraw-balance .wb-value {
+    font-size: 18px; font-weight: 800; color: var(--gold);
+    font-variant-numeric: tabular-nums;
   }
 
-  .copy-btn:active {
-    transform: scale(0.97);
-  }
-
-  /* ---------- Вывод ---------- */
   .packages {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
     margin: 12px 0 16px;
   }
-
   .package {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    padding: 14px 10px;
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    background: var(--card-soft);
-    color: var(--text);
-    font-family: inherit;
-    cursor: pointer;
-    text-align: center;
+    position: relative; display: flex; flex-direction: column; gap: 4px;
+    padding: 14px 10px; border: 1px solid var(--border); border-radius: 14px;
+    background: var(--card-soft); color: var(--text); font-family: inherit;
+    cursor: pointer; text-align: center;
     transition: border-color 0.15s ease, background 0.15s ease;
   }
-
   .package.selected {
-    border-color: var(--gold);
-    background: rgba(245, 166, 35, 0.1);
+    border-color: var(--gold); background: rgba(245,166,35,0.1);
     box-shadow: inset 0 0 0 1px var(--gold);
   }
-
-  .p-gold {
-    font-size: 16px;
-    font-weight: 800;
-    color: var(--gold);
-  }
-
-  .p-cost {
-    font-size: 12px;
-    color: var(--muted);
+  .p-gold { font-size: 16px; font-weight: 800; color: var(--gold); }
+  .p-cost { font-size: 12px; color: var(--muted); }
+  .p-badge {
+    position: absolute; top: -8px; right: 8px;
+    padding: 2px 7px; border-radius: 6px;
+    font-size: 9px; font-weight: 800; text-transform: uppercase;
+    color: #1a1104; background: linear-gradient(135deg, #38d39f, #1eb284);
+    letter-spacing: 0.4px;
   }
 
   .field-label {
-    display: block;
-    margin-bottom: 8px;
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--muted);
+    display: block; margin-bottom: 8px; font-size: 12px;
+    font-weight: 600; color: var(--muted);
   }
-
   .input {
-    width: 100%;
-    padding: 13px 14px;
-    border-radius: 14px;
-    border: 1px solid var(--border);
-    background: #10131b;
-    color: var(--text);
-    font-family: inherit;
-    font-size: 16px;
-    letter-spacing: 3px;
-    text-align: center;
-    outline: none;
+    width: 100%; padding: 13px 14px; border-radius: 14px;
+    border: 1px solid var(--border); background: #10131b; color: var(--text);
+    font-family: inherit; font-size: 16px; letter-spacing: 3px;
+    text-align: center; outline: none;
   }
-
-  .input:focus {
-    border-color: var(--gold);
-  }
+  .input:focus { border-color: var(--gold); }
 
   .primary-btn {
-    width: 100%;
-    margin-top: 12px;
-    padding: 14px;
-    border: none;
-    border-radius: 14px;
-    font-family: inherit;
-    font-size: 15px;
-    font-weight: 800;
-    cursor: pointer;
-    color: #1a1104;
-    background: linear-gradient(135deg, #f5a623, #ff6b00);
+    width: 100%; margin-top: 12px; padding: 14px; border: none; border-radius: 14px;
+    font-family: inherit; font-size: 15px; font-weight: 800; cursor: pointer;
+    color: #1a1104; background: linear-gradient(135deg, #f5a623, #ff6b00);
   }
+  .primary-btn:active { transform: scale(0.99); }
 
-  .primary-btn:active {
-    transform: scale(0.99);
-  }
+  .hint { margin-top: 10px; font-size: 11px; color: var(--muted); text-align: center; }
 
-  .hint {
-    margin-top: 10px;
-    font-size: 11px;
-    color: var(--muted);
-    text-align: center;
-  }
-
-  /* ---------- Опции ---------- */
-  .option-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-  }
-
-  .option-title {
-    font-size: 14px;
-    font-weight: 700;
-  }
-
-  .option-sub {
-    margin-top: 2px;
+  .history-item {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 10px 0; border-bottom: 1px solid var(--border);
     font-size: 12px;
-    color: var(--muted);
+  }
+  .history-item:last-child { border-bottom: none; }
+  .history-item .h-gold { color: var(--gold); font-weight: 800; }
+  .history-item .h-pattern {
+    font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums;
+  }
+  .history-item .h-status { font-size: 10px; color: var(--muted); }
+  .empty-history {
+    padding: 12px 0; text-align: center; font-size: 12px; color: var(--muted);
   }
 
-  .switch {
-    position: relative;
-    flex: 0 0 auto;
-    display: inline-block;
-    width: 52px;
-    height: 30px;
-  }
+  /* ===== Опции ===== */
+  .option-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .option-title { font-size: 14px; font-weight: 700; }
+  .option-sub { margin-top: 2px; font-size: 12px; color: var(--muted); }
 
-  .switch input {
-    opacity: 0;
-    width: 0;
-    height: 0;
-  }
-
+  .switch { position: relative; flex: 0 0 auto; display: inline-block; width: 52px; height: 30px; }
+  .switch input { opacity: 0; width: 0; height: 0; }
   .slider {
-    position: absolute;
-    inset: 0;
-    border-radius: 30px;
-    background: #2a3040;
-    cursor: pointer;
-    transition: background 0.2s ease;
+    position: absolute; inset: 0; border-radius: 30px;
+    background: #2a3040; cursor: pointer; transition: background 0.2s ease;
   }
-
   .slider::before {
-    content: "";
-    position: absolute;
-    top: 3px;
-    left: 3px;
-    width: 24px;
-    height: 24px;
-    border-radius: 50%;
-    background: #ffffff;
-    transition: transform 0.2s ease;
+    content: ""; position: absolute; top: 3px; left: 3px; width: 24px; height: 24px;
+    border-radius: 50%; background: #ffffff; transition: transform 0.2s ease;
   }
-
-  .switch input:checked + .slider {
-    background: linear-gradient(135deg, #f5a623, #ff6b00);
-  }
-
-  .switch input:checked + .slider::before {
-    transform: translateX(22px);
-  }
+  .switch input:checked + .slider { background: linear-gradient(135deg, #f5a623, #ff6b00); }
+  .switch input:checked + .slider::before { transform: translateX(22px); }
 
   .version-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-top: 12px;
-    padding-top: 12px;
-    border-top: 1px solid var(--border);
-    font-size: 13px;
-    color: var(--muted);
+    display: flex; align-items: center; justify-content: space-between;
+    margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border);
+    font-size: 13px; color: var(--muted);
   }
-
   .version-tag {
-    padding: 3px 10px;
-    border-radius: 8px;
-    font-size: 12px;
-    font-weight: 800;
-    color: var(--gold);
-    background: rgba(245, 166, 35, 0.12);
-    border: 1px solid rgba(245, 166, 35, 0.35);
+    padding: 3px 10px; border-radius: 8px; font-size: 12px; font-weight: 800;
+    color: var(--gold); background: rgba(245,166,35,0.12);
+    border: 1px solid rgba(245,166,35,0.35);
   }
 
-  /* ---------- Нижнее меню ---------- */
+  /* ===== Нижнее меню ===== */
   .bottom-nav {
-    flex: 0 0 auto;
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 2px;
-    padding: 8px 6px calc(8px + env(safe-area-inset-bottom));
-    background: #12141c;
-    border-top: 1px solid var(--border);
+    flex: 0 0 auto; display: grid; grid-template-columns: repeat(5, 1fr);
+    gap: 2px; padding: 8px 6px calc(8px + env(safe-area-inset-bottom));
+    background: #12141c; border-top: 1px solid var(--border);
   }
-
   .nav-btn {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 3px;
-    padding: 6px 2px;
-    border: none;
-    border-radius: 12px;
-    background: transparent;
-    color: var(--muted);
-    font-family: inherit;
-    font-size: 10px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: color 0.15s ease, background 0.15s ease;
+    display: flex; flex-direction: column; align-items: center; gap: 3px;
+    padding: 6px 2px; border: none; border-radius: 12px; background: transparent;
+    color: var(--muted); font-family: inherit; font-size: 10px; font-weight: 600;
+    cursor: pointer; transition: color 0.15s ease, background 0.15s ease;
   }
+  .nav-btn.active { color: var(--gold); background: rgba(245,166,35,0.1); }
+  .nav-icon { font-size: 18px; line-height: 1; }
+  .nav-label { white-space: nowrap; }
 
-  .nav-btn.active {
-    color: var(--gold);
-    background: rgba(245, 166, 35, 0.1);
-  }
-
-  .nav-icon {
-    font-size: 18px;
-    line-height: 1;
-  }
-
-  .nav-label {
-    white-space: nowrap;
-  }
-
-  /* ---------- Тост ---------- */
+  /* ===== Тост ===== */
   .toast {
-    position: fixed;
-    left: 50%;
-    bottom: calc(88px + env(safe-area-inset-bottom));
-    transform: translate(-50%, 18px);
-    max-width: 90vw;
-    padding: 11px 18px;
-    border-radius: 12px;
-    border: 1px solid #333c4e;
-    background: #232a38;
-    color: var(--text);
-    font-size: 13px;
-    text-align: center;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.25s ease, transform 0.25s ease;
-    z-index: 100;
+    position: fixed; left: 50%; bottom: calc(88px + env(safe-area-inset-bottom));
+    transform: translate(-50%, 18px); max-width: 90vw;
+    padding: 11px 18px; border-radius: 12px; border: 1px solid #333c4e;
+    background: #232a38; color: var(--text); font-size: 13px; text-align: center;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s ease; z-index: 100;
   }
-
-  .toast.show {
-    opacity: 1;
-    transform: translate(-50%, 0);
-  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
 </style>
 </head>
 <body>
@@ -742,7 +396,7 @@
 
   <main>
 
-    <!-- ================= ВКЛАДКА 1: ФАРМ ================= -->
+    <!-- ============== ФАРМ ============== -->
     <section class="tab-panel active" data-tab="farm">
       <div class="card">
         <div class="balance-label">Баланс</div>
@@ -751,6 +405,16 @@
           <span class="unit">KC</span>
         </div>
         <div class="rate">Курс: 100 KC = 10 Gold</div>
+        <div class="stats-row">
+          <div class="stat-chip">Тапов<b id="statTaps">0</b></div>
+          <div class="stat-chip">За сессию<b id="statSession">+0 KC</b></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">🎁 Ежедневный бонус</div>
+        <div class="daily-grid" id="dailyGrid"></div>
+        <button type="button" class="daily-btn" id="dailyBtn">Забрать бонус</button>
       </div>
 
       <div class="card">
@@ -778,7 +442,7 @@
       </button>
     </section>
 
-    <!-- ================= ВКЛАДКА 2: АПГРЕЙД ================= -->
+    <!-- ============== АПГРЕЙД ============== -->
     <section class="tab-panel" data-tab="upgrade">
       <div class="card">
         <div class="upgrade-item">
@@ -786,8 +450,9 @@
           <div class="upgrade-info">
             <div class="upgrade-title">Мультитап <span class="lvl" id="multitapLevel">Ур. 1</span></div>
             <div class="upgrade-sub" id="multitapSub">Сейчас: +1 KC за клик</div>
+            <div class="level-progress"><div class="level-progress-fill" id="multitapProgress"></div></div>
           </div>
-          <button type="button" class="buy-btn" id="multitapBtn">50 KC</button>
+          <button type="button" class="buy-btn" id="multitapBtn">100 KC</button>
         </div>
       </div>
 
@@ -797,13 +462,14 @@
           <div class="upgrade-info">
             <div class="upgrade-title">Запас энергии <span class="lvl" id="energyLevel">Ур. 1</span></div>
             <div class="upgrade-sub" id="energySub">Макс. энергия: 500</div>
+            <div class="level-progress"><div class="level-progress-fill" id="energyProgress"></div></div>
           </div>
-          <button type="button" class="buy-btn" id="energyBtn">50 KC</button>
+          <button type="button" class="buy-btn" id="energyBtn">120 KC</button>
         </div>
       </div>
     </section>
 
-    <!-- ================= ВКЛАДКА 3: ДРУЗЬЯ ================= -->
+    <!-- ============== ДРУЗЬЯ ============== -->
     <section class="tab-panel" data-tab="friends">
       <div class="card">
         <div class="card-title">👥 Приглашай друзей</div>
@@ -816,10 +482,14 @@
       </div>
     </section>
 
-    <!-- ================= ВКЛАДКА 4: ВЫВОД ================= -->
+    <!-- ============== ВЫВОД ============== -->
     <section class="tab-panel" data-tab="withdraw">
       <div class="card">
         <div class="card-title">💸 Вывод голды</div>
+        <div class="withdraw-balance">
+          <span class="wb-label">Доступно</span>
+          <span class="wb-value" id="withdrawBalance">0 KC</span>
+        </div>
         <p class="text">Выбери пакет Gold и укажи номер паттерна скина, который хочешь получить.</p>
 
         <div class="packages" id="packages"></div>
@@ -830,9 +500,14 @@
         <button type="button" class="primary-btn" id="withdrawBtn">Создать заявку</button>
         <div class="hint">KC списываются сразу. Заявка обрабатывается до 24 часов.</div>
       </div>
+
+      <div class="card">
+        <div class="card-title">История заявок</div>
+        <div id="historyList"><div class="empty-history">Заявок пока нет</div></div>
+      </div>
     </section>
 
-    <!-- ================= ВКЛАДКА 5: ОПЦИИ ================= -->
+    <!-- ============== ОПЦИИ ============== -->
     <section class="tab-panel" data-tab="options">
       <div class="card option-row">
         <div>
@@ -851,7 +526,7 @@
         <p class="text">Реклама показывается только по твоему желанию — геймплей всегда остаётся бесплатным.</p>
         <div class="version-row">
           <span>Текущая версия</span>
-          <span class="version-tag">v1.2.0</span>
+          <span class="version-tag">v1.3.0</span>
         </div>
       </div>
     </section>
@@ -889,110 +564,105 @@
   'use strict';
 
   /* =========================================================
-     КОНСТАНТЫ (легко редактировать)
+     КОНСТАНТЫ
      ========================================================= */
-  const BLOCK_ID = '62512';                            // ID рекламного блока Adsgram
-  const STORAGE_KEY = 'goldfarm_so2_state';            // Ключ localStorage / CloudStorage
-  const CHANNEL_URL = 'https://t.me/goldfarm_so2_live'; // Канал проекта
-  const BOT_LINK = 'https://t.me/so2_goldfarm_bot';     // Бот для реферальных ссылок
+  const BLOCK_ID = '62512';
+  const STORAGE_KEY = 'goldfarm_so2_state';
+  const CHANNEL_URL = 'https://t.me/goldfarm_so2_live';
+  const BOT_LINK = 'https://t.me/so2_goldfarm_bot';
 
-  const MAX_BONUS_PER_DAY = 40;   // Максимум бонусных просмотров в сутки
-  const AD_REWARD_KC = 5;         // Награда за просмотр рекламы
-  const ENERGY_REGEN_MS = 2000;   // +1 энергия каждые 2 секунды
-  const BASE_MAX_ENERGY = 500;    // Базовый максимум энергии
-  const ENERGY_STEP = 25;         // Прибавка к максимуму за уровень
-  const BASE_PRICE = 50;          // Базовая цена апгрейда
+  const MAX_BONUS_PER_DAY = 40;
+  const AD_REWARD_KC = 5;
+  const ENERGY_REGEN_MS = 2000;
+  const BASE_MAX_ENERGY = 500;
+  const ENERGY_STEP = 25;
+  const MULTITAP_BASE_PRICE = 100;
+  const MULTITAP_MULT = 1.6;
+  const ENERGY_BASE_PRICE = 120;
+  const ENERGY_MULT = 1.55;
 
+  /* 6 пакетов с улучшенным курсом для крупных пакетов */
   const PACKAGES = [
-    { gold: 10, cost: 100 },
-    { gold: 25, cost: 250 },
-    { gold: 50, cost: 500 },
-    { gold: 100, cost: 1000 }
+    { gold: 10,  cost: 100 },
+    { gold: 25,  cost: 240 },
+    { gold: 50,  cost: 450 },
+    { gold: 100, cost: 850 },
+    { gold: 250, cost: 2000, badge: 'Выгода' },
+    { gold: 500, cost: 3800, badge: 'Лучший курс' }
   ];
 
+  /* 7-дневный ежедневный бонус */
+  const DAILY_REWARDS = [50, 100, 200, 350, 500, 800, 1500];
+
   /* =========================================================
-     TELEGRAM WEBAPP
+     TELEGRAM
      ========================================================= */
   const tg = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null;
 
   if (tg) {
-    try { tg.ready(); } catch (e) { /* ignore */ }
-    try { tg.expand(); } catch (e) { /* ignore */ }
-    try { tg.setHeaderColor('#0f1117'); } catch (e) { /* ignore */ }
-    try { tg.setBackgroundColor('#0f1117'); } catch (e) { /* ignore */ }
+    try { tg.ready(); } catch (e) {}
+    try { tg.expand(); } catch (e) {}
+    try { tg.setHeaderColor('#0f1117'); } catch (e) {}
+    try { tg.setBackgroundColor('#0f1117'); } catch (e) {}
     try {
-      if (typeof tg.disableVerticalSwipes === 'function') {
-        tg.disableVerticalSwipes();
-      }
-    } catch (e) { /* ignore */ }
+      if (typeof tg.disableVerticalSwipes === 'function') tg.disableVerticalSwipes();
+    } catch (e) {}
   }
 
-  /* --- Определение пользователя --- */
   function parseUserFromUrl() {
     const sources = [];
-    if (window.location.hash) {
-      sources.push(window.location.hash.replace(/^#/, ''));
-    }
-    if (window.location.search) {
-      sources.push(window.location.search.replace(/^\?/, ''));
-    }
-
-    for (let i = 0; i < sources.length; i += 1) {
+    if (window.location.hash) sources.push(window.location.hash.replace(/^#/, ''));
+    if (window.location.search) sources.push(window.location.search.replace(/^\?/, ''));
+    for (let i = 0; i < sources.length; i++) {
       try {
         const params = new URLSearchParams(sources[i]);
-        const rawData = params.get('tgWebAppData');
-        if (!rawData) {
-          continue;
-        }
-        const inner = new URLSearchParams(rawData);
+        const raw = params.get('tgWebAppData');
+        if (!raw) continue;
+        const inner = new URLSearchParams(raw);
         const userJson = inner.get('user');
-        if (!userJson) {
-          continue;
-        }
+        if (!userJson) continue;
         return JSON.parse(userJson);
-      } catch (e) {
-        /* пробуем следующий источник */
-      }
+      } catch (e) {}
     }
     return null;
   }
 
   let tgUser = null;
-  if (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) {
-    tgUser = tg.initDataUnsafe.user;
-  }
-  if (!tgUser) {
-    tgUser = parseUserFromUrl();
-  }
+  if (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) tgUser = tg.initDataUnsafe.user;
+  if (!tgUser) tgUser = parseUserFromUrl();
 
   const displayName = (function () {
-    if (!tgUser) {
-      return 'Гость';
-    }
+    if (!tgUser) return 'Гость';
     const full = ((tgUser.first_name || '') + ' ' + (tgUser.last_name || '')).trim();
     return full || tgUser.username || 'Игрок';
   })();
 
   const displayHandle = (tgUser && tgUser.username) ? ('@' + tgUser.username) : '@guest';
-
-  const avatarLetter = (function () {
-    const src = displayName || 'G';
-    return src.charAt(0).toUpperCase();
-  })();
-
+  const avatarLetter = (displayName || 'G').charAt(0).toUpperCase();
   const telegramId = (tgUser && tgUser.id) ? String(tgUser.id) : '0';
   const referralLink = BOT_LINK + '?start=' + telegramId;
 
   /* =========================================================
-     СОСТОЯНИЕ ИГРЫ
+     ДАТЫ
      ========================================================= */
   function todayKey() {
     const d = new Date();
-    const month = String(d.getMonth() + 1).padStart(2, '0');
-    const day = String(d.getDate()).padStart(2, '0');
-    return d.getFullYear() + '-' + month + '-' + day;
+    return d.getFullYear() + '-' +
+      String(d.getMonth() + 1).padStart(2, '0') + '-' +
+      String(d.getDate()).padStart(2, '0');
   }
 
+  function yesterdayKey() {
+    const d = new Date();
+    d.setDate(d.getDate() - 1);
+    return d.getFullYear() + '-' +
+      String(d.getMonth() + 1).padStart(2, '0') + '-' +
+      String(d.getDate()).padStart(2, '0');
+  }
+
+  /* =========================================================
+     СОСТОЯНИЕ
+     ========================================================= */
   function createDefaultState() {
     return {
       balance: 0,
@@ -1002,122 +672,88 @@
       energyLevel: 1,
       bonusViews: 0,
       bonusDate: todayKey(),
+      dailyStreak: 0,
+      dailyLastDate: '',
       vibration: true,
       gold: 0,
-      requests: []
+      requests: [],
+      totalTaps: 0,
+      totalEarned: 0
     };
   }
 
   function normalizeState(raw) {
     const base = createDefaultState();
-    if (!raw || typeof raw !== 'object') {
-      return base;
-    }
-
+    if (!raw || typeof raw !== 'object') return base;
     const s = Object.assign(base, raw);
-
     s.balance = Math.max(0, Math.floor(Number(s.balance) || 0));
     s.gold = Math.max(0, Math.floor(Number(s.gold) || 0));
     s.multitapLevel = Math.max(1, Math.floor(Number(s.multitapLevel) || 1));
     s.energyLevel = Math.max(1, Math.floor(Number(s.energyLevel) || 1));
     s.bonusViews = Math.max(0, Math.min(MAX_BONUS_PER_DAY, Math.floor(Number(s.bonusViews) || 0)));
+    s.dailyStreak = Math.max(0, Math.min(7, Math.floor(Number(s.dailyStreak) || 0)));
+    s.dailyLastDate = typeof s.dailyLastDate === 'string' ? s.dailyLastDate : '';
+    s.totalTaps = Math.max(0, Math.floor(Number(s.totalTaps) || 0));
+    s.totalEarned = Math.max(0, Math.floor(Number(s.totalEarned) || 0));
 
     const energy = Number(s.energy);
     s.energy = isFinite(energy) ? Math.max(0, energy) : BASE_MAX_ENERGY;
-
     const ts = Number(s.energyUpdatedAt);
     s.energyUpdatedAt = isFinite(ts) && ts > 0 ? ts : Date.now();
 
     s.vibration = s.vibration !== false;
     s.bonusDate = typeof s.bonusDate === 'string' ? s.bonusDate : todayKey();
     s.requests = Array.isArray(s.requests) ? s.requests.slice(0, 50) : [];
-
     return s;
   }
 
   let state = createDefaultState();
+  let sessionStartBalance = 0;
 
   function getMaxEnergy() {
     return BASE_MAX_ENERGY + (state.energyLevel - 1) * ENERGY_STEP;
   }
-
-  function getTapReward() {
-    return state.multitapLevel;
-  }
-
+  function getTapReward() { return state.multitapLevel; }
   function getMultitapPrice() {
-    return BASE_PRICE * state.multitapLevel;
+    return Math.ceil((MULTITAP_BASE_PRICE * Math.pow(MULTITAP_MULT, state.multitapLevel - 1)) / 10) * 10;
   }
-
   function getEnergyPrice() {
-    return BASE_PRICE * state.energyLevel;
+    return Math.ceil((ENERGY_BASE_PRICE * Math.pow(ENERGY_MULT, state.energyLevel - 1)) / 10) * 10;
   }
 
-  /* --- Загрузка прогресса --- */
+  /* --- Загрузка --- */
   let localRaw = null;
-  try {
-    localRaw = localStorage.getItem(STORAGE_KEY);
-  } catch (e) {
-    localRaw = null;
-  }
-
+  try { localRaw = localStorage.getItem(STORAGE_KEY); } catch (e) { localRaw = null; }
   if (localRaw) {
-    try {
-      state = normalizeState(JSON.parse(localRaw));
-    } catch (e) {
-      state = createDefaultState();
-    }
+    try { state = normalizeState(JSON.parse(localRaw)); } catch (e) { state = createDefaultState(); }
   }
 
   if (tg && tg.CloudStorage && typeof tg.CloudStorage.getItem === 'function') {
     try {
       tg.CloudStorage.getItem(STORAGE_KEY, function (err, value) {
         if (!err && value && !localRaw) {
-          try {
-            state = normalizeState(JSON.parse(value));
-            refreshAll();
-          } catch (e) {
-            /* ignore */
-          }
+          try { state = normalizeState(JSON.parse(value)); refreshAll(); } catch (e) {}
         }
       });
-    } catch (e) {
-      /* ignore */
-    }
+    } catch (e) {}
   }
 
-  /* --- Сохранение прогресса --- */
-  let cloudSaveTimer = null;
+  sessionStartBalance = state.balance;
 
+  /* --- Сохранение --- */
+  let cloudSaveTimer = null;
   function saveState() {
     let json;
-    try {
-      json = JSON.stringify(state);
-    } catch (e) {
-      return;
-    }
-
-    try {
-      localStorage.setItem(STORAGE_KEY, json);
-    } catch (e) {
-      /* ignore */
-    }
-
-    if (cloudSaveTimer) {
-      clearTimeout(cloudSaveTimer);
-    }
+    try { json = JSON.stringify(state); } catch (e) { return; }
+    try { localStorage.setItem(STORAGE_KEY, json); } catch (e) {}
+    if (cloudSaveTimer) clearTimeout(cloudSaveTimer);
     cloudSaveTimer = setTimeout(function () {
       if (tg && tg.CloudStorage && typeof tg.CloudStorage.setItem === 'function') {
-        try {
-          tg.CloudStorage.setItem(STORAGE_KEY, json, function () { /* ignore */ });
-        } catch (e) {
-          /* ignore */
-        }
+        try { tg.CloudStorage.setItem(STORAGE_KEY, json, function () {}); } catch (e) {}
       }
     }, 3000);
   }
 
-  /* --- Ежедневный сброс счётчика бонусов --- */
   function ensureDailyReset() {
     const key = todayKey();
     if (state.bonusDate !== key) {
@@ -1132,28 +768,21 @@
   function applyEnergyRegen() {
     const maxEnergy = getMaxEnergy();
     const now = Date.now();
-
     if (state.energy >= maxEnergy) {
       state.energy = maxEnergy;
       state.energyUpdatedAt = now;
       return 0;
     }
-
     const last = state.energyUpdatedAt || now;
     const ticks = Math.floor((now - last) / ENERGY_REGEN_MS);
-    if (ticks <= 0) {
-      return 0;
-    }
-
+    if (ticks <= 0) return 0;
     const gained = Math.min(ticks, maxEnergy - state.energy);
     state.energy = Math.min(maxEnergy, state.energy + ticks);
     state.energyUpdatedAt = last + ticks * ENERGY_REGEN_MS;
-
     if (state.energy >= maxEnergy) {
       state.energy = maxEnergy;
       state.energyUpdatedAt = now;
     }
-
     return gained;
   }
 
@@ -1167,6 +796,12 @@
     channelBtn: document.getElementById('channelBtn'),
 
     balanceValue: document.getElementById('balanceValue'),
+    statTaps: document.getElementById('statTaps'),
+    statSession: document.getElementById('statSession'),
+
+    dailyGrid: document.getElementById('dailyGrid'),
+    dailyBtn: document.getElementById('dailyBtn'),
+
     energyText: document.getElementById('energyText'),
     energyFill: document.getElementById('energyFill'),
 
@@ -1180,17 +815,21 @@
     multitapLevel: document.getElementById('multitapLevel'),
     multitapSub: document.getElementById('multitapSub'),
     multitapBtn: document.getElementById('multitapBtn'),
+    multitapProgress: document.getElementById('multitapProgress'),
 
     energyLevel: document.getElementById('energyLevel'),
     energySub: document.getElementById('energySub'),
     energyBtn: document.getElementById('energyBtn'),
+    energyProgress: document.getElementById('energyProgress'),
 
     refInput: document.getElementById('refInput'),
     copyRefBtn: document.getElementById('copyRefBtn'),
 
+    withdrawBalance: document.getElementById('withdrawBalance'),
     packages: document.getElementById('packages'),
     patternInput: document.getElementById('patternInput'),
     withdrawBtn: document.getElementById('withdrawBtn'),
+    historyList: document.getElementById('historyList'),
 
     vibrationToggle: document.getElementById('vibrationToggle'),
 
@@ -1200,81 +839,50 @@
   };
 
   /* =========================================================
-     ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ UI
+     UI ХЕЛПЕРЫ
      ========================================================= */
-  function formatNumber(value) {
-    return Math.floor(value).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+  function formatNumber(v) {
+    return Math.floor(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
   }
 
   let toastTimer = null;
-
   function showToast(text) {
     el.toast.textContent = text;
     el.toast.classList.add('show');
-    if (toastTimer) {
-      clearTimeout(toastTimer);
-    }
-    toastTimer = setTimeout(function () {
-      el.toast.classList.remove('show');
-    }, 2600);
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.toast.classList.remove('show'); }, 2600);
   }
 
   function haptic(type) {
-    if (!state.vibration) {
-      return;
-    }
-    if (!tg || !tg.HapticFeedback) {
-      return;
-    }
+    if (!state.vibration || !tg || !tg.HapticFeedback) return;
     try {
-      if (type === 'light') {
-        tg.HapticFeedback.impactOccurred('light');
-      } else if (type === 'medium') {
-        tg.HapticFeedback.impactOccurred('medium');
-      } else if (type === 'success') {
-        tg.HapticFeedback.notificationOccurred('success');
-      } else if (type === 'error') {
-        tg.HapticFeedback.notificationOccurred('error');
-      }
-    } catch (e) {
-      /* ignore */
-    }
+      if (type === 'light') tg.HapticFeedback.impactOccurred('light');
+      else if (type === 'medium') tg.HapticFeedback.impactOccurred('medium');
+      else if (type === 'success') tg.HapticFeedback.notificationOccurred('success');
+      else if (type === 'error') tg.HapticFeedback.notificationOccurred('error');
+    } catch (e) {}
   }
 
   function switchTab(name) {
-    el.panels.forEach(function (panel) {
-      panel.classList.toggle('active', panel.dataset.tab === name);
-    });
-    el.navButtons.forEach(function (btn) {
-      btn.classList.toggle('active', btn.dataset.tab === name);
-    });
+    el.panels.forEach(function (p) { p.classList.toggle('active', p.dataset.tab === name); });
+    el.navButtons.forEach(function (b) { b.classList.toggle('active', b.dataset.tab === name); });
     const main = document.querySelector('main');
-    if (main) {
-      main.scrollTop = 0;
-    }
+    if (main) main.scrollTop = 0;
   }
 
   function spawnTapFx(amount) {
     const wrap = el.coinBtn.parentElement;
-    if (!wrap) {
-      return;
-    }
+    if (!wrap) return;
     const fx = document.createElement('span');
     fx.className = 'tap-fx';
     fx.textContent = '+' + amount + ' KC';
-
-    const centerX = wrap.clientWidth / 2;
-    const centerY = wrap.clientHeight / 2;
-
-    fx.style.left = (centerX + (Math.random() - 0.5) * 70) + 'px';
-    fx.style.top = (centerY - 20 + (Math.random() - 0.5) * 40) + 'px';
-
+    const cx = wrap.clientWidth / 2;
+    const cy = wrap.clientHeight / 2;
+    fx.style.left = (cx + (Math.random() - 0.5) * 70) + 'px';
+    fx.style.top = (cy - 20 + (Math.random() - 0.5) * 40) + 'px';
     el.tapFxLayer.appendChild(fx);
-
     setTimeout(function () {
-      if (fx.parentNode) {
-        fx.parentNode.removeChild(fx);
-      }
+      if (fx.parentNode) fx.parentNode.removeChild(fx);
     }, 900);
   }
 
@@ -1283,33 +891,87 @@
      ========================================================= */
   function updateFarm() {
     const maxEnergy = getMaxEnergy();
-
     el.balanceValue.textContent = formatNumber(state.balance);
-    el.energyText.textContent = Math.floor(state.energy) + ' / ' + maxEnergy;
+    el.statTaps.textContent = formatNumber(state.totalTaps);
+    const delta = state.balance - sessionStartBalance;
+    el.statSession.textContent = (delta >= 0 ? '+' : '') + formatNumber(delta) + ' KC';
 
-    const percent = Math.max(0, Math.min(100, (state.energy / maxEnergy) * 100));
-    el.energyFill.style.width = percent + '%';
+    el.energyText.textContent = Math.floor(state.energy) + ' / ' + maxEnergy;
+    el.energyFill.style.width = Math.max(0, Math.min(100, (state.energy / maxEnergy) * 100)) + '%';
 
     el.coinGain.textContent = '+' + getTapReward() + ' KC';
-
     el.bonusCounter.textContent = 'Просмотры сегодня: ' + state.bonusViews + ' / ' + MAX_BONUS_PER_DAY;
     el.bonusBtn.disabled = state.bonusViews >= MAX_BONUS_PER_DAY;
+
+    el.withdrawBalance.textContent = formatNumber(state.balance) + ' KC';
+  }
+
+  function updateDailyBonus() {
+    const today = todayKey();
+    const yesterday = yesterdayKey();
+
+    /* Определяем текущий день серии для отображения */
+    let currentDay;
+    if (state.dailyLastDate === today) {
+      currentDay = 0; /* уже получено сегодня */
+    } else if (state.dailyLastDate === yesterday) {
+      currentDay = state.dailyStreak % 7; /* 0..6 — индекс следующей награды */
+      if (currentDay === 0) currentDay = 7; /* после 7-го дня начинаем заново с 1 */
+    } else {
+      currentDay = 0; /* серия сброшена — начинаем с 1 */
+    }
+
+    /* Рисуем сетку */
+    el.dailyGrid.innerHTML = '';
+    for (let i = 0; i < 7; i++) {
+      const cell = document.createElement('div');
+      cell.className = 'daily-cell';
+      const dayNum = i + 1;
+      const reward = DAILY_REWARDS[i];
+      const claimedIdx = (state.dailyLastDate === today) ? (state.dailyStreak - 1) : -1;
+
+      if (i === currentDay) cell.classList.add('active');
+      if (claimedIdx >= 0 && i <= claimedIdx) cell.classList.add('claimed');
+
+      const dDay = document.createElement('div');
+      dDay.className = 'd-day';
+      dDay.textContent = 'Д' + dayNum;
+
+      const dRew = document.createElement('div');
+      dRew.className = 'd-reward';
+      dRew.textContent = reward >= 1000 ? (reward / 1000) + 'k' : String(reward);
+
+      cell.appendChild(dDay);
+      cell.appendChild(dRew);
+      el.dailyGrid.appendChild(cell);
+    }
+
+    /* Состояние кнопки */
+    if (state.dailyLastDate === today) {
+      el.dailyBtn.disabled = true;
+      el.dailyBtn.textContent = 'Бонус на сегодня получен ✓';
+    } else {
+      el.dailyBtn.disabled = false;
+      const idx = (state.dailyLastDate === yesterday) ? (state.dailyStreak % 7) : 0;
+      const reward = DAILY_REWARDS[idx];
+      el.dailyBtn.textContent = 'Забрать +' + formatNumber(reward) + ' KC';
+    }
   }
 
   function updateUpgrades() {
     el.multitapLevel.textContent = 'Ур. ' + state.multitapLevel;
     el.multitapSub.textContent = 'Сейчас: +' + getTapReward() + ' KC за клик';
-
-    const multitapPrice = getMultitapPrice();
-    el.multitapBtn.textContent = formatNumber(multitapPrice) + ' KC';
-    el.multitapBtn.disabled = state.balance < multitapPrice;
+    const mPrice = getMultitapPrice();
+    el.multitapBtn.textContent = formatNumber(mPrice) + ' KC';
+    el.multitapBtn.disabled = state.balance < mPrice;
+    el.multitapProgress.style.width = Math.min(100, (state.balance / mPrice) * 100) + '%';
 
     el.energyLevel.textContent = 'Ур. ' + state.energyLevel;
     el.energySub.textContent = 'Макс. энергия: ' + getMaxEnergy();
-
-    const energyPrice = getEnergyPrice();
-    el.energyBtn.textContent = formatNumber(energyPrice) + ' KC';
-    el.energyBtn.disabled = state.balance < energyPrice;
+    const ePrice = getEnergyPrice();
+    el.energyBtn.textContent = formatNumber(ePrice) + ' KC';
+    el.energyBtn.disabled = state.balance < ePrice;
+    el.energyProgress.style.width = Math.min(100, (state.balance / ePrice) * 100) + '%';
   }
 
   function updateOptions() {
@@ -1318,113 +980,132 @@
 
   function refreshAll() {
     updateFarm();
+    updateDailyBonus();
     updateUpgrades();
     updateOptions();
   }
 
   /* =========================================================
-     ВЫВОД: ПАКЕТЫ
+     ПАКЕТЫ ВЫВОДА
      ========================================================= */
   let selectedPackage = PACKAGES[0];
 
   function renderPackages() {
     el.packages.innerHTML = '';
-
     PACKAGES.forEach(function (pkg) {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'package' + (pkg.gold === selectedPackage.gold ? ' selected' : '');
 
-      const goldSpan = document.createElement('span');
-      goldSpan.className = 'p-gold';
-      goldSpan.textContent = pkg.gold + ' Gold';
+      if (pkg.badge) {
+        const b = document.createElement('div');
+        b.className = 'p-badge';
+        b.textContent = pkg.badge;
+        btn.appendChild(b);
+      }
 
-      const costSpan = document.createElement('span');
-      costSpan.className = 'p-cost';
-      costSpan.textContent = formatNumber(pkg.cost) + ' KC';
+      const g = document.createElement('span');
+      g.className = 'p-gold';
+      g.textContent = pkg.gold + ' Gold';
 
-      btn.appendChild(goldSpan);
-      btn.appendChild(costSpan);
+      const c = document.createElement('span');
+      c.className = 'p-cost';
+      c.textContent = formatNumber(pkg.cost) + ' KC';
 
+      btn.appendChild(g);
+      btn.appendChild(c);
       btn.addEventListener('click', function () {
         selectedPackage = pkg;
         renderPackages();
         haptic('light');
       });
-
       el.packages.appendChild(btn);
     });
   }
 
+  function renderHistory() {
+    el.historyList.innerHTML = '';
+    if (!state.requests.length) {
+      const empty = document.createElement('div');
+      empty.className = 'empty-history';
+      empty.textContent = 'Заявок пока нет';
+      el.historyList.appendChild(empty);
+      return;
+    }
+    state.requests.slice(0, 8).forEach(function (req) {
+      const row = document.createElement('div');
+      row.className = 'history-item';
+
+      const left = document.createElement('div');
+      const gold = document.createElement('div');
+      gold.className = 'h-gold';
+      gold.textContent = req.gold + ' Gold';
+      const pat = document.createElement('div');
+      pat.className = 'h-pattern';
+      pat.textContent = 'Паттерн: ' + req.pattern;
+      left.appendChild(gold);
+      left.appendChild(pat);
+
+      const right = document.createElement('div');
+      right.className = 'h-status';
+      right.textContent = req.status || 'В обработке';
+
+      row.appendChild(left);
+      row.appendChild(right);
+      el.historyList.appendChild(row);
+    });
+  }
+
   /* =========================================================
-     ADSGRAM (Rewarded Video)
+     ADSGRAM
      ========================================================= */
   let adController = null;
   let adBusy = false;
 
   function getAdController() {
-    if (adController) {
-      return adController;
-    }
+    if (adController) return adController;
     try {
       if (window.Adsgram && typeof window.Adsgram.init === 'function') {
         adController = window.Adsgram.init({ blockId: BLOCK_ID });
       }
-    } catch (e) {
-      adController = null;
-    }
+    } catch (e) { adController = null; }
     return adController;
   }
 
   function watchRewardedAd() {
-    if (adBusy) {
-      return;
-    }
-
+    if (adBusy) return;
     ensureDailyReset();
-
     if (state.bonusViews >= MAX_BONUS_PER_DAY) {
       showToast('Дневной лимит бонусов исчерпан (' + MAX_BONUS_PER_DAY + '/' + MAX_BONUS_PER_DAY + ')');
       return;
     }
-
     const controller = getAdController();
-
     if (!controller || typeof controller.show !== 'function') {
       showToast('Реклама временно недоступна. Попробуй позже.');
       return;
     }
-
     adBusy = true;
     el.bonusBtn.disabled = true;
     el.bonusCounter.textContent = 'Загрузка ролика…';
 
     controller.show().then(function () {
       adBusy = false;
-
       state.bonusViews += 1;
       state.balance += AD_REWARD_KC;
+      state.totalEarned += AD_REWARD_KC;
       state.energy = getMaxEnergy();
       state.energyUpdatedAt = Date.now();
-
       updateFarm();
       updateUpgrades();
       saveState();
-
       haptic('success');
       showToast('Бонус получен: +' + AD_REWARD_KC + ' KC и полная энергия ⚡');
     }).catch(function (error) {
       adBusy = false;
-
       updateFarm();
-
       haptic('error');
-
       let reason = '';
-      if (error) {
-        reason = String(error.detail || error.reason || error.message || error);
-      }
-
+      if (error) reason = String(error.detail || error.reason || error.message || error);
       if (/no.?ad|empty|not.?found|unavailable|error/i.test(reason)) {
         showToast('Реклама временно недоступна. Попробуй позже.');
       } else {
@@ -1437,87 +1118,98 @@
      ОБРАБОТЧИКИ
      ========================================================= */
 
-  /* --- Клик по монете --- */
+  /* --- Тап --- */
   el.coinBtn.addEventListener('click', function () {
     const maxEnergy = getMaxEnergy();
-
     if (state.energy < 1) {
       showToast('⚡ Энергия на нуле — подожди или забери бонус');
       haptic('error');
       return;
     }
-
     const wasFull = state.energy >= maxEnergy;
-
     state.energy = Math.max(0, state.energy - 1);
-    if (wasFull) {
-      state.energyUpdatedAt = Date.now();
-    }
+    if (wasFull) state.energyUpdatedAt = Date.now();
 
     const reward = getTapReward();
     state.balance += reward;
+    state.totalEarned += reward;
+    state.totalTaps += 1;
 
     spawnTapFx(reward);
     haptic('light');
-
     updateFarm();
     updateUpgrades();
     saveState();
   });
 
-  /* --- Рекламный бонус --- */
+  /* --- Реклама --- */
   el.bonusBtn.addEventListener('click', watchRewardedAd);
 
-  /* --- Апгрейд "Мультитап" --- */
+  /* --- Апгрейд мультитапа --- */
   el.multitapBtn.addEventListener('click', function () {
     const price = getMultitapPrice();
-
     if (state.balance < price) {
       showToast('Недостаточно KC для улучшения');
       haptic('error');
       return;
     }
-
     state.balance -= price;
     state.multitapLevel += 1;
-
     haptic('success');
-    showToast('Мультитап улучшен до ур. ' + state.multitapLevel + ' (+' + getTapReward() + ' KC за клик)');
-
+    showToast('Мультитап улучшен до ур. ' + state.multitapLevel + ' (+' + getTapReward() + ' KC/клик)');
     updateFarm();
     updateUpgrades();
     saveState();
   });
 
-  /* --- Апгрейд "Запас энергии" --- */
+  /* --- Апгрейд энергии --- */
   el.energyBtn.addEventListener('click', function () {
     const price = getEnergyPrice();
-
     if (state.balance < price) {
       showToast('Недостаточно KC для улучшения');
       haptic('error');
       return;
     }
-
     state.balance -= price;
     state.energyLevel += 1;
-
     const maxEnergy = getMaxEnergy();
     state.energy = Math.min(maxEnergy, state.energy + ENERGY_STEP);
-    if (state.energy >= maxEnergy) {
-      state.energyUpdatedAt = Date.now();
-    }
-
+    if (state.energy >= maxEnergy) state.energyUpdatedAt = Date.now();
     haptic('success');
     showToast('Запас энергии увеличен до ' + maxEnergy + ' ⚡');
-
     updateFarm();
     updateUpgrades();
     saveState();
   });
 
-  /* --- Копирование реферальной ссылки --- */
-  function fallbackCopy(text, onSuccess, onFail) {
+  /* --- Ежедневный бонус --- */
+  el.dailyBtn.addEventListener('click', function () {
+    const today = todayKey();
+    if (state.dailyLastDate === today) {
+      showToast('Бонус на сегодня уже получен');
+      return;
+    }
+    let nextStreak;
+    if (state.dailyLastDate === yesterdayKey()) {
+      nextStreak = (state.dailyStreak % 7) + 1;
+    } else {
+      nextStreak = 1;
+    }
+    const reward = DAILY_REWARDS[nextStreak - 1];
+    state.balance += reward;
+    state.totalEarned += reward;
+    state.dailyLastDate = today;
+    state.dailyStreak = nextStreak;
+    haptic('success');
+    showToast('День ' + nextStreak + ': +' + formatNumber(reward) + ' KC 🎁');
+    updateFarm();
+    updateDailyBonus();
+    updateUpgrades();
+    saveState();
+  });
+
+  /* --- Копирование рефералки --- */
+  function fallbackCopy(text, ok, fail) {
     try {
       const area = document.createElement('textarea');
       area.value = text;
@@ -1526,64 +1218,44 @@
       area.style.opacity = '0';
       document.body.appendChild(area);
       area.select();
-      const ok = document.execCommand('copy');
+      const done = document.execCommand('copy');
       document.body.removeChild(area);
-      if (ok) {
-        onSuccess();
-      } else {
-        onFail();
-      }
-    } catch (e) {
-      onFail();
-    }
+      done ? ok() : fail();
+    } catch (e) { fail(); }
   }
 
   el.copyRefBtn.addEventListener('click', function () {
-    const text = referralLink;
-
-    function onSuccess() {
-      haptic('success');
-      showToast('Реферальная ссылка скопирована');
-    }
-
-    function onFail() {
-      haptic('error');
-      showToast('Не удалось скопировать ссылку');
-    }
-
-    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
-      navigator.clipboard.writeText(text).then(onSuccess).catch(function () {
-        fallbackCopy(text, onSuccess, onFail);
+    const onOk = function () { haptic('success'); showToast('Ссылка скопирована'); };
+    const onFail = function () { haptic('error'); showToast('Не удалось скопировать'); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(referralLink).then(onOk).catch(function () {
+        fallbackCopy(referralLink, onOk, onFail);
       });
     } else {
-      fallbackCopy(text, onSuccess, onFail);
+      fallbackCopy(referralLink, onOk, onFail);
     }
   });
 
-  /* --- Поле паттерна: только цифры, максимум 3 --- */
+  /* --- Паттерн: только цифры --- */
   el.patternInput.addEventListener('input', function () {
     this.value = this.value.replace(/\D/g, '').slice(0, 3);
   });
 
-  /* --- Создание заявки на вывод --- */
+  /* --- Создание заявки --- */
   el.withdrawBtn.addEventListener('click', function () {
     const pattern = el.patternInput.value.trim();
-
     if (!/^\d{3}$/.test(pattern)) {
       showToast('Введи трёхзначный номер паттерна (000–999)');
       haptic('error');
       return;
     }
-
     if (state.balance < selectedPackage.cost) {
       showToast('Недостаточно KC для пакета ' + selectedPackage.gold + ' Gold');
       haptic('error');
       return;
     }
-
     state.balance -= selectedPackage.cost;
     state.gold += selectedPackage.gold;
-
     state.requests.unshift({
       gold: selectedPackage.gold,
       cost: selectedPackage.cost,
@@ -1592,35 +1264,26 @@
       status: 'В обработке'
     });
     state.requests = state.requests.slice(0, 50);
-
     el.patternInput.value = '';
-
     updateFarm();
     updateUpgrades();
+    renderHistory();
     saveState();
-
     haptic('success');
     showToast('Заявка создана: ' + selectedPackage.gold + ' Gold, паттерн ' + pattern);
   });
 
-  /* --- Переключатель вибрации --- */
+  /* --- Вибрация --- */
   el.vibrationToggle.addEventListener('change', function () {
     state.vibration = this.checked;
-    if (state.vibration) {
-      haptic('light');
-    }
+    if (state.vibration) haptic('light');
     saveState();
   });
 
-  /* --- Кнопка "Канал" --- */
+  /* --- Канал --- */
   el.channelBtn.addEventListener('click', function () {
     if (tg && typeof tg.openTelegramLink === 'function') {
-      try {
-        tg.openTelegramLink(CHANNEL_URL);
-        return;
-      } catch (e) {
-        /* fallback ниже */
-      }
+      try { tg.openTelegramLink(CHANNEL_URL); return; } catch (e) {}
     }
     window.open(CHANNEL_URL, '_blank');
   });
@@ -1646,42 +1309,30 @@
     applyEnergyRegen();
 
     renderPackages();
+    renderHistory();
     refreshAll();
-
     saveState();
 
-    /* Восстановление энергии: +1 каждые 2 секунды */
     setInterval(function () {
       ensureDailyReset();
       const gained = applyEnergyRegen();
-      if (gained > 0) {
-        updateFarm();
-      }
+      if (gained > 0) updateFarm();
     }, 1000);
 
-    /* Периодическое автосохранение */
-    setInterval(function () {
-      saveState();
-    }, 15000);
+    setInterval(function () { saveState(); }, 15000);
 
-    /* Возврат в приложение — досчитываем энергию */
     document.addEventListener('visibilitychange', function () {
       if (document.hidden) {
         saveState();
       } else {
         ensureDailyReset();
-        const gained = applyEnergyRegen();
+        applyEnergyRegen();
         updateFarm();
-        if (gained > 0) {
-          saveState();
-        }
+        updateDailyBonus();
       }
     });
 
-    /* Сохранение при закрытии */
-    window.addEventListener('pagehide', function () {
-      saveState();
-    });
+    window.addEventListener('pagehide', function () { saveState(); });
   }
 
   init();
