@@ -75,6 +75,7 @@
   .daily-btn:disabled { opacity: 0.4; cursor: not-allowed; background: #2a3040; color: var(--muted); }
 
   /* ВИКТОРИНА */
+  .quiz-header { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-bottom: 10px; }
   .quiz-question { font-size: 16px; font-weight: 800; margin-bottom: 20px; text-align: center; line-height: 1.4; }
   .quiz-option { display: block; width: 100%; padding: 14px; margin-bottom: 10px; border-radius: 12px; background: #10131b; border: 1px solid var(--border); color: var(--text); font-size: 14px; font-weight: 600; text-align: left; cursor: pointer; transition: 0.2s; }
   .quiz-option:active { background: #1a1f2b; }
@@ -181,8 +182,10 @@
 
     <section class="tab-panel" id="tab-quiz">
       <div class="card">
-        <div class="card-title">🧠 Викторина Standoff 2</div>
-        <p class="text">Отвечай на вопросы и получай монеты!</p>
+        <div class="quiz-header">
+            <span>Проверь знания</span>
+            <span id="quizProgress">Вопрос: 1 / 15</span>
+        </div>
         <div id="quizContent" style="margin-top: 15px;">
           <!-- Сюда рендерится вопрос -->
         </div>
@@ -375,22 +378,32 @@
     if (state.vibration && tg.HapticFeedback) tg.HapticFeedback.impactOccurred('light');
   });
 
-  // === ВИКТОРИНА (НОВАЯ МЕХАНИКА) ===
+  // === ВИКТОРИНА (ИСПРАВЛЕННЫЕ ВОПРОСЫ) ===
   const QUIZ_DATA = [
     { q: "Какая снайперская винтовка есть в Standoff 2?", a: ["AWM", "AKR", "M4A1", "FAMAS"], c: 0 },
-    { q: "Какой нож считается самым дорогим в игре?", a: ["Бабочка", "Керамбит", "Штык-нож", "Кунай"], c: 0 },
+    { q: "Какой нож считается самым дорогим и желанным в игре?", a: ["Керамбит", "Бабочка", "Кунай", "M9 Штык-нож"], c: 3 },
     { q: "Что означает аббревиатура 'CT'?", a: ["Спецназ (Counter-Terrorists)", "Террористы (Terrorists)", "Команда Тима", "Центр Торговли"], c: 0 },
-    { q: "Какая карта есть в Standoff 2?", a: ["Sandstone", "Dust II", "Mirage", "Inferno"], c: 0 },
-    { q: "Сколько патронов в магазине AKR по умолчанию?", a: ["30", "20", "25", "35"], c: 0 },
-    { q: "Какая редкость скина самая высокая?", a: ["Легендарный", "Редкий", "Обычный", "Необычный"], c: 0 }
+    { q: "Какая карта есть в Standoff 2?", a: ["Dust II", "Mirage", "Sandstone", "Inferno"], c: 2 },
+    { q: "Сколько патронов в магазине AKR по умолчанию?", a: ["20", "30", "25", "35"], c: 1 },
+    { q: "Какая редкость скина самая высокая?", a: ["Редкий", "Обычный", "Необычный", "Легендарный"], c: 3 },
+    { q: "Какое оружие у Террористов (T) в первом раунде?", a: ["USP", "Glock", "Deagle", "P250"], c: 1 },
+    { q: "Какое оружие является дробовиком?", a: ["AKR", "M4A1", "FabM", "AWM"], c: 2 },
+    { q: "Что делает граната Flashbang?", a: ["Наносит урон", "Поджигает", "Ослепляет и оглушает", "Создает дым"], c: 2 },
+    { q: "Сколько стоит дефьюз-кит (набор для разминирования)?", a: ["$400", "$200", "$650", "$1000"], c: 0 },
+    { q: "Что нужно сделать, чтобы выиграть раунд за Террористов (T)?", a: ["Убить всех CT", "Заложить бомбу", "Спасти заложников", "Просто выжить"], c: 1 },
+    { q: "Какое оружие стоит дороже всего в игре?", a: ["AKR", "AWM", "M4A1", "Deagle"], c: 1 },
+    { q: "Какое оружие является пистолетом-пулеметом?", a: ["M4A1", "MP5", "AWM", "FAMAS"], c: 1 },
+    { q: "Какой скин на AKR считается самым популярным?", a: ["Вулкан", "Неонуар", "Азимов", "Красная линия"], c: 0 },
+    { q: "Как называется игровой режим, где нужно заложить бомбу?", a: ["Deathmatch", "Дуэль", "Захват флага", "Закладка (Defuse)"], c: 3 }
   ];
 
   function renderQuiz() {
     if(state.quizIndex >= QUIZ_DATA.length) {
-        state.quizIndex = 0; // Зацикливаем, если вопросы кончились
+        state.quizIndex = 0;
     }
     const data = QUIZ_DATA[state.quizIndex];
     const content = document.getElementById('quizContent');
+    document.getElementById('quizProgress').innerText = `Вопрос: ${state.quizIndex + 1} / ${QUIZ_DATA.length}`;
     
     let html = `<div class="quiz-question">${data.q}</div>`;
     data.a.forEach((answer, index) => {
@@ -404,7 +417,6 @@
     const data = QUIZ_DATA[state.quizIndex];
     const buttons = document.querySelectorAll('.quiz-option');
     
-    // Блокируем кнопки после ответа
     buttons.forEach((btn, idx) => {
       btn.onclick = null;
       if(idx === data.c) btn.classList.add('correct');
@@ -588,7 +600,7 @@
       document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
       btn.classList.add('active'); document.getElementById(`tab-${btn.dataset.tab}`).classList.add('active');
       
-      if(btn.dataset.tab === 'quiz') renderQuiz(); // Рендерим вопрос при входе
+      if(btn.dataset.tab === 'quiz') renderQuiz();
     });
   });
 
