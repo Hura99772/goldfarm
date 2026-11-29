@@ -39,7 +39,12 @@
     gap: 10px; padding: 12px 14px; background: #12141c; border-bottom: 1px solid var(--border);
   }
 
-  .profile { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .profile {
+    display: flex; align-items: center; gap: 10px; min-width: 0;
+    cursor: pointer; padding: 4px 8px; margin: -4px -8px;
+    border-radius: 12px; transition: background 0.15s ease;
+  }
+  .profile:active { background: rgba(245,166,35,0.1); }
 
   .avatar {
     flex: 0 0 auto; width: 40px; height: 40px; border-radius: 50%;
@@ -250,79 +255,6 @@
   }
   .copy-btn:active { transform: scale(0.97); }
 
-  /* ===== Вывод (скрыт, оставлены стили для будущего) ===== */
-  .withdraw-balance {
-    display: flex; justify-content: space-between; align-items: center;
-    padding: 12px 14px; margin-bottom: 12px;
-    border-radius: 14px; background: #10131b; border: 1px solid var(--border);
-  }
-  .withdraw-balance .wb-label { font-size: 11px; color: var(--muted); font-weight: 600; }
-  .withdraw-balance .wb-value {
-    font-size: 18px; font-weight: 800; color: var(--gold);
-    font-variant-numeric: tabular-nums;
-  }
-
-  .packages {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
-    margin: 12px 0 16px;
-  }
-  .package {
-    position: relative; display: flex; flex-direction: column; gap: 4px;
-    padding: 14px 10px; border: 1px solid var(--border); border-radius: 14px;
-    background: var(--card-soft); color: var(--text); font-family: inherit;
-    cursor: pointer; text-align: center;
-    transition: border-color 0.15s ease, background 0.15s ease;
-  }
-  .package.selected {
-    border-color: var(--gold); background: rgba(245,166,35,0.1);
-    box-shadow: inset 0 0 0 1px var(--gold);
-  }
-  .p-gold { font-size: 16px; font-weight: 800; color: var(--gold); }
-  .p-cost { font-size: 12px; color: var(--muted); }
-  .p-badge {
-    position: absolute; top: -8px; right: 8px;
-    padding: 2px 7px; border-radius: 6px;
-    font-size: 9px; font-weight: 800; text-transform: uppercase;
-    color: #1a1104; background: linear-gradient(135deg, #38d39f, #1eb284);
-    letter-spacing: 0.4px;
-  }
-
-  .field-label {
-    display: block; margin-bottom: 8px; font-size: 12px;
-    font-weight: 600; color: var(--muted);
-  }
-  .input {
-    width: 100%; padding: 13px 14px; border-radius: 14px;
-    border: 1px solid var(--border); background: #10131b; color: var(--text);
-    font-family: inherit; font-size: 16px; letter-spacing: 3px;
-    text-align: center; outline: none;
-  }
-  .input:focus { border-color: var(--gold); }
-
-  .primary-btn {
-    width: 100%; margin-top: 12px; padding: 14px; border: none; border-radius: 14px;
-    font-family: inherit; font-size: 15px; font-weight: 800; cursor: pointer;
-    color: #1a1104; background: linear-gradient(135deg, #f5a623, #ff6b00);
-  }
-  .primary-btn:active { transform: scale(0.99); }
-
-  .hint { margin-top: 10px; font-size: 11px; color: var(--muted); text-align: center; }
-
-  .history-item {
-    display: flex; justify-content: space-between; align-items: center;
-    padding: 10px 0; border-bottom: 1px solid var(--border);
-    font-size: 12px;
-  }
-  .history-item:last-child { border-bottom: none; }
-  .history-item .h-gold { color: var(--gold); font-weight: 800; }
-  .history-item .h-pattern {
-    font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums;
-  }
-  .history-item .h-status { font-size: 10px; color: var(--muted); }
-  .empty-history {
-    padding: 12px 0; text-align: center; font-size: 12px; color: var(--muted);
-  }
-
   /* ===== Опции ===== */
   .option-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
   .option-title { font-size: 14px; font-weight: 700; }
@@ -352,8 +284,80 @@
     border: 1px solid rgba(245,166,35,0.35);
   }
 
-  .link-gold { color: #f5a623; text-decoration: none; font-weight: 600; }
-  .link-gold:active { opacity: 0.7; }
+  .changelog {
+    margin: 8px 0 0; padding-left: 20px;
+    color: #b9bfd0; font-size: 12px; line-height: 1.6;
+  }
+
+  .link-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 0; border-bottom: 1px solid var(--border);
+    font-size: 13px; color: var(--text);
+    text-decoration: none;
+  }
+  .link-row:last-child { border-bottom: none; }
+  .link-row:active { opacity: 0.7; }
+  .link-row .lr-arrow { color: var(--muted); font-size: 14px; }
+
+  /* ===== Модалка профиля ===== */
+  .modal-overlay {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.75);
+    display: flex; align-items: center; justify-content: center;
+    padding: 20px; z-index: 200;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.2s ease;
+  }
+  .modal-overlay.show { opacity: 1; pointer-events: auto; }
+
+  .modal-card {
+    position: relative; width: 100%; max-width: 380px;
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 22px; padding: 28px 20px 20px;
+    text-align: center;
+    transform: translateY(20px) scale(0.95);
+    transition: transform 0.22s ease;
+  }
+  .modal-overlay.show .modal-card { transform: translateY(0) scale(1); }
+
+  .modal-close {
+    position: absolute; top: 10px; right: 10px;
+    width: 32px; height: 32px; border-radius: 50%;
+    border: none; background: #232a38; color: var(--text);
+    font-size: 14px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .modal-close:active { transform: scale(0.92); }
+
+  .modal-avatar {
+    width: 72px; height: 72px; border-radius: 50%;
+    margin: 0 auto 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 30px; font-weight: 800; text-transform: uppercase;
+    color: #1a1206;
+    background: linear-gradient(135deg, #ffd36b 0%, #f5a623 55%, #ff6b00 100%);
+    box-shadow: 0 6px 22px rgba(245,166,35,0.45);
+  }
+  .modal-name { font-size: 18px; font-weight: 800; margin-bottom: 4px; word-break: break-word; }
+  .modal-handle { font-size: 13px; color: var(--muted); margin-bottom: 18px; }
+
+  .modal-stats {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 10px; margin-bottom: 16px;
+  }
+  .modal-stat {
+    background: #10131b; border: 1px solid var(--border);
+    border-radius: 12px; padding: 10px;
+  }
+  .ms-value { font-size: 18px; font-weight: 800; color: var(--gold); word-break: break-all; }
+  .ms-label { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+  .modal-info {
+    padding-top: 14px; border-top: 1px solid var(--border);
+    font-size: 12px; color: var(--muted); text-align: left;
+  }
+  .modal-info div { padding: 4px 0; }
+  .modal-info span { color: var(--text); font-weight: 600; }
 
   /* ===== Нижнее меню ===== */
   .bottom-nav {
@@ -378,7 +382,7 @@
     padding: 11px 18px; border-radius: 12px; border: 1px solid #333c4e;
     background: #232a38; color: var(--text); font-size: 13px; text-align: center;
     opacity: 0; pointer-events: none;
-    transition: opacity 0.25s ease, transform 0.25s ease; z-index: 100;
+    transition: opacity 0.25s ease, transform 0.25s ease; z-index: 300;
   }
   .toast.show { opacity: 1; transform: translate(-50%, 0); }
 </style>
@@ -387,7 +391,7 @@
 <div id="app">
 
   <header class="topbar">
-    <div class="profile">
+    <div class="profile" id="profileBtn" role="button" aria-label="Открыть профиль">
       <div class="avatar" id="avatarLetter">G</div>
       <div class="profile-info">
         <div class="profile-name" id="userName">Игрок</div>
@@ -399,7 +403,7 @@
 
   <main>
 
-    <!-- ============== ФАРМ ============== -->
+    <!-- ============== ФАРМ (ежедневный бонус убран) ============== -->
     <section class="tab-panel active" data-tab="farm">
       <div class="card">
         <div class="balance-label">Баланс</div>
@@ -412,12 +416,6 @@
           <div class="stat-chip">Тапов<b id="statTaps">0</b></div>
           <div class="stat-chip">За сессию<b id="statSession">+0 KC</b></div>
         </div>
-      </div>
-
-      <div class="card">
-        <div class="card-title">🎁 Ежедневный бонус</div>
-        <div class="daily-grid" id="dailyGrid"></div>
-        <button type="button" class="daily-btn" id="dailyBtn">Забрать бонус</button>
       </div>
 
       <div class="card">
@@ -445,7 +443,7 @@
       </button>
     </section>
 
-    <!-- ============== АПГРЕЙД ============== -->
+    <!-- ============== АПГРЕЙД (ежедневный бонус теперь тут) ============== -->
     <section class="tab-panel" data-tab="upgrade">
       <div class="card">
         <div class="upgrade-item">
@@ -470,6 +468,12 @@
           <button type="button" class="buy-btn" id="energyBtn">120 KC</button>
         </div>
       </div>
+
+      <div class="card">
+        <div class="card-title">🎁 Ежедневный бонус</div>
+        <div class="daily-grid" id="dailyGrid"></div>
+        <button type="button" class="daily-btn" id="dailyBtn">Забрать бонус</button>
+      </div>
     </section>
 
     <!-- ============== ДРУЗЬЯ ============== -->
@@ -485,7 +489,7 @@
       </div>
     </section>
 
-    <!-- ============== ВЫВОД (ВРЕМЕННО ЗАКРЫТ) ============== -->
+    <!-- ============== ВЫВОД (скрыт) ============== -->
     <section class="tab-panel" data-tab="withdraw">
       <div class="card">
         <div class="card-title">💸 Вывод голды — скоро</div>
@@ -496,13 +500,13 @@
       <div class="card">
         <div class="card-title">📋 Что уже готово</div>
         <p class="text">✅ Кликер с мультитапом и энергией<br>
-        ✅ Ежедневный бонус (до 1500 KC)<br>
+        ✅ Ежедневный бонус (до 1500 KC) — в «Апгрейде»<br>
         ✅ Реферальная программа (+25 KC за друга)<br>
         ✅ Рекламный бонус (+5 KC + полная ⚡)</p>
       </div>
     </section>
 
-    <!-- ============== ОПЦИИ ============== -->
+    <!-- ============== ОПЦИИ (расширены) ============== -->
     <section class="tab-panel" data-tab="options">
       <div class="card option-row">
         <div>
@@ -515,17 +519,67 @@
         </label>
       </div>
 
+      <div class="card option-row">
+        <div>
+          <div class="option-title">🔔 Напоминать о полной энергии</div>
+          <div class="option-sub">Уведомление при открытии, если энергия полная</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="energyNotifToggle">
+          <span class="slider"></span>
+        </label>
+      </div>
+
       <div class="card">
         <div class="card-title">О приложении</div>
         <p class="text">GoldFarm SO2 — кликер для фанатов Standoff 2. Тапай монету, копи KC, прокачивай мультитап и обменивай валюту на Gold.</p>
         <p class="text">Реклама показывается только по твоему желанию — геймплей всегда остаётся бесплатным.</p>
-        <p class="text" style="margin-bottom:0;">
-          <a href="/privacy.html" target="_blank" class="link-gold">Политика конфиденциальности</a>
-        </p>
         <div class="version-row">
-          <span>Текущая версия</span>
-          <span class="version-tag">v1.3.1</span>
+          <span>Версия</span>
+          <span class="version-tag">v1.4.0</span>
         </div>
+        <div class="version-row" style="margin-top:8px;">
+          <span>Что нового</span>
+          <span class="version-tag" style="background:rgba(56,211,159,0.12);color:#38d39f;border-color:rgba(56,211,159,0.35);">NEW</span>
+        </div>
+        <ul class="changelog">
+          <li>Статистика профиля — тап на аватар</li>
+          <li>Ежедневный бонус переехал в «Апгрейд»</li>
+          <li>Напоминание о полной энергии</li>
+          <li>Раздел поддержки и документов</li>
+        </ul>
+        <div class="version-row" style="margin-top:12px;">
+          <span>Разработчик</span>
+          <span style="color:var(--text);font-weight:600;">@goldfarm_so2_live</span>
+        </div>
+        <div class="version-row">
+          <span>Технологии</span>
+          <span style="color:var(--text);font-weight:600;">Telegram WebApp · Adsgram</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">💬 Поддержка</div>
+        <a href="https://t.me/goldfarm_so2_live" target="_blank" class="link-row" id="supportLink">
+          <span>📩 Написать в канал</span>
+          <span class="lr-arrow">→</span>
+        </a>
+        <a href="https://t.me/so2_goldfarm_bot" target="_blank" class="link-row">
+          <span>🤖 Открыть бота</span>
+          <span class="lr-arrow">→</span>
+        </a>
+      </div>
+
+      <div class="card">
+        <div class="card-title">📄 Документы</div>
+        <a href="/privacy.html" target="_blank" class="link-row">
+          <span>Политика конфиденциальности</span>
+          <span class="lr-arrow">→</span>
+        </a>
+        <a href="/terms.html" target="_blank" class="link-row">
+          <span>Пользовательское соглашение</span>
+          <span class="lr-arrow">→</span>
+        </a>
       </div>
     </section>
 
@@ -555,6 +609,40 @@
   </nav>
 
   <div class="toast" id="toast"></div>
+</div>
+
+<!-- ============== МОДАЛКА ПРОФИЛЯ ============== -->
+<div class="modal-overlay" id="profileModal" aria-hidden="true">
+  <div class="modal-card" role="dialog" aria-modal="true" aria-label="Профиль">
+    <button type="button" class="modal-close" id="modalClose" aria-label="Закрыть">✕</button>
+    <div class="modal-avatar" id="modalAvatar">G</div>
+    <div class="modal-name" id="modalName">Игрок</div>
+    <div class="modal-handle" id="modalHandle">@guest</div>
+
+    <div class="modal-stats">
+      <div class="modal-stat">
+        <div class="ms-value" id="modalTaps">0</div>
+        <div class="ms-label">Тапов</div>
+      </div>
+      <div class="modal-stat">
+        <div class="ms-value" id="modalEarned">0</div>
+        <div class="ms-label">Заработано KC</div>
+      </div>
+      <div class="modal-stat">
+        <div class="ms-value" id="modalAds">0</div>
+        <div class="ms-label">Рекламы</div>
+      </div>
+      <div class="modal-stat">
+        <div class="ms-value" id="modalDays">1</div>
+        <div class="ms-label">Дней в игре</div>
+      </div>
+    </div>
+
+    <div class="modal-info">
+      <div>🆔 Telegram ID: <span id="modalId">0</span></div>
+      <div>📅 В игре с: <span id="modalSince">—</span></div>
+    </div>
+  </div>
 </div>
 
 <script>
@@ -656,6 +744,13 @@
       String(d.getDate()).padStart(2, '0');
   }
 
+  function formatDate(ts) {
+    const d = new Date(ts);
+    return String(d.getDate()).padStart(2, '0') + '.' +
+           String(d.getMonth() + 1).padStart(2, '0') + '.' +
+           d.getFullYear();
+  }
+
   /* =========================================================
      СОСТОЯНИЕ
      ========================================================= */
@@ -671,6 +766,9 @@
       dailyStreak: 0,
       dailyLastDate: '',
       vibration: true,
+      energyNotif: true,
+      lastEnergyFullNotif: '',
+      registeredAt: Date.now(),
       gold: 0,
       requests: [],
       totalTaps: 0,
@@ -697,7 +795,12 @@
     const ts = Number(s.energyUpdatedAt);
     s.energyUpdatedAt = isFinite(ts) && ts > 0 ? ts : Date.now();
 
+    const reg = Number(s.registeredAt);
+    s.registeredAt = isFinite(reg) && reg > 0 ? reg : Date.now();
+
     s.vibration = s.vibration !== false;
+    s.energyNotif = s.energyNotif !== false;
+    s.lastEnergyFullNotif = typeof s.lastEnergyFullNotif === 'string' ? s.lastEnergyFullNotif : '';
     s.bonusDate = typeof s.bonusDate === 'string' ? s.bonusDate : todayKey();
     s.requests = Array.isArray(s.requests) ? s.requests.slice(0, 50) : [];
     return s;
@@ -715,6 +818,10 @@
   }
   function getEnergyPrice() {
     return Math.ceil((ENERGY_BASE_PRICE * Math.pow(ENERGY_MULT, state.energyLevel - 1)) / 10) * 10;
+  }
+  function getDaysInGame() {
+    const ms = Date.now() - state.registeredAt;
+    return Math.max(1, Math.floor(ms / 86400000) + 1);
   }
 
   let localRaw = null;
@@ -781,6 +888,7 @@
      DOM
      ========================================================= */
   const el = {
+    profileBtn: document.getElementById('profileBtn'),
     avatarLetter: document.getElementById('avatarLetter'),
     userName: document.getElementById('userName'),
     userHandle: document.getElementById('userHandle'),
@@ -816,14 +924,21 @@
     refInput: document.getElementById('refInput'),
     copyRefBtn: document.getElementById('copyRefBtn'),
 
-    /* Вывод скрыт — эти элементы могут быть null */
-    withdrawBalance: document.getElementById('withdrawBalance'),
-    packages: document.getElementById('packages'),
-    patternInput: document.getElementById('patternInput'),
-    withdrawBtn: document.getElementById('withdrawBtn'),
-    historyList: document.getElementById('historyList'),
-
     vibrationToggle: document.getElementById('vibrationToggle'),
+    energyNotifToggle: document.getElementById('energyNotifToggle'),
+
+    /* Модалка профиля */
+    profileModal: document.getElementById('profileModal'),
+    modalClose: document.getElementById('modalClose'),
+    modalAvatar: document.getElementById('modalAvatar'),
+    modalName: document.getElementById('modalName'),
+    modalHandle: document.getElementById('modalHandle'),
+    modalTaps: document.getElementById('modalTaps'),
+    modalEarned: document.getElementById('modalEarned'),
+    modalAds: document.getElementById('modalAds'),
+    modalDays: document.getElementById('modalDays'),
+    modalId: document.getElementById('modalId'),
+    modalSince: document.getElementById('modalSince'),
 
     toast: document.getElementById('toast'),
     navButtons: Array.prototype.slice.call(document.querySelectorAll('.nav-btn')),
@@ -879,6 +994,31 @@
   }
 
   /* =========================================================
+     МОДАЛКА ПРОФИЛЯ
+     ========================================================= */
+  function openProfileModal() {
+    el.modalAvatar.textContent = avatarLetter;
+    el.modalName.textContent = displayName;
+    el.modalHandle.textContent = displayHandle;
+    el.modalTaps.textContent = formatNumber(state.totalTaps);
+    el.modalEarned.textContent = formatNumber(state.totalEarned);
+    el.modalAds.textContent = formatNumber(state.bonusViews);
+    el.modalDays.textContent = getDaysInGame();
+    el.modalId.textContent = telegramId;
+    el.modalSince.textContent = formatDate(state.registeredAt);
+    el.profileModal.classList.add('show');
+    el.profileModal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    haptic('light');
+  }
+
+  function closeProfileModal() {
+    el.profileModal.classList.remove('show');
+    el.profileModal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
+  /* =========================================================
      ОТРИСОВКА
      ========================================================= */
   function updateFarm() {
@@ -894,11 +1034,6 @@
     el.coinGain.textContent = '+' + getTapReward() + ' KC';
     el.bonusCounter.textContent = 'Просмотры сегодня: ' + state.bonusViews + ' / ' + MAX_BONUS_PER_DAY;
     el.bonusBtn.disabled = state.bonusViews >= MAX_BONUS_PER_DAY;
-
-    /* Защита — на случай если вкладка вывода вернётся */
-    if (el.withdrawBalance) {
-      el.withdrawBalance.textContent = formatNumber(state.balance) + ' KC';
-    }
   }
 
   function updateDailyBonus() {
@@ -968,6 +1103,7 @@
 
   function updateOptions() {
     el.vibrationToggle.checked = state.vibration;
+    el.energyNotifToggle.checked = state.energyNotif;
   }
 
   function refreshAll() {
@@ -978,76 +1114,17 @@
   }
 
   /* =========================================================
-     ПАКЕТЫ ВЫВОДА — функции готовы, но HTML скрыт
+     УВЕДОМЛЕНИЕ О ПОЛНОЙ ЭНЕРГИИ (фича 8)
      ========================================================= */
-  let selectedPackage = PACKAGES[0];
-
-  function renderPackages() {
-    if (!el.packages) return;
-    el.packages.innerHTML = '';
-    PACKAGES.forEach(function (pkg) {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'package' + (pkg.gold === selectedPackage.gold ? ' selected' : '');
-
-      if (pkg.badge) {
-        const b = document.createElement('div');
-        b.className = 'p-badge';
-        b.textContent = pkg.badge;
-        btn.appendChild(b);
-      }
-
-      const g = document.createElement('span');
-      g.className = 'p-gold';
-      g.textContent = pkg.gold + ' Gold';
-
-      const c = document.createElement('span');
-      c.className = 'p-cost';
-      c.textContent = formatNumber(pkg.cost) + ' KC';
-
-      btn.appendChild(g);
-      btn.appendChild(c);
-      btn.addEventListener('click', function () {
-        selectedPackage = pkg;
-        renderPackages();
-        haptic('light');
-      });
-      el.packages.appendChild(btn);
-    });
-  }
-
-  function renderHistory() {
-    if (!el.historyList) return;
-    el.historyList.innerHTML = '';
-    if (!state.requests.length) {
-      const empty = document.createElement('div');
-      empty.className = 'empty-history';
-      empty.textContent = 'Заявок пока нет';
-      el.historyList.appendChild(empty);
-      return;
-    }
-    state.requests.slice(0, 8).forEach(function (req) {
-      const row = document.createElement('div');
-      row.className = 'history-item';
-
-      const left = document.createElement('div');
-      const gold = document.createElement('div');
-      gold.className = 'h-gold';
-      gold.textContent = req.gold + ' Gold';
-      const pat = document.createElement('div');
-      pat.className = 'h-pattern';
-      pat.textContent = 'Паттерн: ' + req.pattern;
-      left.appendChild(gold);
-      left.appendChild(pat);
-
-      const right = document.createElement('div');
-      right.className = 'h-status';
-      right.textContent = req.status || 'В обработке';
-
-      row.appendChild(left);
-      row.appendChild(right);
-      el.historyList.appendChild(row);
-    });
+  function checkEnergyNotification() {
+    if (!state.energyNotif) return;
+    const maxEnergy = getMaxEnergy();
+    if (state.energy < maxEnergy) return;
+    const today = todayKey();
+    if (state.lastEnergyFullNotif === today) return;
+    state.lastEnergyFullNotif = today;
+    saveState();
+    showToast('⚡ Энергия восстановлена — заходи фармить!');
   }
 
   /* =========================================================
@@ -1112,6 +1189,19 @@
      ОБРАБОТЧИКИ
      ========================================================= */
 
+  /* Профиль */
+  el.profileBtn.addEventListener('click', openProfileModal);
+  el.modalClose.addEventListener('click', closeProfileModal);
+  el.profileModal.addEventListener('click', function (e) {
+    if (e.target === el.profileModal) closeProfileModal();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && el.profileModal.classList.contains('show')) {
+      closeProfileModal();
+    }
+  });
+
+  /* Тап */
   el.coinBtn.addEventListener('click', function () {
     const maxEnergy = getMaxEnergy();
     if (state.energy < 1) {
@@ -1224,50 +1314,19 @@
     }
   });
 
-  /* Паттерн и кнопка вывода — обёрнуты в if на случай отсутствия */
-  if (el.patternInput) {
-    el.patternInput.addEventListener('input', function () {
-      this.value = this.value.replace(/\D/g, '').slice(0, 3);
-    });
-  }
-
-  if (el.withdrawBtn) {
-    el.withdrawBtn.addEventListener('click', function () {
-      const pattern = el.patternInput.value.trim();
-      if (!/^\d{3}$/.test(pattern)) {
-        showToast('Введи трёхзначный номер паттерна (000–999)');
-        haptic('error');
-        return;
-      }
-      if (state.balance < selectedPackage.cost) {
-        showToast('Недостаточно KC для пакета ' + selectedPackage.gold + ' Gold');
-        haptic('error');
-        return;
-      }
-      state.balance -= selectedPackage.cost;
-      state.gold += selectedPackage.gold;
-      state.requests.unshift({
-        gold: selectedPackage.gold,
-        cost: selectedPackage.cost,
-        pattern: pattern,
-        date: Date.now(),
-        status: 'В обработке'
-      });
-      state.requests = state.requests.slice(0, 50);
-      el.patternInput.value = '';
-      updateFarm();
-      updateUpgrades();
-      renderHistory();
-      saveState();
-      haptic('success');
-      showToast('Заявка создана: ' + selectedPackage.gold + ' Gold, паттерн ' + pattern);
-    });
-  }
-
   el.vibrationToggle.addEventListener('change', function () {
     state.vibration = this.checked;
     if (state.vibration) haptic('light');
     saveState();
+  });
+
+  el.energyNotifToggle.addEventListener('change', function () {
+    state.energyNotif = this.checked;
+    haptic('light');
+    saveState();
+    if (state.energyNotif) {
+      showToast('Напоминания о полной энергии включены');
+    }
   });
 
   el.channelBtn.addEventListener('click', function () {
@@ -1296,10 +1355,11 @@
     ensureDailyReset();
     applyEnergyRegen();
 
-    renderPackages();
-    renderHistory();
     refreshAll();
     saveState();
+
+    /* Уведомление о полной энергии — через 1.5с после загрузки */
+    setTimeout(checkEnergyNotification, 1500);
 
     setInterval(function () {
       ensureDailyReset();
