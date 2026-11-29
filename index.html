@@ -294,12 +294,15 @@
     padding: 10px 0; border-bottom: 1px solid var(--border);
     font-size: 13px; color: var(--text);
     text-decoration: none;
+    cursor: pointer;
+    background: none; border-left: none; border-right: none; border-top: none;
+    width: 100%; font-family: inherit; text-align: left;
   }
   .link-row:last-child { border-bottom: none; }
   .link-row:active { opacity: 0.7; }
   .link-row .lr-arrow { color: var(--muted); font-size: 14px; }
 
-  /* ===== Модалка профиля ===== */
+  /* ===== Модалки ===== */
   .modal-overlay {
     position: fixed; inset: 0;
     background: rgba(0,0,0,0.75);
@@ -326,6 +329,7 @@
     border: none; background: #232a38; color: var(--text);
     font-size: 14px; cursor: pointer;
     display: flex; align-items: center; justify-content: center;
+    z-index: 10;
   }
   .modal-close:active { transform: scale(0.92); }
 
@@ -358,6 +362,32 @@
   }
   .modal-info div { padding: 4px 0; }
   .modal-info span { color: var(--text); font-weight: 600; }
+
+  /* ===== Модалка документов ===== */
+  .doc-modal .modal-card {
+    max-width: 480px;
+    max-height: 85vh;
+    padding: 24px 20px 20px;
+    text-align: left;
+    overflow-y: auto;
+  }
+  .doc-modal .modal-card h2 {
+    color: var(--gold); font-size: 16px; margin: 16px 0 8px;
+  }
+  .doc-modal .modal-card h2:first-of-type { margin-top: 0; }
+  .doc-modal .modal-card p {
+    margin: 0 0 10px; font-size: 13px; color: #b9bfd0; line-height: 1.6;
+  }
+  .doc-modal .modal-card .doc-title {
+    font-size: 18px; font-weight: 800; margin-bottom: 4px; color: var(--text);
+    text-align: center;
+  }
+  .doc-modal .modal-card .doc-meta {
+    font-size: 11px; color: var(--muted); text-align: center;
+    margin-bottom: 16px; padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .doc-modal .modal-card a { color: var(--gold); text-decoration: none; }
 
   /* ===== Нижнее меню ===== */
   .bottom-nav {
@@ -403,7 +433,7 @@
 
   <main>
 
-    <!-- ============== ФАРМ (ежедневный бонус убран) ============== -->
+    <!-- ФАРМ -->
     <section class="tab-panel active" data-tab="farm">
       <div class="card">
         <div class="balance-label">Баланс</div>
@@ -411,7 +441,7 @@
           <span id="balanceValue">0</span>
           <span class="unit">KC</span>
         </div>
-        <div class="rate">Курс: 100 KC = 10 Gold</div>
+        <div class="rate">Курс: 250 KC = 1 Gold</div>
         <div class="stats-row">
           <div class="stat-chip">Тапов<b id="statTaps">0</b></div>
           <div class="stat-chip">За сессию<b id="statSession">+0 KC</b></div>
@@ -443,7 +473,7 @@
       </button>
     </section>
 
-    <!-- ============== АПГРЕЙД (ежедневный бонус теперь тут) ============== -->
+    <!-- АПГРЕЙД -->
     <section class="tab-panel" data-tab="upgrade">
       <div class="card">
         <div class="upgrade-item">
@@ -476,7 +506,7 @@
       </div>
     </section>
 
-    <!-- ============== ДРУЗЬЯ ============== -->
+    <!-- ДРУЗЬЯ -->
     <section class="tab-panel" data-tab="friends">
       <div class="card">
         <div class="card-title">👥 Приглашай друзей</div>
@@ -489,7 +519,7 @@
       </div>
     </section>
 
-    <!-- ============== ВЫВОД (скрыт) ============== -->
+    <!-- ВЫВОД (скрыт) -->
     <section class="tab-panel" data-tab="withdraw">
       <div class="card">
         <div class="card-title">💸 Вывод голды — скоро</div>
@@ -506,7 +536,7 @@
       </div>
     </section>
 
-    <!-- ============== ОПЦИИ (расширены) ============== -->
+    <!-- ОПЦИИ -->
     <section class="tab-panel" data-tab="options">
       <div class="card option-row">
         <div>
@@ -536,7 +566,7 @@
         <p class="text">Реклама показывается только по твоему желанию — геймплей всегда остаётся бесплатным.</p>
         <div class="version-row">
           <span>Версия</span>
-          <span class="version-tag">v1.4.0</span>
+          <span class="version-tag">v1.4.1</span>
         </div>
         <div class="version-row" style="margin-top:8px;">
           <span>Что нового</span>
@@ -546,7 +576,8 @@
           <li>Статистика профиля — тап на аватар</li>
           <li>Ежедневный бонус переехал в «Апгрейд»</li>
           <li>Напоминание о полной энергии</li>
-          <li>Раздел поддержки и документов</li>
+          <li>Документы встроены в приложение</li>
+          <li>Пересчитан курс KC → Gold</li>
         </ul>
         <div class="version-row" style="margin-top:12px;">
           <span>Разработчик</span>
@@ -560,26 +591,26 @@
 
       <div class="card">
         <div class="card-title">💬 Поддержка</div>
-        <a href="https://t.me/goldfarm_so2_live" target="_blank" class="link-row" id="supportLink">
+        <button type="button" class="link-row" id="supportChannelBtn">
           <span>📩 Написать в канал</span>
           <span class="lr-arrow">→</span>
-        </a>
-        <a href="https://t.me/so2_goldfarm_bot" target="_blank" class="link-row">
+        </button>
+        <button type="button" class="link-row" id="supportBotBtn">
           <span>🤖 Открыть бота</span>
           <span class="lr-arrow">→</span>
-        </a>
+        </button>
       </div>
 
       <div class="card">
         <div class="card-title">📄 Документы</div>
-        <a href="/privacy.html" target="_blank" class="link-row">
+        <button type="button" class="link-row" id="openPrivacyBtn">
           <span>Политика конфиденциальности</span>
           <span class="lr-arrow">→</span>
-        </a>
-        <a href="/terms.html" target="_blank" class="link-row">
+        </button>
+        <button type="button" class="link-row" id="openTermsBtn">
           <span>Пользовательское соглашение</span>
           <span class="lr-arrow">→</span>
-        </a>
+        </button>
       </div>
     </section>
 
@@ -611,7 +642,7 @@
   <div class="toast" id="toast"></div>
 </div>
 
-<!-- ============== МОДАЛКА ПРОФИЛЯ ============== -->
+<!-- МОДАЛКА ПРОФИЛЯ -->
 <div class="modal-overlay" id="profileModal" aria-hidden="true">
   <div class="modal-card" role="dialog" aria-modal="true" aria-label="Профиль">
     <button type="button" class="modal-close" id="modalClose" aria-label="Закрыть">✕</button>
@@ -645,6 +676,14 @@
   </div>
 </div>
 
+<!-- МОДАЛКА ДОКУМЕНТОВ -->
+<div class="modal-overlay doc-modal" id="docModal" aria-hidden="true">
+  <div class="modal-card" role="dialog" aria-modal="true">
+    <button type="button" class="modal-close" id="docModalClose" aria-label="Закрыть">✕</button>
+    <div id="docContent"></div>
+  </div>
+</div>
+
 <script>
 (function () {
   'use strict';
@@ -667,13 +706,14 @@
   const ENERGY_BASE_PRICE = 120;
   const ENERGY_MULT = 1.55;
 
+  /* НОВЫЕ ЦЕНЫ: 1 Gold = 250 KC, крупные пакеты чуть выгоднее */
   const PACKAGES = [
-    { gold: 10,  cost: 100 },
-    { gold: 25,  cost: 240 },
-    { gold: 50,  cost: 450 },
-    { gold: 100, cost: 850 },
-    { gold: 250, cost: 2000, badge: 'Выгода' },
-    { gold: 500, cost: 3800, badge: 'Лучший курс' }
+    { gold: 10,  cost: 2500 },
+    { gold: 25,  cost: 6000 },
+    { gold: 50,  cost: 11500 },
+    { gold: 100, cost: 22000 },
+    { gold: 250, cost: 50000, badge: 'Выгода' },
+    { gold: 500, cost: 95000, badge: 'Лучший курс' }
   ];
 
   const DAILY_REWARDS = [50, 100, 200, 350, 500, 800, 1500];
@@ -940,6 +980,17 @@
     modalId: document.getElementById('modalId'),
     modalSince: document.getElementById('modalSince'),
 
+    /* Модалка документов */
+    docModal: document.getElementById('docModal'),
+    docModalClose: document.getElementById('docModalClose'),
+    docContent: document.getElementById('docContent'),
+    openPrivacyBtn: document.getElementById('openPrivacyBtn'),
+    openTermsBtn: document.getElementById('openTermsBtn'),
+
+    /* Поддержка */
+    supportChannelBtn: document.getElementById('supportChannelBtn'),
+    supportBotBtn: document.getElementById('supportBotBtn'),
+
     toast: document.getElementById('toast'),
     navButtons: Array.prototype.slice.call(document.querySelectorAll('.nav-btn')),
     panels: Array.prototype.slice.call(document.querySelectorAll('.tab-panel'))
@@ -1015,6 +1066,79 @@
   function closeProfileModal() {
     el.profileModal.classList.remove('show');
     el.profileModal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
+  /* =========================================================
+     МОДАЛКА ДОКУМЕНТОВ
+     ========================================================= */
+  const PRIVACY_HTML = `
+    <div class="doc-title">Политика конфиденциальности</div>
+    <div class="doc-meta">GoldFarm SO2 · Обновлено 29.11.2026</div>
+
+    <p>Настоящая Политика описывает, какие данные собирает Telegram Mini App «GoldFarm SO2» (далее — Приложение), как они используются и как вы можете их удалить.</p>
+
+    <h2>1. Какие данные собираются</h2>
+    <p>Приложение получает от Telegram следующие данные: уникальный ID пользователя, имя, фамилию (если указана), username (если указан), язык интерфейса. Данные передаются через официальный Telegram WebApp SDK. Платёжные данные, номера карт и пароли Приложение не собирает и не хранит.</p>
+
+    <h2>2. Как используются данные</h2>
+    <p>Данные используются исключительно для: авторизации в Приложении, сохранения игрового прогресса (баланс, апгрейды, счётчики), начисления реферальных бонусов и обработки заявок на внутриигровые награды. Данные не продаются и не передаются третьим лицам, кроме случаев, предусмотренных законом.</p>
+
+    <h2>3. Хранение данных</h2>
+    <p>Игровой прогресс сохраняется локально на устройстве (localStorage) и в Telegram CloudStorage. Серверная часть Приложения может хранить ID пользователя, игровой прогресс и историю заявок в течение срока использования Приложения.</p>
+
+    <h2>4. Реклама</h2>
+    <p>В Приложении используется рекламная сеть Adsgram. Рекламные ролики показываются только по добровольному нажатию кнопки «Бонус». Adsgram может собирать технические данные устройства для показа рекламы в соответствии со своей политикой конфиденциальности.</p>
+
+    <h2>5. Удаление данных</h2>
+    <p>Вы можете в любой момент запросить удаление своих данных, написав в поддержку: <a href="https://t.me/goldfarm_so2_live" target="_blank">https://t.me/goldfarm_so2_live</a>. Данные будут удалены в течение 7 рабочих дней.</p>
+
+    <h2>6. Контакты</h2>
+    <p>По всем вопросам: <a href="https://t.me/goldfarm_so2_live" target="_blank">https://t.me/goldfarm_so2_live</a></p>
+
+    <h2>7. Изменения политики</h2>
+    <p>Актуальная версия Политики всегда доступна внутри Приложения в разделе «Опции → Документы». Продолжая пользоваться Приложением, вы соглашаетесь с текущей редакцией.</p>
+  `;
+
+  const TERMS_HTML = `
+    <div class="doc-title">Пользовательское соглашение</div>
+    <div class="doc-meta">GoldFarm SO2 · Обновлено 29.11.2026</div>
+
+    <p>Настоящее Соглашение регулирует использование Telegram Mini App «GoldFarm SO2» (далее — Приложение). Запуская Приложение, вы соглашаетесь с условиями ниже.</p>
+
+    <h2>1. Суть сервиса</h2>
+    <p>Приложение — развлекательный кликер, в котором пользователь зарабатывает внутриигровую валюту «Kai Coin (KC)» за тапы, ежедневные бонусы и просмотр добровольной рекламы. Валюта может быть обменяна на внутриигровую «Gold» согласно курсу в Приложении.</p>
+
+    <h2>2. Виртуальные предметы</h2>
+    <p>Все награды, включая Gold, KC и внутриигровые предметы, являются виртуальными и не имеют денежной стоимости. Приложение не продаёт их за реальные деньги и не гарантирует обмен на реальные ценности вне правил, опубликованных в официальном канале.</p>
+
+    <h2>3. Правила использования</h2>
+    <p>Запрещено: использование автоматических скриптов, ботов, эмуляторов тапов; создание множественных аккаунтов для накрутки KC; передача аккаунта третьим лицам; попытки обхода рекламных лимитов и дневных ограничений. При нарушении — прогресс может быть аннулирован без компенсации.</p>
+
+    <h2>4. Реклама</h2>
+    <p>Приложение использует рекламную сеть Adsgram. Реклама показывается только по добровольному нажатию кнопки «Бонус». Отказ от просмотра не блокирует основной геймплей.</p>
+
+    <h2>5. Ограничение ответственности</h2>
+    <p>Приложение предоставляется «как есть». Разработчик не гарантирует бесперебойную работу, не несёт ответственности за возможные сбои, потерю прогресса (за исключением случаев, вызванных ошибкой на нашей стороне) и за действия третьих лиц (Telegram, Adsgram).</p>
+
+    <h2>6. Изменения</h2>
+    <p>Разработчик вправе изменять условия, курс, цены апгрейдов и правила начислений. Актуальная версия Соглашения всегда доступна внутри Приложения в разделе «Опции → Документы».</p>
+
+    <h2>7. Контакты</h2>
+    <p>По всем вопросам: <a href="https://t.me/goldfarm_so2_live" target="_blank">https://t.me/goldfarm_so2_live</a></p>
+  `;
+
+  function openDocModal(html) {
+    el.docContent.innerHTML = html;
+    el.docModal.classList.add('show');
+    el.docModal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    haptic('light');
+  }
+
+  function closeDocModal() {
+    el.docModal.classList.remove('show');
+    el.docModal.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
   }
 
@@ -1114,7 +1238,7 @@
   }
 
   /* =========================================================
-     УВЕДОМЛЕНИЕ О ПОЛНОЙ ЭНЕРГИИ (фича 8)
+     УВЕДОМЛЕНИЕ О ПОЛНОЙ ЭНЕРГИИ
      ========================================================= */
   function checkEnergyNotification() {
     if (!state.energyNotif) return;
@@ -1195,9 +1319,20 @@
   el.profileModal.addEventListener('click', function (e) {
     if (e.target === el.profileModal) closeProfileModal();
   });
+
+  /* Документы */
+  el.openPrivacyBtn.addEventListener('click', function () { openDocModal(PRIVACY_HTML); });
+  el.openTermsBtn.addEventListener('click', function () { openDocModal(TERMS_HTML); });
+  el.docModalClose.addEventListener('click', closeDocModal);
+  el.docModal.addEventListener('click', function (e) {
+    if (e.target === el.docModal) closeDocModal();
+  });
+
+  /* Escape закрывает модалки */
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && el.profileModal.classList.contains('show')) {
-      closeProfileModal();
+    if (e.key === 'Escape') {
+      if (el.profileModal.classList.contains('show')) closeProfileModal();
+      if (el.docModal.classList.contains('show')) closeDocModal();
     }
   });
 
@@ -1336,6 +1471,20 @@
     window.open(CHANNEL_URL, '_blank');
   });
 
+  el.supportChannelBtn.addEventListener('click', function () {
+    if (tg && typeof tg.openTelegramLink === 'function') {
+      try { tg.openTelegramLink(CHANNEL_URL); return; } catch (e) {}
+    }
+    window.open(CHANNEL_URL, '_blank');
+  });
+
+  el.supportBotBtn.addEventListener('click', function () {
+    if (tg && typeof tg.openTelegramLink === 'function') {
+      try { tg.openTelegramLink(BOT_LINK); return; } catch (e) {}
+    }
+    window.open(BOT_LINK, '_blank');
+  });
+
   el.navButtons.forEach(function (btn) {
     btn.addEventListener('click', function () {
       switchTab(btn.dataset.tab);
@@ -1358,7 +1507,6 @@
     refreshAll();
     saveState();
 
-    /* Уведомление о полной энергии — через 1.5с после загрузки */
     setTimeout(checkEnergyNotification, 1500);
 
     setInterval(function () {
