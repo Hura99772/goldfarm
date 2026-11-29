@@ -74,6 +74,13 @@
   .daily-btn { width: 100%; padding: 12px; border: none; border-radius: 12px; font-weight: 800; color: #1a1104; background: linear-gradient(135deg, #f5a623, #ff6b00); cursor: pointer; }
   .daily-btn:disabled { opacity: 0.4; cursor: not-allowed; background: #2a3040; color: var(--muted); }
 
+  /* ВИКТОРИНА */
+  .quiz-question { font-size: 16px; font-weight: 800; margin-bottom: 20px; text-align: center; line-height: 1.4; }
+  .quiz-option { display: block; width: 100%; padding: 14px; margin-bottom: 10px; border-radius: 12px; background: #10131b; border: 1px solid var(--border); color: var(--text); font-size: 14px; font-weight: 600; text-align: left; cursor: pointer; transition: 0.2s; }
+  .quiz-option:active { background: #1a1f2b; }
+  .quiz-option.correct { background: rgba(56,211,159,0.2); border-color: var(--green); color: var(--green); }
+  .quiz-option.wrong { background: rgba(255,90,104,0.2); border-color: var(--red); color: var(--red); }
+
   .case-container { text-align: center; padding: 20px 0; }
   .case-icon { font-size: 80px; animation: float 2s infinite ease-in-out; }
   @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
@@ -154,7 +161,7 @@
   <main>
     <section class="tab-panel active" id="tab-farm">
       <div class="card">
-        <div class="balance-label">Очки</div>
+        <div class="balance-label">Монеты</div>
         <div class="balance-value"><span id="balanceValue">0</span> KC</div>
         <div class="rate" id="incomeRate">Доход в секунду: +0 KC</div>
         <div class="stats-row">
@@ -170,6 +177,16 @@
         <button class="coin" id="coinBtn"><span class="coin-emoji">🪙</span><span class="coin-label">ТАП</span></button>
       </div>
       <button class="bonus-btn" id="bonusBtn">🎬 Бонус за просмотр</button>
+    </section>
+
+    <section class="tab-panel" id="tab-quiz">
+      <div class="card">
+        <div class="card-title">🧠 Викторина Standoff 2</div>
+        <p class="text">Отвечай на вопросы и получай монеты!</p>
+        <div id="quizContent" style="margin-top: 15px;">
+          <!-- Сюда рендерится вопрос -->
+        </div>
+      </div>
     </section>
 
     <section class="tab-panel" id="tab-upgrade">
@@ -210,17 +227,6 @@
       </div>
     </section>
 
-    <section class="tab-panel" id="tab-friends">
-      <div class="card">
-        <div class="card-title">👥 Приглашай друзей</div>
-        <p class="text">За каждого друга по ссылке ты получаешь <b class="gold-text">+25 KC</b>.</p>
-        <div class="ref-box" style="display:flex; gap:8px; margin-top:12px;">
-          <input type="text" class="ref-input" id="refInput" readonly value="" style="flex:1; padding:10px; border-radius:12px; background:#10131b; border:1px solid var(--border); color:var(--text); outline:none;">
-          <button class="copy-btn" id="copyRefBtn" style="padding:0 15px; border:none; border-radius:12px; background:linear-gradient(135deg, #f5a623, #ff6b00); font-weight:800; color:#1a1104; cursor:pointer;">Копировать</button>
-        </div>
-      </div>
-    </section>
-
     <section class="tab-panel" id="tab-cases">
       <div class="card case-container">
         <div class="card-title">📦 Кейс Standoff 2</div>
@@ -246,7 +252,7 @@
       </div>
       <div class="card">
         <div class="card-title">О приложении</div>
-        <p class="text">GoldFarm SO2 — фан-кликер для фанатов Standoff 2. Тапай монету, копи KC и открывай виртуальные кейсы.</p>
+        <p class="text">GoldFarm SO2 — фан-игра для поклонников Standoff 2. Проходи викторину, открывай кейсы и собирай коллекцию скинов.</p>
       </div>
       <div class="card">
         <div class="card-title">💬 Поддержка</div>
@@ -257,13 +263,14 @@
   </main>
 
   <nav class="bottom-nav">
-    <button class="nav-btn active" data-tab="farm"><span class="nav-icon">⛏️</span>Фарм</button>
+    <button class="nav-btn active" data-tab="farm"><span class="nav-icon">🎮</span>Игра</button>
+    <button class="nav-btn" data-tab="quiz"><span class="nav-icon">🧠</span>Квиз</button>
     <button class="nav-btn" data-tab="upgrade"><span class="nav-icon">⬆️</span>Апгрейд</button>
-    <button class="nav-btn" data-tab="friends"><span class="nav-icon">👥</span>Друзья</button>
     <button class="nav-btn" data-tab="cases"><span class="nav-icon">📦</span>Кейсы</button>
     <button class="nav-btn" data-tab="options"><span class="nav-icon">⚙️</span>Опции</button>
   </nav>
 
+  <!-- МОДАЛКИ -->
   <div class="modal-overlay" id="profileModal">
     <div class="modal-card">
       <button class="modal-close" id="modalClose">✕</button>
@@ -272,7 +279,7 @@
       <div class="modal-handle" id="modalHandle">@guest</div>
       <div class="modal-stats">
         <div class="modal-stat"><div class="ms-value" id="modalTaps">0</div><div class="ms-label">Тапов</div></div>
-        <div class="modal-stat"><div class="ms-value" id="modalEarned">0</div><div class="ms-label">Очков</div></div>
+        <div class="modal-stat"><div class="ms-value" id="modalEarned">0</div><div class="ms-label">Монет</div></div>
       </div>
       <div class="modal-info"><div>🆔 ID: <span id="modalId">0</span></div></div>
     </div>
@@ -309,22 +316,21 @@
   
   const displayName = user ? (user.first_name || 'Игрок') : 'Гость';
   const telegramId = user ? user.id.toString() : '0';
-  const referralLink = `https://t.me/so2_goldfarm_bot?start=ref_${telegramId}`;
   const ADMIN_ID = "8849208006";
 
   document.getElementById('userName').innerText = displayName;
-  document.getElementById('refInput').value = referralLink;
 
   const todayDate = new Date().toLocaleDateString('ru-RU');
   let state = JSON.parse(localStorage.getItem('gf_state')) || {
     balance: 0, energy: 500, maxEnergy: 500,
     multitapLvl: 1, energyLvl: 1, autotapLvl: 0, taps: 0, ads: 0,
     dailyLastDate: '', dailyStreak: 0, vibration: true,
-    inventory: []
+    inventory: [], quizIndex: 0
   };
   let sessionStart = state.balance;
   if(!state.inventory) state.inventory = [];
   if(state.autotapLvl === undefined) state.autotapLvl = 0;
+  if(state.quizIndex === undefined) state.quizIndex = 0;
 
   function save() { localStorage.setItem('gf_state', JSON.stringify(state)); }
   function formatNum(n) { return Math.floor(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
@@ -369,7 +375,61 @@
     if (state.vibration && tg.HapticFeedback) tg.HapticFeedback.impactOccurred('light');
   });
 
-  // === РЕКЛАМА (ID ИСПРАВЛЕН НА 62705) ===
+  // === ВИКТОРИНА (НОВАЯ МЕХАНИКА) ===
+  const QUIZ_DATA = [
+    { q: "Какая снайперская винтовка есть в Standoff 2?", a: ["AWM", "AKR", "M4A1", "FAMAS"], c: 0 },
+    { q: "Какой нож считается самым дорогим в игре?", a: ["Бабочка", "Керамбит", "Штык-нож", "Кунай"], c: 0 },
+    { q: "Что означает аббревиатура 'CT'?", a: ["Спецназ (Counter-Terrorists)", "Террористы (Terrorists)", "Команда Тима", "Центр Торговли"], c: 0 },
+    { q: "Какая карта есть в Standoff 2?", a: ["Sandstone", "Dust II", "Mirage", "Inferno"], c: 0 },
+    { q: "Сколько патронов в магазине AKR по умолчанию?", a: ["30", "20", "25", "35"], c: 0 },
+    { q: "Какая редкость скина самая высокая?", a: ["Легендарный", "Редкий", "Обычный", "Необычный"], c: 0 }
+  ];
+
+  function renderQuiz() {
+    if(state.quizIndex >= QUIZ_DATA.length) {
+        state.quizIndex = 0; // Зацикливаем, если вопросы кончились
+    }
+    const data = QUIZ_DATA[state.quizIndex];
+    const content = document.getElementById('quizContent');
+    
+    let html = `<div class="quiz-question">${data.q}</div>`;
+    data.a.forEach((answer, index) => {
+      html += `<button class="quiz-option" onclick="checkQuizAnswer(${index})">${answer}</button>`;
+    });
+    
+    content.innerHTML = html;
+  }
+
+  window.checkQuizAnswer = function(selectedIndex) {
+    const data = QUIZ_DATA[state.quizIndex];
+    const buttons = document.querySelectorAll('.quiz-option');
+    
+    // Блокируем кнопки после ответа
+    buttons.forEach((btn, idx) => {
+      btn.onclick = null;
+      if(idx === data.c) btn.classList.add('correct');
+      if(idx === selectedIndex && idx !== data.c) btn.classList.add('wrong');
+    });
+
+    if (selectedIndex === data.c) {
+      state.balance += 500;
+      showToast('Правильно! +500 KC');
+      if (state.vibration && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
+    } else {
+      showToast('Неправильно!');
+      if (state.vibration && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('error');
+    }
+    
+    updateUI(); save();
+
+    setTimeout(() => {
+      state.quizIndex++;
+      save();
+      renderQuiz();
+    }, 1500);
+  }
+
+  // === РЕКЛАМА ===
   const adController = window.Adsgram ? window.Adsgram.init({ blockId: "62705" }) : null;
   document.getElementById('bonusBtn').addEventListener('click', async () => {
     if (state.ads >= 40) { showToast('Лимит на сегодня'); return; }
@@ -380,10 +440,11 @@
       await adController.show();
       state.ads += 1; state.balance += 5; state.energy = state.maxEnergy;
       updateUI(); save(); showToast('+5 KC и энергия!');
-    } catch (e) { showToast('Ролик не досмотрен'); }
+    } catch (e) { showToast('Ошибка рекламы'); }
     document.getElementById('bonusBtn').innerText = originalText;
   });
 
+  // === АПГРЕЙДЫ ===
   document.getElementById('mBtn').addEventListener('click', () => {
     let price = Math.floor(100 * Math.pow(1.6, state.multitapLvl - 1));
     if (state.balance >= price) { state.balance -= price; state.multitapLvl += 1; updateUI(); save(); showToast('Мультитап куплен!'); }
@@ -397,6 +458,7 @@
     if (state.balance >= price) { state.balance -= price; state.autotapLvl += 1; updateUI(); save(); showToast('Бот нанят!'); }
   });
 
+  // === КЕЙСЫ ===
   const CASE_ITEMS = [
     { name: "P250 | Песчаная буря", rarity: "Обычный", color: "var(--blue)", chance: 50, emoji: "🔫" },
     { name: "MP9 | Гроза", rarity: "Необычный", color: "var(--purple)", chance: 25, emoji: "🔫" },
@@ -519,16 +581,18 @@
     updateUI(); save(); showToast(`Начислено +${reward} KC!`);
   });
 
-  document.getElementById('copyRefBtn').addEventListener('click', () => { navigator.clipboard.writeText(referralLink); showToast('Ссылка скопирована!'); });
+  // НАВИГАЦИЯ
   document.querySelectorAll('.nav-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
       document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
       btn.classList.add('active'); document.getElementById(`tab-${btn.dataset.tab}`).classList.add('active');
+      
+      if(btn.dataset.tab === 'quiz') renderQuiz(); // Рендерим вопрос при входе
     });
   });
+
   document.getElementById('vibrationToggle').addEventListener('change', (e) => { state.vibration = e.target.checked; save(); });
-  
   document.getElementById('profileBtn').addEventListener('click', () => {
     document.getElementById('modalName').innerText = displayName;
     document.getElementById('modalTaps').innerText = formatNum(state.taps);
@@ -536,9 +600,9 @@
     document.getElementById('modalId').innerText = telegramId;
     document.getElementById('profileModal').classList.add('show');
   });
-  
   document.getElementById('modalClose').addEventListener('click', () => { document.getElementById('profileModal').classList.remove('show'); });
 
+  // АДМИНКА
   let secretClicks = 0;
   document.getElementById('profileBtn').addEventListener('click', () => {
     if (telegramId !== ADMIN_ID) return;
