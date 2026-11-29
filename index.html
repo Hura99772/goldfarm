@@ -68,6 +68,16 @@
   .buy-btn { padding: 10px 12px; border: none; border-radius: 12px; font-weight: 800; color: #1a1104; background: linear-gradient(135deg, #f5a623, #ff6b00); cursor: pointer; }
   .buy-btn:disabled { opacity: 0.4; cursor: not-allowed; background: #2a3040; color: var(--muted); }
 
+  /* ЕЖЕДНЕВНЫЙ БОНУС (ВОССТАНОВЛЕННЫЕ СТИЛИ) */
+  .daily-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; margin: 12px 0; }
+  .daily-cell { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 8px 1px; border-radius: 10px; background: #10131b; border: 1px solid var(--border); font-size: 9px; text-align: center; }
+  .daily-cell.active { border-color: var(--gold); background: rgba(245,166,35,0.12); }
+  .daily-cell.claimed { opacity: 0.4; background: rgba(56,211,159,0.08); border-color: rgba(56,211,159,0.3); }
+  .daily-cell .d-day { color: var(--muted); font-weight: 600; margin-bottom: 2px; }
+  .daily-cell .d-reward { font-size: 11px; font-weight: 800; color: var(--gold); }
+  .daily-btn { width: 100%; padding: 12px; border: none; border-radius: 12px; font-weight: 800; color: #1a1104; background: linear-gradient(135deg, #f5a623, #ff6b00); cursor: pointer; }
+  .daily-btn:disabled { opacity: 0.4; cursor: not-allowed; background: #2a3040; color: var(--muted); }
+
   /* КЕЙСЫ */
   .case-container { text-align: center; padding: 20px 0; }
   .case-icon { font-size: 80px; animation: float 2s infinite ease-in-out; }
@@ -382,9 +392,7 @@
     if (state.balance >= price) { state.balance -= price; state.energyLvl += 1; state.maxEnergy += 25; state.energy = state.maxEnergy; updateUI(); save(); showToast('Энергия улучшена!'); }
   });
 
-  // ==========================================
-  // РУЛЕТКА КЕЙСОВ (НОВАЯ МЕХАНИКА)
-  // ==========================================
+  // РУЛЕТКА КЕЙСОВ
   const CASE_ITEMS = [
     { name: "P250 | Песчаная буря", rarity: "Обычный", color: "var(--blue)", chance: 50, emoji: "🔫" },
     { name: "MP9 | Гроза", rarity: "Необычный", color: "var(--purple)", chance: 25, emoji: "🔫" },
@@ -404,7 +412,6 @@
     updateUI(); save();
     isSpinning = true;
     
-    // 1. Определяем выигрышный скин
     let rand = Math.random() * 100;
     let cumulative = 0;
     let winningItem = CASE_ITEMS[0];
@@ -413,7 +420,6 @@
       if (rand <= cumulative) { winningItem = item; break; }
     }
 
-    // 2. Генерируем ленту (60 элементов, выигрышный ставим на позицию 55)
     const reelStrip = document.getElementById('reelStrip');
     reelStrip.innerHTML = '';
     const totalItems = 60;
@@ -428,14 +434,12 @@
       reelStrip.appendChild(div);
     }
 
-    // 3. Сбрасываем позицию и запускаем анимацию
     reelStrip.style.transition = 'none';
     reelStrip.style.transform = 'translateX(0px)';
-    
     document.getElementById('rouletteModal').classList.add('show');
     
     setTimeout(() => {
-      const itemWidth = 110; // 100px + 10px отступы
+      const itemWidth = 110;
       const windowWidth = document.querySelector('.reel-container').offsetWidth;
       const centerOffset = windowWidth / 2;
       const targetPosition = -(winIndex * itemWidth) + centerOffset - (itemWidth / 2);
@@ -445,16 +449,13 @@
       
       if (state.vibration && tg.HapticFeedback) tg.HapticFeedback.impactOccurred('heavy');
 
-      // 4. Завершение анимации (через 4 секунды)
       setTimeout(() => {
         isSpinning = false;
         document.getElementById('rouletteModal').classList.remove('show');
         
-        // Добавляем в инвентарь
         state.inventory.unshift(winningItem);
         updateUI(); save();
 
-        // Показываем окно выигрыша
         document.getElementById('dropName').innerText = winningItem.name;
         document.getElementById('dropName').style.color = winningItem.color;
         document.getElementById('dropRarity').innerText = winningItem.rarity;
@@ -526,6 +527,7 @@
     });
   });
   document.getElementById('vibrationToggle').addEventListener('change', (e) => { state.vibration = e.target.checked; save(); });
+  
   document.getElementById('profileBtn').addEventListener('click', () => {
     document.getElementById('modalName').innerText = displayName;
     document.getElementById('modalTaps').innerText = formatNum(state.taps);
@@ -533,6 +535,7 @@
     document.getElementById('modalId').innerText = telegramId;
     document.getElementById('profileModal').classList.add('show');
   });
+  
   document.getElementById('modalClose').addEventListener('click', () => { document.getElementById('profileModal').classList.remove('show'); });
 
   // СЕКРЕТНАЯ АДМИНКА
