@@ -19,7 +19,6 @@
   
   #app { display: flex; flex-direction: column; height: 100vh; max-width: 560px; margin: 0 auto; background: var(--bg); overflow: hidden; position: relative; }
   
-  /* ХЕДЕР */
   .topbar { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; background: #12141c; border-bottom: 1px solid var(--border); }
   .profile { display: flex; align-items: center; gap: 10px; cursor: pointer; }
   .avatar { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 800; color: #1a1206; background: linear-gradient(135deg, #ffd36b, #f5a623, #ff6b00); }
@@ -27,7 +26,6 @@
   .profile-sub { font-size: 11px; color: var(--muted); }
   .channel-btn { padding: 8px 12px; border-radius: 12px; border: 1px solid rgba(245,166,35,0.45); background: rgba(245,166,35,0.1); color: var(--gold); font-size: 12px; font-weight: 700; text-decoration: none; }
 
-  /* ОСНОВНОЙ КОНТЕНТ */
   main { flex: 1; overflow-y: auto; padding: 14px; padding-bottom: 80px; }
   .tab-panel { display: none; }
   .tab-panel.active { display: block; animation: fadeIn 0.2s ease; }
@@ -45,7 +43,6 @@
   .stat-chip { flex: 1; padding: 8px 10px; border-radius: 10px; background: #10131b; border: 1px solid var(--border); font-size: 11px; color: var(--muted); }
   .stat-chip b { display: block; font-size: 13px; color: var(--text); margin-top: 2px; }
 
-  /* ЭНЕРГИЯ И ТАПЫ */
   .energy-head { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; margin-bottom: 8px; }
   .energy-head span:last-child { color: var(--gold); }
   .energy-bar { height: 14px; border-radius: 10px; background: #0b0d12; overflow: hidden; }
@@ -60,7 +57,8 @@
   .bonus-btn:disabled { opacity: 0.5; }
 
   /* АПГРЕЙДЫ */
-  .upgrade-item { display: flex; align-items: center; gap: 12px; }
+  .upgrade-item { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+  .upgrade-item:last-child { margin-bottom: 0; }
   .upgrade-icon { width: 46px; height: 46px; border-radius: 14px; background: rgba(245,166,35,0.12); display: flex; align-items: center; justify-content: center; font-size: 22px; }
   .upgrade-info { flex: 1; }
   .upgrade-title { font-weight: 700; font-size: 14px; }
@@ -68,7 +66,6 @@
   .buy-btn { padding: 10px 12px; border: none; border-radius: 12px; font-weight: 800; color: #1a1104; background: linear-gradient(135deg, #f5a623, #ff6b00); cursor: pointer; }
   .buy-btn:disabled { opacity: 0.4; cursor: not-allowed; background: #2a3040; color: var(--muted); }
 
-  /* ЕЖЕДНЕВНЫЙ БОНУС (ВОССТАНОВЛЕННЫЕ СТИЛИ) */
   .daily-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; margin: 12px 0; }
   .daily-cell { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 8px 1px; border-radius: 10px; background: #10131b; border: 1px solid var(--border); font-size: 9px; text-align: center; }
   .daily-cell.active { border-color: var(--gold); background: rgba(245,166,35,0.12); }
@@ -85,7 +82,6 @@
   .case-open-btn { width: 100%; padding: 15px; border: none; border-radius: 16px; font-size: 16px; font-weight: 800; color: #1a1104; background: linear-gradient(135deg, #f5a623, #ff6b00); cursor: pointer; margin-top: 15px;}
   .case-open-btn:disabled { opacity: 0.5; }
 
-  /* РУЛЕТКА */
   #rouletteModal .modal-card { max-width: 100%; width: 100%; height: 100%; border-radius: 0; display: flex; flex-direction: column; justify-content: center; background: rgba(15, 17, 23, 0.95); padding: 0; }
   .reel-container { position: relative; width: 100%; height: 120px; overflow: hidden; background: #10131b; border-top: 2px solid var(--border); border-bottom: 2px solid var(--border); }
   .reel-pointer { position: absolute; top: 0; bottom: 0; left: 50%; width: 4px; background: var(--gold); transform: translateX(-50%); z-index: 10; box-shadow: 0 0 15px var(--gold); }
@@ -94,13 +90,11 @@
   .reel-item .r-emoji { font-size: 30px; margin-bottom: 5px; }
   .reel-item .r-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; width: 100%; font-weight: bold; }
 
-  /* ИНВЕНТАРЬ */
   .inventory-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
   .inv-item { background: #10131b; border-radius: 10px; padding: 8px; text-align: center; border-bottom: 3px solid #333; }
   .inv-item .i-name { font-size: 10px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .inv-item .i-rarity { font-size: 9px; color: var(--muted); }
 
-  /* ОПЦИИ */
   .option-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
   .option-title { font-weight: 700; font-size: 14px; }
   .option-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
@@ -123,13 +117,11 @@
   .admin-btn.full { width: 100%; }
   .admin-btn.danger { background: var(--red); color: #ffffff; }
 
-  /* НИЖНЕЕ МЕНЮ */
   .bottom-nav { position: absolute; bottom: 0; width: 100%; max-width: 560px; display: flex; justify-content: space-around; padding: 10px 0; background: #12141c; border-top: 1px solid var(--border); }
   .nav-btn { display: flex; flex-direction: column; align-items: center; background: none; border: none; color: var(--muted); font-size: 10px; gap: 4px; cursor: pointer; }
   .nav-btn.active { color: var(--gold); }
   .nav-icon { font-size: 20px; }
 
-  /* МОДАЛКИ */
   .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.8); display: flex; align-items: center; justify-content: center; z-index: 100; opacity: 0; pointer-events: none; transition: 0.2s; }
   .modal-overlay.show { opacity: 1; pointer-events: auto; }
   .modal-card { background: var(--card); border: 1px solid var(--border); border-radius: 22px; padding: 25px; width: 90%; max-width: 350px; text-align: center; position: relative; max-height: 80vh; overflow-y: auto; }
@@ -162,12 +154,11 @@
   </header>
 
   <main>
-    <!-- ФАРМ -->
     <section class="tab-panel active" id="tab-farm">
       <div class="card">
         <div class="balance-label">Очки</div>
         <div class="balance-value"><span id="balanceValue">0</span> KC</div>
-        <div class="rate">Игровая валюта</div>
+        <div class="rate" id="incomeRate">Доход в секунду: +0 KC</div>
         <div class="stats-row">
           <div class="stat-chip">Тапов<b id="statTaps">0</b></div>
           <div class="stat-chip">За сессию<b id="statSession">+0 KC</b></div>
@@ -183,8 +174,8 @@
       <button class="bonus-btn" id="bonusBtn">🎬 Бонус за просмотр</button>
     </section>
 
-    <!-- АПГРЕЙД -->
     <section class="tab-panel" id="tab-upgrade">
+      <!-- Мультитап -->
       <div class="card">
         <div class="upgrade-item">
           <div class="upgrade-icon">👆</div>
@@ -195,6 +186,8 @@
           <button class="buy-btn" id="mBtn">100 KC</button>
         </div>
       </div>
+      
+      <!-- Энергия -->
       <div class="card">
         <div class="upgrade-item">
           <div class="upgrade-icon">🔋</div>
@@ -205,6 +198,19 @@
           <button class="buy-btn" id="eBtn">120 KC</button>
         </div>
       </div>
+
+      <!-- ПАССИВНЫЙ ДОХОД (НОВОЕ) -->
+      <div class="card">
+        <div class="upgrade-item">
+          <div class="upgrade-icon">🤖</div>
+          <div class="upgrade-info">
+            <div class="upgrade-title">Бот-кликер <span id="aLevel" style="color:var(--muted);font-size:12px;">Ур. 0</span></div>
+            <div class="upgrade-sub" id="aSub">Доход: +0 KC/сек</div>
+          </div>
+          <button class="buy-btn" id="aBtn">50 000 KC</button>
+        </div>
+      </div>
+
       <div class="card">
         <div class="card-title">🎁 Ежедневный бонус</div>
         <div class="daily-grid" id="dailyGrid"></div>
@@ -212,7 +218,6 @@
       </div>
     </section>
 
-    <!-- ДРУЗЬЯ -->
     <section class="tab-panel" id="tab-friends">
       <div class="card">
         <div class="card-title">👥 Приглашай друзей</div>
@@ -224,7 +229,6 @@
       </div>
     </section>
 
-    <!-- КЕЙСЫ -->
     <section class="tab-panel" id="tab-cases">
       <div class="card case-container">
         <div class="card-title">📦 Кейс Standoff 2</div>
@@ -237,7 +241,6 @@
       </div>
     </section>
 
-    <!-- ОПЦИИ -->
     <section class="tab-panel" id="tab-options">
       <div id="secretAdminContainer"></div>
       <div class="card">
@@ -269,7 +272,7 @@
     <button class="nav-btn" data-tab="options"><span class="nav-icon">⚙️</span>Опции</button>
   </nav>
 
-  <!-- МОДАЛКА ПРОФИЛЯ -->
+  <!-- МОДАЛКИ -->
   <div class="modal-overlay" id="profileModal">
     <div class="modal-card">
       <button class="modal-close" id="modalClose">✕</button>
@@ -284,7 +287,6 @@
     </div>
   </div>
 
-  <!-- МОДАЛКА РУЛЕТКИ -->
   <div class="modal-overlay" id="rouletteModal">
     <div class="modal-card" style="padding: 0; background: #0f1117;">
       <div style="padding: 20px; text-align: center; font-weight: 800; font-size: 18px;">Открытие кейса...</div>
@@ -296,7 +298,6 @@
     </div>
   </div>
 
-  <!-- МОДАЛКА ВЫПАДЕНИЯ -->
   <div class="modal-overlay" id="dropResultModal">
     <div class="modal-card" id="dropResultCard">
       <div style="font-size: 16px; font-weight: 800; margin-bottom: 20px; color: var(--muted);">ТЕБЕ ВЫПАЛО</div>
@@ -326,15 +327,19 @@
   const todayDate = new Date().toLocaleDateString('ru-RU');
   let state = JSON.parse(localStorage.getItem('gf_state')) || {
     balance: 0, energy: 500, maxEnergy: 500,
-    multitapLvl: 1, energyLvl: 1, taps: 0, ads: 0,
+    multitapLvl: 1, energyLvl: 1, autotapLvl: 0, taps: 0, ads: 0,
     dailyLastDate: '', dailyStreak: 0, vibration: true,
     inventory: []
   };
   let sessionStart = state.balance;
   if(!state.inventory) state.inventory = [];
+  if(state.autotapLvl === undefined) state.autotapLvl = 0;
 
   function save() { localStorage.setItem('gf_state', JSON.stringify(state)); }
   function formatNum(n) { return Math.floor(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
+
+  function getAutoTapIncome() { return state.autotapLvl * 50; }
+  function getAutoTapPrice() { return Math.floor(50000 * Math.pow(1.8, state.autotapLvl)); }
 
   function updateUI() {
     document.getElementById('balanceValue').innerText = formatNum(state.balance);
@@ -343,16 +348,26 @@
     document.getElementById('statSession').innerText = (sessionEarned >= 0 ? '+' : '') + formatNum(sessionEarned) + ' KC';
     document.getElementById('energyText').innerText = `${Math.floor(state.energy)} / ${state.maxEnergy}`;
     document.getElementById('energyFill').style.width = `${(state.energy / state.maxEnergy) * 100}%`;
+    document.getElementById('incomeRate').innerText = `Доход в секунду: +${formatNum(getAutoTapIncome())} KC`;
     
+    // Мультитап
     let mPrice = Math.floor(100 * Math.pow(1.6, state.multitapLvl - 1));
     document.getElementById('mBtn').innerText = `${formatNum(mPrice)} KC`;
     document.getElementById('mBtn').disabled = state.balance < mPrice;
     document.getElementById('mLevel').innerText = `Ур. ${state.multitapLvl}`;
 
+    // Энергия
     let ePrice = Math.floor(120 * Math.pow(1.55, state.energyLvl - 1));
     document.getElementById('eBtn').innerText = `${formatNum(ePrice)} KC`;
     document.getElementById('eBtn').disabled = state.balance < ePrice;
     document.getElementById('eLevel').innerText = `Ур. ${state.energyLvl}`;
+
+    // Бот
+    let aPrice = getAutoTapPrice();
+    document.getElementById('aBtn').innerText = `${formatNum(aPrice)} KC`;
+    document.getElementById('aBtn').disabled = state.balance < aPrice;
+    document.getElementById('aLevel').innerText = `Ур. ${state.autotapLvl}`;
+    document.getElementById('aSub').innerText = `Доход: +${formatNum(getAutoTapIncome())} KC/сек`;
 
     document.getElementById('vibrationToggle').checked = state.vibration;
     renderInventory();
@@ -391,6 +406,10 @@
     let price = Math.floor(120 * Math.pow(1.55, state.energyLvl - 1));
     if (state.balance >= price) { state.balance -= price; state.energyLvl += 1; state.maxEnergy += 25; state.energy = state.maxEnergy; updateUI(); save(); showToast('Энергия улучшена!'); }
   });
+  document.getElementById('aBtn').addEventListener('click', () => {
+    let price = getAutoTapPrice();
+    if (state.balance >= price) { state.balance -= price; state.autotapLvl += 1; updateUI(); save(); showToast('Бот нанят!'); }
+  });
 
   // РУЛЕТКА КЕЙСОВ
   const CASE_ITEMS = [
@@ -403,7 +422,6 @@
   ];
 
   let isSpinning = false;
-
   document.getElementById('openCaseBtn').addEventListener('click', () => {
     if (isSpinning) return;
     if (state.balance < 1000) { showToast('Нужно 1000 KC!'); return; }
@@ -517,7 +535,7 @@
     updateUI(); save(); showToast(`Начислено +${reward} KC!`);
   });
 
-  // РЕФЕРАЛКА, НАВИГАЦИЯ, ПРОФИЛЬ
+  // НАВИГАЦИЯ, ПРОФИЛЬ, РЕФЕРАЛКА
   document.getElementById('copyRefBtn').addEventListener('click', () => { navigator.clipboard.writeText(referralLink); showToast('Ссылка скопирована!'); });
   document.querySelectorAll('.nav-btn').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -538,7 +556,7 @@
   
   document.getElementById('modalClose').addEventListener('click', () => { document.getElementById('profileModal').classList.remove('show'); });
 
-  // СЕКРЕТНАЯ АДМИНКА
+  // АДМИНКА
   let secretClicks = 0;
   document.getElementById('profileBtn').addEventListener('click', () => {
     if (telegramId !== ADMIN_ID) return;
@@ -557,7 +575,7 @@
           <input type="number" class="admin-input" id="secKC" placeholder="KC">
           <button class="admin-btn" onclick="addSecretKC()">+ KC</button>
         </div>
-        <div class="admin-row"><button class="admin-btn full" onclick="addSecretKC(10000)">⚡ Быстро +10000 KC</button></div>
+        <div class="admin-row"><button class="admin-btn full" onclick="addSecretKC(100000)">⚡ Быстро +100 000 KC</button></div>
         <button class="admin-btn full danger" onclick="resetSecret()" style="margin-top:8px;">🗑️ Сброс прогресса</button>
       </div>
     `;
@@ -573,7 +591,21 @@
     const t = document.getElementById('toast');
     t.innerText = msg; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 2000);
   }
-  setInterval(() => { if (state.energy < state.maxEnergy) { state.energy = Math.min(state.maxEnergy, state.energy + 1); updateUI(); } }, 2000);
+  
+  // РЕГЕНЕРАЦИЯ ЭНЕРГИИ
+  setInterval(() => { 
+    if (state.energy < state.maxEnergy) { state.energy = Math.min(state.maxEnergy, state.energy + 1); updateUI(); }
+  }, 2000);
+
+  // ПАССИВНЫЙ ДОХОД (КАЖДУЮ СЕКУНДУ)
+  setInterval(() => {
+    let income = getAutoTapIncome();
+    if (income > 0) {
+      state.balance += income;
+      updateUI(); save();
+    }
+  }, 1000);
+
   updateUI(); save();
 </script>
 </body>
